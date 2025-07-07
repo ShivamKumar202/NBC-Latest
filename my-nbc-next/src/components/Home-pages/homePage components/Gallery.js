@@ -1,21 +1,20 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getAllImages } from '@/Slice/gallery';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Fancybox from '@/common/FancyBox';
-import Link from 'next/link';
 
 const Gallery = () => {
   const dispatch = useDispatch();
   const router = useRouter();
 
   const { allImages, galleryCategory } = useSelector((state) => state.image);
+  console.log(allImages);
   const [selectedCategory, setSelectedCategory] = useState('all');
 
-  // Fetch all images when component mounts or category changes
   useEffect(() => {
     dispatch(getAllImages());
   }, [dispatch]);
@@ -76,29 +75,28 @@ const Gallery = () => {
           </div>
 
           <div className="col-lg-12">
-            <Fancybox options={{ Carousel: { infinite: false } }}>
+            <Fancybox options={{ Carousel: { infinite: true } }}>
               <div className="gallery-item-boxes grid">
                 {visibleImages && visibleImages.length > 0 ? (
                   visibleImages.map((img) => (
                     <div
-                      className={`gallery-item-box grid-item ${img.category_class || ''}`}
+                      className={`gallery-item-box grid-item`}
                       key={img.image_id}
                     >
                       <figure className="image-anime">
-                        <Link
-                          key={img.image_id + '-fancybox'}
-                          href={img.image_url}
+                        <a
+                          key={img?.image_id}
+                          href={img?.image_url}
                           data-fancybox="gallery"
-                          data-caption={`Credit To: ${img.uploaded_by || img.title}`}
-                          style={{ display: 'block', cursor: 'pointer' }}
+                          data-caption={`Credit To: ${img.uploaded_by}`}
                         >
                           <Image
-                            src={img.image_url}
-                            alt={img.title}
+                            src={img?.image_url}
+                            alt={img?.title}
                             width={400}
                             height={300}
                           />
-                        </Link>
+                        </a>
                       </figure>
                     </div>
                   ))

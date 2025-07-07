@@ -32,6 +32,13 @@ const testimonials = [
 
 "In summary, I believe this is what people look for…. “Purpose of Life”…. And I think you found one."`,
     },
+    {
+        name: "Gulneet Singh Khurana",
+        title: "SSP Rupnagar",
+        image: "/images/SSP Gulneet Singh Khurana.jpg",
+        message: `"It was truly heartening to witness the overwhelming community participation in the NBC(Nangal By Cycle Club) event held on 8th June under the banner #YudhNashianVirudh.
+Such initiatives not only promote fitness and environmental awareness amongst the public but also foster a strong sense of civic responsibility among the youth and citizens. I commend the efforts of NBC Team for their disciplined organization, collaboration with law enforcement authorities, and impactful outreach across generations. Punjab Police always support such constructive and positive movements in society. We wish NBC a bright future ahead."`,
+    },
 ];
 
 const Testimonials = () => {
@@ -58,7 +65,7 @@ const Testimonials = () => {
                                 <p>Volunteers</p>
                             </div>
                         </div>
-                    </div>  
+                    </div>
 
                     {/* Right Side Content */}
                     <div className="col-lg-6">

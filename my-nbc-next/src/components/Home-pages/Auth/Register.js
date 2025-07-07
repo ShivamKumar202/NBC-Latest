@@ -29,13 +29,11 @@ const Register = ({ role }) => {
     const renderHeaderImage = () => {
         switch (registerRoleCheck) {
             case RegisterRoles.Donor:
-                return '/Images/donor-header-img.jpeg';
+                return '/images/donor-header-img.jpeg';  
             case RegisterRoles.Volunteer:
-                return '/Images/Volunteers-working-together-1.jpg';
+                return '/images/Volunteers-working-together-1.jpg';
             case RegisterRoles.Both:
-                return '/Images/photo.jpg';
-            default:
-                return '';
+                return '/images/photo.jpg';
         }
     };
 
@@ -98,10 +96,10 @@ const Register = ({ role }) => {
                                                 {registerRoleCheck === RegisterRoles.Donor
                                                     ? 'DONOR'
                                                     : registerRoleCheck === RegisterRoles.Volunteer
-                                                    ? 'VOLUNTEER'
-                                                    : registerRoleCheck === RegisterRoles.Both
-                                                    ? 'BOTH'
-                                                    : ''}
+                                                        ? 'VOLUNTEER'
+                                                        : registerRoleCheck === RegisterRoles.Both
+                                                            ? 'BOTH'
+                                                            : ''}
                                             </h1>
                                         </div>
                                     </div>

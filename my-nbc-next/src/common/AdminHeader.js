@@ -31,7 +31,7 @@ const AdminHeader = ({ handleShow }) => {
             </Dropdown.Toggle>
             <Dropdown.Menu>
               <Dropdown.Item as="span">
-                <Link href="/admin/user-profile" className="text-black text-decoration-none">
+                <Link href="/admin" className="text-black text-decoration-none">
                   <i className="fas fa-user"></i> Profile
                 </Link>
               </Dropdown.Item>

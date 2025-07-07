@@ -104,21 +104,21 @@ const Gallery = () => {
                         key={img.image_id}
                       >
                         <figure className="image-anime">
-                          <Link
-                            key={img.image_id + '-fancybox'}
-                            href={img.image_url}
+                          <a
+                            key={img?.image_id}
+                            href={img?.image_url}
                             data-fancybox="gallery"
                             data-caption={`Credit To: ${img.uploaded_by || img.title}`}
                             style={{ display: 'block', cursor: 'pointer' }}
                           >
                             <Image
-                              src={img.image_url}
-                              alt={img.title}
+                              src={img?.image_url}
+                              alt={img?.title}
                               width={400}
                               height={300}
                               className="cursor-zoom-in"
                             />
-                          </Link>
+                          </a>
                         </figure>
                       </div>
                     ))

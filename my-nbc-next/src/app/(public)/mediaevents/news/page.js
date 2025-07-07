@@ -1,4 +1,5 @@
-import News from '@/components/media-events/news/News'
+
+import News from '@/components/Home-pages/media-events/news/News'
 import React from 'react'
 
 const page = () => {

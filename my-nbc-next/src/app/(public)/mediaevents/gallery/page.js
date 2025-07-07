@@ -1,4 +1,5 @@
-import Gallery from '@/components/media-events/Gallery'
+
+import Gallery from '@/components/Home-pages/media-events/Gallery'
 import React from 'react'
 
 const page = () => {
