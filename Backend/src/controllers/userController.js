@@ -235,6 +235,7 @@ const UserController = {
     try {
       const userProfile = req.file ? req.file.filename : null;
       const encryptedUserId = req.params.id;
+
       const userId = commonFunc.decrypt(encryptedUserId);
       const { fullName, mobile, dob, gender, contactMode, village, addressLine1, addressLine2, pincode, state, about, profession = null, interests = null } = req.body;
 
@@ -393,7 +394,9 @@ const UserController = {
 
   changePassword: async (req, res) => {
     try {
+      
       const { userId, oldPassword, password } = req.body;
+
       const decryptedUserId = commonFunc.decrypt(userId);
       var changePassRes = await userServices.changePasswordAsync(decryptedUserId, oldPassword, password);
       res.status(200).json(changePassRes);

@@ -36,7 +36,7 @@ const AdminHeader = ({ handleShow }) => {
                 </Link>
               </Dropdown.Item>
               <Dropdown.Item as="span">
-                <Link href="/password/change-password" className="text-black text-decoration-none">
+                <Link href="/admin/password/change-password" className="text-black text-decoration-none">
                   <i className="fas fa-screwdriver-wrench"></i> Setting
                 </Link>
               </Dropdown.Item>

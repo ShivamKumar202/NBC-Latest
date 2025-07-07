@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { teamMembers } from "@/constants";
 import Image from "next/image";
@@ -49,20 +49,19 @@ const Team = () => {
                   data-wow-delay={member.delay || "0s"}
                 >
                   <div className="team-image">
-                    <Link href="#"
-                      onClick={() => handleMemberClick(member.id)}
+                    <Link
+                      href={`/discoverus/team-detail/${member.id}`}
                       data-cursor-text="View"
                     >
                       <figure className="image-anime">
                         <Image
                           src={member.image}
                           alt={member.name}
-                          width={500} // Set an appropriate width
-                          height={300} // Set an appropriate height
-                          layout="responsive" // Makes the image responsive, you can adjust based on design needs
+                          width={500}
+                          height={300}
+                          layout="responsive"
                         />
                       </figure>
-
                     </Link>
                   </div>
                   <div className="team-content">
@@ -73,6 +72,23 @@ const Team = () => {
                       <Link href="#">{member.name}</Link>
                     </h3>
                     <p>{member.role}</p>
+
+                    {/* Render social links if available */}
+                    {member.social_link && member.social_icon && (
+                      <ul className="team-social list-inline mt-2">
+                        {member.social_link.map((link, i) => (
+                          <li className="list-inline-item mx-1" key={i}>
+                            <a
+                              href={link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <i className={member.social_icon[i]}></i>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </div>

@@ -141,7 +141,7 @@ const Header = () => {
                         )}
 
                         <li>
-                          <Link href="/password/change-password" className="nav-link">
+                          <Link href={user.roleName.includes(ROLES.Admin) ? "/admin/password/change-password" : "/admin/password/change-password"} className="nav-link">
                             <i className="fa-solid fa-key px-2"></i>
                             Change Password
                           </Link>

@@ -161,90 +161,112 @@ export const teamMembers = [
     name: 'Rohit Garg',
     role: 'Founder',
     image: "/images/founderImg.jpg",
-    description: "Rohit Garg, born in the tranquil village of Bhabour Sahib during the tumultuous era of Emergency rule in India in August 1975, is the visionary founder of our community support website. Raised in a historic setting, Rohit's humble beginnings instilled deep gratitude.",
-    social_link: ['https://www.facebook.com/', 'https://www.google.com/', 'https://www.twitter.com/', 'https://www.instagram.com/', 'https://www.linkedin.com/in/rohit-garg-0b342318/'],
-    social_icon: ['fab fa-facebook', 'fab fa-google', 'fab fa-x-twitter', 'fab fa-instagram', 'fab fa-linkedin'],
-    long_description: `
-    <div>
-    <h4 style="font-weight:500" class="mt-3">Rohit Garg: Visionary Founder & Community Leader</h4>
-    <p>Born in the tranquil village of Bhabour Sahib during the tumultuous era of Emergency rule in India in August 1975, Rohit Garg is the visionary founder of our community support website. Raised in the embrace of history and nature, Rohit's humble beginnings instilled in him a profound sense of gratitude and a commitment to giving back to society.</p>
-
-    <h4 style="font-weight:500" class="mt-3">Roots in Humility & Kindness</h4>
-    <p>Growing up in the scenic surroundings of Bhabour Sahib, Rohit's childhood was enriched by the presence of his grandmother (Naani - Smt. Kamla Devi), a revered figure known for her kindness and strength in the village. Her teachings of humility and compassion became the guiding principles of Rohit's life, shaping his character and inspiring his dedication to community service.</p>
-
-    <h4 style="font-weight:500" class="mt-3">Passion for Sports & Eco-Friendly Living</h4>
-    <p>In his youth, Rohit's love for cricket mirrored that of many children of his era. Today, his passion for sports endures, albeit in the form of avidly following cricket matches and embracing the eco-friendly pursuit of cycling. Through his commitment to sustainable living, Rohit seeks to leave a positive impact on the environment and inspire others to adopt similar practices.</p>
-
-    <h4 style="font-weight:500" class="mt-3">Life Lessons from Global Experiences</h4>
-    <p>Rohit's professional journey has taken him across continents, from Chandigarh to Dubai and Lebanon, where he weathered the storms of political unrest, including the harrowing experience of the July 2006 War between Israel and Lebanon. These experiences not only enriched his professional acumen but also imparted invaluable life lessons in crisis management and resilience.</p>
-
-    <h4 style="font-weight:500" class="mt-3">Leadership in Finance & Business</h4>
-    <p>As a seasoned financial professional, Rohit currently serves as the Chief Financial Officer for the Al Habtoor Group, a prestigious multinational conglomerate based in the United Arab Emirates. In this role, he oversees the financial operations of the company across multiple locations, playing a pivotal role in shaping its financial strategy and ensuring its continued success.</p>
-
-    <h4 style="font-weight:500" class="mt-3">A Legacy of Leadership & Integrity</h4>
-    <p>Throughout his career, Rohit has been lauded for his exemplary leadership and unwavering commitment to financial stability. His integrity, coupled with his astute financial acumen, has earned him the respect and admiration of colleagues, industry peers, and partners alike.</p>
-
-    <p>Through his steadfast dedication to community service and his tireless efforts to make a positive difference in the world, Rohit Garg embodies the spirit of compassion, resilience, and leadership, inspiring us all to strive for a better tomorrow.</p>
-</div>
-    `
+    description:
+      "Rohit Garg, born in the tranquil village of Bhabour Sahib during the tumultuous era of Emergency rule in India in August 1975, is the visionary founder of our community support website. Raised in a historic setting, Rohit's humble beginnings instilled deep gratitude.",
+    social_link: [
+      'https://www.facebook.com/',
+      'https://www.twitter.com/',
+      'https://www.instagram.com/rohitbeirut/',
+      'https://www.linkedin.com/in/rohit-garg-0b342318/',
+    ],
+    social_icon: [
+      'fab fa-facebook',
+      'fab fa-x-twitter',
+      'fab fa-instagram',
+      'fab fa-linkedin',
+    ],
+    sections: [
+      {
+        title: 'Roots in Humility & Kindness',
+        content:
+          "Growing up in the scenic surroundings of Bhabour Sahib, Rohit's childhood was enriched by the presence of his grandmother (Naani - Smt. Kamla Devi), a revered figure known for her kindness and strength in the village. Her teachings of humility and compassion became the guiding principles of Rohit's life, shaping his character and inspiring his dedication to community service.",
+      },
+      {
+        title: 'Passion for Sports & Eco-Friendly Living',
+        content:
+          "In his youth, Rohit's love for cricket mirrored that of many children of his era. Today, his passion for sports endures, albeit in the form of avidly following cricket matches and embracing the eco-friendly pursuit of cycling. Through his commitment to sustainable living, Rohit seeks to leave a positive impact on the environment and inspire others to adopt similar practices.",
+      },
+      {
+        title: 'Life Lessons from Global Experiences',
+        content:
+          "Rohit's professional journey has taken him across continents, from Chandigarh to Dubai and Lebanon, where he weathered the storms of political unrest, including the harrowing experience of the July 2006 War between Israel and Lebanon. These experiences not only enriched his professional acumen but also imparted invaluable life lessons in crisis management and resilience.",
+      },
+      {
+        title: 'Leadership in Finance & Business',
+        content:
+          "As a seasoned financial professional, Rohit currently serves as the Chief Financial Officer for the Al Habtoor Group, a prestigious multinational conglomerate based in the United Arab Emirates. In this role, he oversees the financial operations of the company across multiple locations, playing a pivotal role in shaping its financial strategy and ensuring its continued success.",
+      },
+      {
+        title: 'A Legacy of Leadership & Integrity',
+        content:
+          "Throughout his career, Rohit has been lauded for his exemplary leadership and unwavering commitment to financial stability. His integrity, coupled with his astute financial acumen, has earned him the respect and admiration of colleagues, industry peers, and partners alike. Through his steadfast dedication to community service and his tireless efforts to make a positive difference in the world, Rohit Garg embodies the spirit of compassion, resilience, and leadership, inspiring us all to strive for a better tomorrow.",
+      },
+    ],
   },
   {
     id: 'Lakshya-Garg',
     name: 'Lakshya Garg',
     role: 'Co-Founder & Junior Developer',
     image: "/images/lakshayImg.jpg",
-    description: 'Lakshya Garg, born in the vibrant city of Beirut in 29th January 2013, is young and dynamic force behind our community support website. At just 11 years old, Lakshya embodies zest for life and a determination to make a positive impact in the world around him.',
-    long_description: `
-    <div>
-    <h4 style="font-weight:500" class="mt-3">Lakshya Garg: A Young and Dynamic Force</h4>
-    <p>Born in the vibrant city of Beirut on January 29, 2013, Lakshya Garg is the young and dynamic force behind our community support website. At just 11 years old, Lakshya embodies a zest for life and a determination to make a positive impact in the world around him.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Passionate Learner & Coder</h4>
-    <p>With a keen interest in technology, Lakshya has delved into the world of coding over the past three years. His curiosity and dedication have led him to become an integral part of our development team, where he lends his skills and enthusiasm to create meaningful tools for our community.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Basketball Enthusiast</h4>
-    <p>Beyond his love for coding, Lakshya finds joy in playing games with friends, with NBA basketball holding a special place in his heart. He hones his skills at the local Basketball Academy, where he learns the value of teamwork and discipline.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Environmental Advocate</h4>
-    <p>Driven by a desire to contribute to a cleaner and quieter environment, Lakshya is passionate about reducing pollution, including the unnecessary noise pollution caused by incessant honking on Indian roads. He believes in taking proactive steps to preserve Mother Nature for future generations.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Gourmet Explorer</h4>
-    <p>In his downtime, Lakshya indulges in his favorite foods, which include pizza and Manakeesh (Lebanese pizza), along with a side of hummus. His culinary adventures reflect his adventurous spirit and appreciation for diverse cultures.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Academic Journey</h4>
-    <p>Currently a Year IB 6 student, Lakshya eagerly anticipates the start of high school in September 2024, where he plans to continue his academic pursuits alongside his commitment to making a difference in the community.</p>
-
-    <p>Through his dedication, creativity, and unwavering passion, Lakshya inspires us all to strive for excellence and to create a brighter future for generations to come.</p>
-</div>
-    `
+    description:
+      "Lakshya Garg, born in the vibrant city of Beirut in 29th January 2013, is young and dynamic force behind our community support website. At just 11 years old, Lakshya embodies zest for life and a determination to make a positive impact in the world around him.",
+    sections: [
+      {
+        title: 'Passionate Learner & Coder',
+        content:
+          "With a keen interest in technology, Lakshya has delved into the world of coding over the past three years. His curiosity and dedication have led him to become an integral part of our development team, where he lends his skills and enthusiasm to create meaningful tools for our community.",
+      },
+      {
+        title: 'Basketball Enthusiast',
+        content:
+          "Beyond his love for coding, Lakshya finds joy in playing games with friends, with NBA basketball holding a special place in his heart. He hones his skills at the local Basketball Academy, where he learns the value of teamwork and discipline.",
+      },
+      {
+        title: 'Environmental Advocate',
+        content:
+          "Driven by a desire to contribute to a cleaner and quieter environment, Lakshya is passionate about reducing pollution, including the unnecessary noise pollution caused by incessant honking on Indian roads. He believes in taking proactive steps to preserve Mother Nature for future generations.",
+      },
+      {
+        title: 'Gourmet Explorer',
+        content:
+          "In his downtime, Lakshya indulges in his favorite foods, which include pizza and Manakeesh (Lebanese pizza), along with a side of hummus. His culinary adventures reflect his adventurous spirit and appreciation for diverse cultures.",
+      },
+      {
+        title: 'Academic Journey',
+        content:
+          "Currently a Year IB 6 student, Lakshya eagerly anticipates the start of high school in September 2024, where he plans to continue his academic pursuits alongside his commitment to making a difference in the community. Through his dedication, creativity, and unwavering passion, Lakshya inspires us all to strive for excellence and to create a brighter future for generations to come.",
+      },
+    ],
   },
   {
     id: 'Lavanya-Garg',
     name: 'Lavanya Garg',
     role: 'Co-founder & Creative Designer',
-    image: "/images/lavanyaImg.jpg",
-    description: 'Lavanya Garg, budding teenager who turned thirteen in September 2023, is vital force behind our community support website. Born in the historic city of Byblos, Lebanon, Lavanya brings blend of creativity and passion to our team, enriching our endeavors with her unique perspective.',
-    long_description: `
-    <div>
-    <h4 class="mt-3" style="font-weight:500">Lavanya Garg: A Vital Force & Budding Teenager</h4>
-    <p>Lavanya Garg, a budding teenager who turned thirteen in September 2023, is a vital force behind our community support website. Born in the historic city of Byblos, Lebanon, Lavanya brings a blend of creativity and passion to our team, enriching our endeavors with her unique perspective.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Passionate Artist & Crafter</h4>
-    <p>From a young age, Lavanya has been captivated by the world of art and craft. Her self-driven learning and exploration have fostered a deep appreciation for creativity, which she channels into every aspect of her life. As our resident creative designer, Lavanya infuses our website with her artistic flair, shaping its identity and enhancing its visual appeal.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Social Butterfly & Volleyball Enthusiast</h4>
-    <p>With a natural inclination towards social interaction, Lavanya thrives on meaningful conversations and connections. Alongside her friends, she finds joy in engaging discussions and shared experiences. Volleyball holds a special place in Lavanya's heart, and she dedicates her time to honing her skills at the local academy, where she learns valuable lessons in teamwork and perseverance.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Environmental Advocate</h4>
-    <p>Driven by a deep-seated commitment to environmental conservation, Lavanya advocates for a paperless future and sustainable transportation options. She believes in the importance of preserving nature for future generations and actively promotes initiatives such as reducing paper usage and encouraging the use of public transport or bicycles.</p>
-
-    <h4 class="mt-3" style="font-weight:500">Academic Pursuits & Love for Music</h4>
-    <p>Currently an enthusiastic Year IB 8 student, Lavanya embraces the opportunity to learn and grow each day. Her insatiable curiosity fuels her passion for education, as she eagerly explores new topics and ideas. In her free time, Lavanya finds solace in music, which serves as a source of inspiration and relaxation amidst her busy schedules.</p>
-
-    <p>Through her artistic vision, dedication to environmental stewardship, and unwavering commitment to community support, Lavanya embodies the spirit of innovation and compassion, inspiring us all to strive for a brighter, more sustainable future.</p>
-</div>
-
-    `
+    image: '/images/lavanyaImg.jpg',
+    description:
+      'Lavanya Garg, budding teenager who turned thirteen in September 2023, is vital force behind our community support website. Born in the historic city of Byblos, Lebanon, Lavanya brings blend of creativity and passion to our team, enriching our endeavors with her unique perspective.',
+    sections: [
+      {
+        title: 'Passionate Artist & Crafter',
+        content:
+          'From a young age, Lavanya has been captivated by the world of art and craft. Her self-driven learning and exploration have fostered a deep appreciation for creativity, which she channels into every aspect of her life. As our resident creative designer, Lavanya infuses our website with her artistic flair, shaping its identity and enhancing its visual appeal.',
+      },
+      {
+        title: 'Social Butterfly & Volleyball Enthusiast',
+        content:
+          'With a natural inclination towards social interaction, Lavanya thrives on meaningful conversations and connections. Alongside her friends, she finds joy in engaging discussions and shared experiences. Volleyball holds a special place in Lavanya\'s heart, and she dedicates her time to honing her skills at the local academy, where she learns valuable lessons in teamwork and perseverance.',
+      },
+      {
+        title: 'Environmental Advocate',
+        content:
+          'Driven by a deep-seated commitment to environmental conservation, Lavanya advocates for a paperless future and sustainable transportation options. She believes in the importance of preserving nature for future generations and actively promotes initiatives such as reducing paper usage and encouraging the use of public transport or bicycles.',
+      },
+      {
+        title: 'Academic Pursuits & Love for Music',
+        content:
+          'Currently an enthusiastic Year IB 8 student, Lavanya embraces the opportunity to learn and grow each day. Her insatiable curiosity fuels her passion for education, as she eagerly explores new topics and ideas. In her free time, Lavanya finds solace in music, which serves as a source of inspiration and relaxation amidst her busy schedules. Through her artistic vision, dedication to environmental stewardship, and unwavering commitment to community support, Lavanya embodies the spirit of innovation and compassion, inspiring us all to strive for a brighter, more sustainable future.',
+      },
+    ],
   },
   {
     id: "Karan-Chaudhary",
