@@ -2,6 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const heroSlice = createSlice({
     name: "hero",
     initialState: {
@@ -68,6 +70,9 @@ export const getPaginatedHeroes = (search, page, pageSize) => async (dispatch) =
                 page,
                 pageSize,
                 search
+            },
+            headers: {
+                Authorization: `Bearer ${token}`,
             },
         });
         if (response.data.success) {

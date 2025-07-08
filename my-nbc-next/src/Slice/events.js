@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ROLES, getUserInfoFromToken, commonPaginatedState } from "../constants/index";
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
 
 const eventslice = createSlice({
   name: "event",
@@ -17,7 +18,7 @@ const eventslice = createSlice({
     hasMore: false,
     eventParticipants: [],
     eventParticipantsWithoutPagination: [],
-    eventParticipant:  null,
+    eventParticipant: null,
     eventsWithoutPagination: [],
     userCertificates: []
   },
@@ -181,6 +182,9 @@ export const getAllEvents =
           searchTerm,
           page,
           pageSize,
+        },
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
       });
       if (response.status === 200) {

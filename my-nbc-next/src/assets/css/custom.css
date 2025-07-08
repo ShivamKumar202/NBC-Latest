@@ -582,7 +582,7 @@ header.main-header .header-sticky {
 
 /* When header becomes active (after scroll) */
 header.main-header .header-sticky.active {
-	background-color: #000;
+	background-color: #2c466e;
 	/* Or use: var(--primary-color); */
 	border-bottom: 1px solid var(--dark-divider-color);
 }

@@ -3,6 +3,8 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ROLES, commonPaginatedState } from "../constants/index";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const blogSlice = createSlice({
   name: "blog",
   initialState: {
@@ -110,6 +112,9 @@ export const getPaginatedBlogs = (search, page, pageSize, userId = null, isPubli
         userId,
         isPublished,
         isApproved,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
     });
     if (response.data.success) {

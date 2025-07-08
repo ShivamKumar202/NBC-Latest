@@ -3,6 +3,8 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 import { commonPaginatedState } from "../constants";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const Imageslice = createSlice({
   name: "image",
   initialState: {
@@ -91,6 +93,9 @@ export const getPaginatedImages = (search, page, pageSize, userId = null) => asy
         pageSize,
         search,
         userId
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
     });
     if (response.status === 200) {

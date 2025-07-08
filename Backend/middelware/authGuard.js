@@ -1,16 +1,15 @@
-function isAdmin(req, res, next) {
-    if (req.user && req.user.roles === 'admin') {
-      return next(); 
-    }
-    res.status(403).json({ error: 'Permission denied' }); 
+const constants = require("../src/constants/index");
+
+const verifyFrontendToken = (req, res, next) => {
+  const authHeader = req.headers['authorization'];
+  const rawToken = authHeader && authHeader.split(' ')[1];
+  const token = rawToken?.trim().replace(/^["';]+|["';]+$/g, '');
+
+  if (token !== constants.FRONTEND_STATIC_TOKEN) {
+    return res.status(403).json({ message: 'Forbidden: Invalid access token' });
   }
 
-  function isAdminOrVolunteer(req, res, next) {
-    const user = req.user;
-    if (user && (user.roles === 'admin' || user.roles === 'volunteers')) {
-      return next();  
-    }
-    res.status(403).json({ error: 'Permission denied' });  
-  }
+  next();
+};
 
-  module.exports = {isAdmin, isAdminOrVolunteer};
+module.exports = verifyFrontendToken;

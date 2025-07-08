@@ -2,6 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const donorSlice = createSlice({
   name: "donor",
   initialState: {
@@ -78,6 +80,9 @@ export const getAllDonors = (search, page, pageSize, selectedBloodGroup) => asyn
         search,
         selectedBloodGroup,
       },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
     if (response.data.success) {
       dispatch(getAllDonorsSuccess(response.data.data));
@@ -144,11 +149,15 @@ export const upgradeDonor = (data) => async (dispatch) => {
 export const getdonor = (id) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
-    const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/donor/${id}`);
-    if(response.data.success){
+    const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/donor/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (response.data.success) {
       dispatch(getdonorSuccess(response.data));
     }
-    else{
+    else {
       toast.error(response.data.message);
       dispatch(getdonorFailure());
     }
