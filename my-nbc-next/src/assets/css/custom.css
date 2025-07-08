@@ -563,34 +563,33 @@ body {
 /************************************/
 
 header.main-header {
-	position: absolute;
-	top: 0;
-	width: 100%;
-	border-bottom: 1px solid var(--dark-divider-color);
-	z-index: 100;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
 }
 
 header.main-header .header-sticky {
-	position: relative;
-	top: 0;
-	z-index: 100;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: transparent;
+  transition: background-color 0.3s ease-in-out, border-bottom 0.3s ease-in-out;
+  border-bottom: 1px solid transparent;
 }
 
-header.main-header .header-sticky.hide {
-	transform: translateY(-100%);
-	transition: transform 0.3s ease-in-out;
-	border-radius: 0;
-}
-
+/* When header becomes active (after scroll) */
 header.main-header .header-sticky.active {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	border-radius: 0;
-	transform: translateY(0);
-	background: var(--primary-color);
-	border-bottom: 1px solid var(--dark-divider-color);
+  background-color: #000; /* Or use: var(--primary-color); */
+  border-bottom: 1px solid var(--dark-divider-color);
+}
+
+/* Optional: when hiding header */
+header.main-header .header-sticky.hide {
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
 }
 
 .navbar {

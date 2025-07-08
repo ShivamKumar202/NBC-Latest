@@ -12,12 +12,11 @@ const GoogleTranslate = () => {
       document.body.appendChild(script);
     };
 
-    // Define global callback
     window.googleTranslateElementInit = () => {
       new window.google.translate.TranslateElement(
         {
           pageLanguage: 'en',
-          includedLanguages: 'en,hi,pa', // customize if needed
+          includedLanguages: 'en,hi,pa', 
           layout: window.google.translate.TranslateElement.InlineLayout.SIMPLE,
         },
         'google_translate_element'
@@ -27,7 +26,7 @@ const GoogleTranslate = () => {
     addScript();
   }, []);
 
-  return <div id="google_translate_element" />;
+  return <div id="google_translate_element" className="google_translate_element" />;
 };
 
 export default GoogleTranslate;

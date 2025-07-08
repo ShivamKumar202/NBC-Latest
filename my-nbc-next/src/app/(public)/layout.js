@@ -33,6 +33,7 @@ export default function RootLayout({ children }) {
         <CustomCursor />
         <Providers>
           <Header />
+          <slicknav />
           <StickySocialLinks />
           <GoogleTranslate />
           {children}

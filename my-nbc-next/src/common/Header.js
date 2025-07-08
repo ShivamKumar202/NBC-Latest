@@ -10,8 +10,27 @@ import { useDispatch } from "react-redux";
 
 const Header = () => {
   const [user, setUser] = useState(null);
+  const [isNavVisible, setIsNavVisible] = useState(false);
+  const [showCommunity, setShowCommunity] = useState(false);
+  const [showMedia, setShowMedia] = useState(false);
+  const [showDiscover, setShowDiscover] = useState(false);
+
   const dispatch = useDispatch();
   const router = useRouter();
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      const header = document.querySelector('.header-sticky');
+      if (window.scrollY > 10) {
+        header?.classList.add('active');
+      } else {
+        header?.classList.remove('active');
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const userInfo = getUserInfoFromToken();
@@ -24,20 +43,26 @@ const Header = () => {
   };
 
   const updateProfileFromStorage = () => {
-    const user = JSON.parse(localStorage.getItem('user'));
+    const user = JSON.parse(localStorage.getItem("user"));
     setUser(user);
   };
 
   useEffect(() => {
     updateProfileFromStorage();
-    window.addEventListener('storage', updateProfileFromStorage);
-    return () => window.removeEventListener('storage', updateProfileFromStorage);
+    window.addEventListener("storage", updateProfileFromStorage);
+    return () => window.removeEventListener("storage", updateProfileFromStorage);
   }, []);
+
+  const toggleNav = () => setIsNavVisible(!isNavVisible);
+  const toggleCommunity = () => setShowCommunity(!showCommunity);
+  const toggleMedia = () => setShowMedia(!showMedia);
+  const toggleDiscover = () => setShowDiscover(!showDiscover);
+  const mobiletoggleNav = () => setIsNavVisible(false);
 
   return (
     <header className="main-header">
       <div className="header-sticky">
-        <nav className="navbar navbar-expand-lg">
+        <nav className="navbar navbar-expand-lg d-none d-lg-flex">
           <div className="container">
             <Link href="/" className="navbar-brand">
               <Image
@@ -55,7 +80,6 @@ const Header = () => {
                   <li className="nav-item">
                     <Link href="/" className="nav-link">Home</Link>
                   </li>
-
                   <li className="nav-item submenu">
                     <a className="nav-link">Community Members</a>
                     <ul>
@@ -68,7 +92,6 @@ const Header = () => {
                       <li><Link href="/communitymembers/become-nbc-member" className="nav-link">Become an NBC Member</Link></li>
                     </ul>
                   </li>
-
                   <li className="nav-item submenu">
                     <a className="nav-link">Media & Events</a>
                     <ul>
@@ -78,16 +101,13 @@ const Header = () => {
                       <li><Link href="/mediaevents/gallery" className="nav-link">Gallery</Link></li>
                     </ul>
                   </li>
-
                   <li className="nav-item submenu">
                     <a className="nav-link">Discover Us</a>
                     <ul>
                       <li><Link href="/discoverus/whoweare" className="nav-link">Who We Are</Link></li>
                       <li><Link href="/discoverus/team" className="nav-link">Our Team</Link></li>
-                      {/* <li><a className="nav-link" href="services.html">Services</a></li> */}
                     </ul>
                   </li>
-
                   {!user ? (
                     <li className="nav-item">
                       <Link href="/auth/signin" className="nav-link">Sign in</Link>
@@ -104,60 +124,22 @@ const Header = () => {
                         />
                       </a>
                       <ul>
-                        <li>
-                          <Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} className="nav-link">
-                            <i className="fa-solid fa-user px-2"></i>
-                            Edit Profile
-                          </Link>
-                        </li>
-
+                        <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} className="nav-link"><i className="fa-solid fa-user px-2"></i>Edit Profile</Link></li>
                         {!user.roleName.includes(ROLES.Admin) && (
                           <>
-                            <li>
-                              <Link href="/user/socialmedialinks" className="nav-link">
-                                <i className="fa-solid fa-users px-2"></i>
-                                Social Media
-                              </Link>
-                            </li>
-                            <li>
-                              <Link href="/user/blogs" className="nav-link">
-                                <i className="fa-solid fa-pen px-2 pt-1"></i>
-                                Blogs
-                              </Link>
-                            </li>
-                            <li>
-                              <Link href="/user/events" className="nav-link">
-                                <i className="fa-solid fa-list px-2 pt-1"></i>
-                                Events
-                              </Link>
-                            </li>
-                            <li>
-                              <Link href="/user/gallery" className="nav-link">
-                                <i className="fa-solid fa-image px-2 pt-1"></i>
-                                Gallery
-                              </Link>
-                            </li>
+                            <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2"></i>Social Media</Link></li>
+                            <li><Link href="/user/blogs" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1"></i>Blogs</Link></li>
+                            <li><Link href="/user/events" className="nav-link"><i className="fa-solid fa-list px-2 pt-1"></i>Events</Link></li>
+                            <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1"></i>Gallery</Link></li>
                           </>
                         )}
-
-                        <li>
-                          <Link href={user.roleName.includes(ROLES.Admin) ? "/admin/password/change-password" : "/admin/password/change-password"} className="nav-link">
-                            <i className="fa-solid fa-key px-2"></i>
-                            Change Password
-                          </Link>
-                        </li>
-                        <li>
-                          <a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}>
-                            <i className="fa-solid fa-arrow-right-from-bracket px-2"></i>
-                            Log Out
-                          </a>
-                        </li>
+                        <li><Link href="/admin/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
+                        <li><a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
                       </ul>
                     </li>
                   )}
                 </ul>
               </div>
-
               <div className="contact-now-box d-flex align-items-center gap-3">
                 <Link href="/contact" className="cutm-con-link">Contact Us</Link>
               </div>
@@ -165,7 +147,76 @@ const Header = () => {
           </div>
         </nav>
 
-        <div className="responsive-menu"></div>
+        {/* Mobile Nav (SlickNav-style) */}
+        <div className="slicknav_menu d-lg-none">
+          <div className="slicknav_btn" onClick={toggleNav}>
+            <span className="slicknav_icon">
+              <span className="slicknav_icon-bar"></span>
+              <span className="slicknav_icon-bar"></span>
+              <span className="slicknav_icon-bar"></span>
+            </span>
+          </div>
+          <nav className={`slicknav_nav ${isNavVisible ? "d-block" : "d-none"}`}>
+            <ul>
+              <li><Link href="/" onClick={mobiletoggleNav}>Home</Link></li>
+
+              <li className="slicknav_parent">
+                <div onClick={toggleCommunity} className="slicknav_row">
+                  Community Members <span className="slicknav_arrow">{showCommunity ? "-" : "+"}</span>
+                </div>
+                <ul style={{ display: showCommunity ? "block" : "none" }}>
+                  <li><Link href="/communitymembers/volunteers" onClick={mobiletoggleNav}>Volunteers</Link></li>
+                  <li><Link href="/communitymembers/donors" onClick={mobiletoggleNav}>Blood Donors</Link></li>
+                  <li><Link href="/communitymembers/nbc-members" onClick={mobiletoggleNav}>NBC Members</Link></li>
+                  <li><Link href="/communitymembers/nangal-heros" onClick={mobiletoggleNav}>Nangal Heroes</Link></li>
+                  <li><Link href="/communitymembers/become-volunteer" onClick={mobiletoggleNav}>Become a Volunteer</Link></li>
+                  <li><Link href="/communitymembers/become-donor" onClick={mobiletoggleNav}>Become a Blood Donor</Link></li>
+                  <li><Link href="/communitymembers/become-nbc-member" onClick={mobiletoggleNav}>Become an NBC Member</Link></li>
+                </ul>
+              </li>
+
+              <li className="slicknav_parent">
+                <div onClick={toggleMedia} className="slicknav_row">
+                  Media & Events <span className="slicknav_arrow">{showMedia ? "-" : "+"}</span>
+                </div>
+                <ul style={{ display: showMedia ? "block" : "none" }}>
+                  <li><Link href="/mediaevents/events" onClick={mobiletoggleNav}>Events</Link></li>
+                  <li><Link href="/mediaevents/blogs" onClick={mobiletoggleNav}>Blogs</Link></li>
+                  <li><Link href="/mediaevents/news" onClick={mobiletoggleNav}>News</Link></li>
+                  <li><Link href="/mediaevents/gallery" onClick={mobiletoggleNav}>Gallery</Link></li>
+                </ul>
+              </li>
+
+              <li className="slicknav_parent">
+                <div onClick={toggleDiscover} className="slicknav_row">
+                  Discover Us <span className="slicknav_arrow">{showDiscover ? "-" : "+"}</span>
+                </div>
+                <ul style={{ display: showDiscover ? "block" : "none" }}>
+                  <li><Link href="/discoverus/whoweare" onClick={mobiletoggleNav}>Who We Are</Link></li>
+                  <li><Link href="/discoverus/team" onClick={mobiletoggleNav}>Our Team</Link></li>
+                </ul>
+              </li>
+
+              {!user ? (
+                <li><Link href="/auth/signin" onClick={mobiletoggleNav}>Sign in</Link></li>
+              ) : (
+                <>
+                  <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} onClick={mobiletoggleNav}>Edit Profile</Link></li>
+                  {!user.roleName.includes(ROLES.Admin) && (
+                    <>
+                      <li><Link href="/user/socialmedialinks" onClick={mobiletoggleNav}>Social Media</Link></li>
+                      <li><Link href="/user/blogs" onClick={mobiletoggleNav}>Blogs</Link></li>
+                      <li><Link href="/user/events" onClick={mobiletoggleNav}>Events</Link></li>
+                      <li><Link href="/user/gallery" onClick={mobiletoggleNav}>Gallery</Link></li>
+                    </>
+                  )}
+                  <li><Link href="/admin/password/change-password" onClick={mobiletoggleNav}>Change Password</Link></li>
+                  <li><a onClick={handleLogout} style={{ cursor: "pointer", color: "red" }}>Logout</a></li>
+                </>
+              )}
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
   );

@@ -69,8 +69,8 @@ const WhyChooseUs = () => {
                             </div>
                             <div className="why-choose-counters">
                                 <div className="why-choose-counter-item">
-                                    <h2><span className="counter">5</span>+</h2>
-                                    <p>Years of experience</p>
+                                    <h2><span className="counter">2024</span></h2>
+                                    <p>Since</p>
                                 </div>
                                 <div className="why-choose-counter-item">
                                     <h2><span className="counter">{homeAllVolunteersCount}</span>+</h2>

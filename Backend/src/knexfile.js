@@ -4,11 +4,11 @@
  */
 module.exports = {
   development: {
-    client: 'mysql',
+    client: 'mysql2',
     connection: {
       host: '147.93.29.95',
-      database: 'nbc',
-      user: 'nbc',
+      database: 'nbc_prod',
+      user: 'nbc_prod',
       password: 'Kmnb34b21!',
       port: 3306,
     },

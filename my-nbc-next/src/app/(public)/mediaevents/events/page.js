@@ -1,4 +1,4 @@
-import Events from '@/components/media-events/event/Events'
+import Events from '@/components/Home-pages/media-events/event/Events'
 import React from 'react'
 
 const page = () => {
