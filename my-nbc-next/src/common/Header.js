@@ -17,7 +17,7 @@ const Header = () => {
 
   const dispatch = useDispatch();
   const router = useRouter();
-  
+
   useEffect(() => {
     const handleScroll = () => {
       const header = document.querySelector('.header-sticky');
@@ -146,9 +146,17 @@ const Header = () => {
             </div>
           </div>
         </nav>
-
         {/* Mobile Nav (SlickNav-style) */}
         <div className="slicknav_menu d-lg-none">
+          <Link href="/" className="navbar-brand">
+            <Image
+              src="/images/NBC-Logo.png"
+              alt="Logo"
+              width={180}
+              height={87.31}
+              priority
+            />
+          </Link>
           <div className="slicknav_btn" onClick={toggleNav}>
             <span className="slicknav_icon">
               <span className="slicknav_icon-bar"></span>
