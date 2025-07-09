@@ -1,5 +1,6 @@
 EncrptionPassword = "5th@swn7*jdnsw";
 SMTP_MAIL_ADDRESS = "info@nangalbycycle.com";
+FRONTEND_STATIC_TOKEN = "39f7b82b1e154682cd406df2b73f14fb22aa5f8d7577df46d8bf59074df66e87";
 
 const ROLES = {
   Admin: "admin",
@@ -100,5 +101,6 @@ module.exports = {
   DONOR_PASSWORD,
   numberToString,
   stringToNumber,
-  rewriteUrl
+  rewriteUrl,
+  FRONTEND_STATIC_TOKEN
 };

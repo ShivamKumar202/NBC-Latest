@@ -2,6 +2,9 @@
 
 import axios from 'axios';
 
+
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 function getToken() {
   if (typeof window !== 'undefined') {
     const user = JSON.parse(localStorage.getItem('user'));

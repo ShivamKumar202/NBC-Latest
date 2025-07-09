@@ -7,8 +7,8 @@ module.exports = {
     client: 'mysql2',
     connection: {
       host: '147.93.29.95',
-      database: 'nbc_prod',
-      user: 'nbc_prod',
+      database: 'nbc',
+      user: 'nbc',
       password: 'Kmnb34b21!',
       port: 3306,
     },

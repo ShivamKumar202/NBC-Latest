@@ -3,6 +3,8 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ROLES, commonPaginatedState } from "../constants/index";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const newsSlice = createSlice({
   name: "news",
   initialState: {
@@ -110,6 +112,9 @@ export const getPaginatedNews = (search, page, pageSize, userId = null, isPublis
         userId,
         isPublished,
         isApproved,
+      },
+      headers: {
+        Authorization: `Bearer ${token}`,
       },
     });
     if (response.data.success) {
@@ -246,7 +251,7 @@ export const deleteNews = (id, userId) => async (dispatch) => {
   }
 };
 
-export const approveNews= (data) => async (dispatch) => {
+export const approveNews = (data) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/approve-news`, data,
@@ -272,7 +277,7 @@ export const approveNews= (data) => async (dispatch) => {
   }
 }
 
-export const disapproveNews= (data) => async (dispatch) => {
+export const disapproveNews = (data) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/disapprove-news`, data,

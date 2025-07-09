@@ -2,6 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const userSlice = createSlice({
   name: "user",
   initialState: {
@@ -69,6 +71,9 @@ export const getAllVolunteers = (search, page, pageSize, selectedVillage, isActi
     dispatch(setLoading(true));
     const response = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}/all-volunteers`, {
       params: { page, pageSize, search, selectedVillage, isActive },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
     if (response.data.success) {
       dispatch(getAllVolunteersSuccess(response.data.data));

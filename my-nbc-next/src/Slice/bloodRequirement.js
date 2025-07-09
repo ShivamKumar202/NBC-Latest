@@ -3,6 +3,8 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 import { getUserInfoFromToken, ROLES, commonPaginatedState } from "../constants/index";
 
+const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
+
 const bloodRequirementSlice = createSlice({
   name: "bloodRequirement",
   initialState: {
@@ -108,6 +110,9 @@ export const getPaginatedRequests = (search, page, pageSize, selectedBloodGroup)
         search,
         selectedBloodGroup
       },
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
     });
     if (response.data.success) {
       dispatch(getAllRequestsSuccess(response.data));
@@ -127,6 +132,7 @@ export const addRequirement = (data, reset, router) => async (dispatch) => {
     const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/add-requirement`, data, {
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
     });
     if (response.data.success) {
@@ -170,10 +176,10 @@ export const updateRequirement = (id, data, navigate) => async (dispatch) => {
     dispatch(setLoading(true));
     const response = await axios.post(
       `${process.env.NEXT_PUBLIC_API_URL}/update-requirement/${id}`, data, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }
     );
     if (response.status === 200) {
       var userInfo = getUserInfoFromToken();
@@ -244,7 +250,7 @@ export const approveBloodRequirement = (data) => async (dispatch) => {
   }
 }
 
-export const disApproveBloodRequirement= (data) => async (dispatch) => {
+export const disApproveBloodRequirement = (data) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/disapprove-requirement`, data,

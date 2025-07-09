@@ -32,6 +32,7 @@ const SpecializedCategoryController = require("../controllers/specializedCategor
 const PersonSpecializedSkillController = require("../controllers/personSpecializedSkillController");
 const EventCategoryController = require("../controllers/eventCategoryController");
 const guestUserController = require("../controllers/guestUserController");
+const verifyFrontendToken = require("../../middelware/authGuard");
 const router = express.Router();
 
 // User login 
@@ -76,7 +77,7 @@ router.get("/all-professions", MasterController.getAllProfession);
 
 // Volunteer CRUD
 router.post("/add-volunteer", userMulter.single("userProfile"), volunteerController.addVolunteer);
-router.get("/all-volunteers", volunteerController.getAllVolunteers);
+router.get("/all-volunteers", verifyFrontendToken, volunteerController.getAllVolunteers);
 router.get("/volunteer/:id", volunteerController.getVolunteer);
 router.put("/update-volunteer/:id", userMulter.single("userProfile"), volunteerController.updateVolunteer);
 router.delete("/delete-volunteer/:id", volunteerController.deleteVolunteer);
@@ -84,7 +85,7 @@ router.post("/upgradeTovolunteer", volunteerController.UpgradeToVolunteer);
 
 //Skilled Person CRUD
 router.post("/add-skilledperson", userMulter.single("userProfile"), skilledPersonController.addSkilledPerson);
-router.get("/all-skilledPersons", skilledPersonController.getAllSkilledPersons);
+router.get("/all-skilledPersons", verifyFrontendToken, skilledPersonController.getAllSkilledPersons);
 router.get("/skilledPerson/:id", skilledPersonController.getSkilledPerson);
 router.put("/update-skilledPerson/:id", skilledPersonController.updateSkilledPerson);
 router.delete("/delete-skilledPerson/:id", skilledPersonController.deleteSkilledPerson);
@@ -92,8 +93,8 @@ router.post("/upgradeToMember", skilledPersonController.UpgradeToMember);
 
 // Blood Donor CRUD
 router.post("/add-donor", userMulter.single("userProfile"), DonorController.createdonor);
-router.get("/all-donors", DonorController.getAllDonors);
-router.get("/donor/:id", DonorController.getDonor);
+router.get("/all-donors", verifyFrontendToken, DonorController.getAllDonors);
+router.get("/donor/:id", verifyFrontendToken, DonorController.getDonor);
 router.put("/update-donor/:id", userMulter.single("userProfile"), DonorController.updateDonor);
 router.delete("/delete-donor/:id", DonorController.deleteDonor);
 router.post("/upgradeTodonor", DonorController.upgradeTodonor);
@@ -107,7 +108,7 @@ router.delete("/delete-request/:id", contactController.deleteContactById);
 
 // Event CRUD       
 router.post("/add-event", Eventupload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'additionalThumbnail', maxCount: 10 }]), evenController.createEvent);
-router.get("/all-events", eventController.getAllevents);
+router.get("/all-events",  verifyFrontendToken, eventController.getAllevents);
 router.get("/all-RequestEvents", eventController.getAllrequestevents);
 router.put("/approveEvent/:id", evenController.updateEventActivation);
 router.get("/event/:id", eventController.geteventById);
@@ -135,7 +136,7 @@ router.post("/attendedEvent", ParticipantController.attendedEvent);
 
 // Blog CRUD
 router.post("/add-news", newsUpload.fields([{ name: 'thumbnail', maxCount: 1 }]), NewsController.addNews);
-router.get("/paginated-news", NewsController.getPaginatedNews);
+router.get("/paginated-news", verifyFrontendToken, NewsController.getPaginatedNews);
 router.get("/get-news/:title", NewsController.getNewsByTitle);
 router.get("/getNewsById/:id", NewsController.getNewsById);
 router.post("/update-news/:id", newsUpload.fields([{ name: 'thumbnail', maxCount: 1 }]), NewsController.updateNews);
@@ -149,7 +150,7 @@ router.get('/news-allcomments', NewsController.getAllNewsComments);
 
 // Blog CRUD
 router.post("/add-blog", upload.fields([{ name: 'thumbnail', maxCount: 1 }]), BlogController.addBlog);
-router.get("/paginated-blogs", BlogController.getPaginatedBlogs);
+router.get("/paginated-blogs", verifyFrontendToken,  BlogController.getPaginatedBlogs);
 router.get("/get-blog/:title", BlogController.getBlogByTitle);
 router.get("/getBlogById/:id", BlogController.getBlogById);
 router.post("/update-blog/:id", upload.fields([{ name: 'thumbnail', maxCount: 1 }]), BlogController.updateBlog);
@@ -176,7 +177,7 @@ router.delete("/delete-faq/:id", FaqController.deleteFaqById);
 
 //GALLERY CRUD
 router.post("/add-image", galleryMulter.single("image"), galleryController.createImage);
-router.get("/images", galleryController.getPaginatedImages);
+router.get("/images", verifyFrontendToken, galleryController.getPaginatedImages);
 router.get("/all-images", galleryController.getAllImages);
 router.delete('/delete-image/:id', galleryController.deleteImageById);
 router.post('/approve-image', galleryController.approveImage);
@@ -195,7 +196,7 @@ router.get("/all-auditlogs", MasterController.getAllAuditLogs);
 
 //Nangal Heroes
 router.post("/add-hero", heroMulter.single("photo_url"), heroController.addHero);
-router.get("/heroes", heroController.getPaginatedHeroes);
+router.get("/heroes", verifyFrontendToken, heroController.getPaginatedHeroes);
 router.get("/hero-detail/:id", heroController.getHero);
 router.post("/update-hero/:id", heroMulter.single("photo_url"), heroController.updateHero);
 router.delete("/delete-hero/:id", heroController.deleteHero);
@@ -204,8 +205,8 @@ router.delete("/delete-hero/:id", heroController.deleteHero);
 router.get("/get-community-stats", MasterController.getCommunityStats);
 
 //Blood Requirement Crud
-router.post("/add-requirement", BloodRequirementController.createRequest);
-router.get("/all-requirements", BloodRequirementController.getAllBloodRequirementRequests);
+router.post("/add-requirement", verifyFrontendToken, BloodRequirementController.createRequest);
+router.get("/all-requirements", verifyFrontendToken, BloodRequirementController.getAllBloodRequirementRequests);
 router.get("/get-requirement/:id", BloodRequirementController.getBloodRequirement);
 router.post("/update-requirement/:id", BloodRequirementController.updateBloodRequirement);
 router.delete("/delete-requirement/:id", BloodRequirementController.deleteBloodRequirementRequestById);
