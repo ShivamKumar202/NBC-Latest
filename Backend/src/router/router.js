@@ -178,7 +178,7 @@ router.delete("/delete-faq/:id", FaqController.deleteFaqById);
 //GALLERY CRUD
 router.post("/add-image", galleryMulter.single("image"), galleryController.createImage);
 router.get("/images", verifyFrontendToken, galleryController.getPaginatedImages);
-router.get("/all-images", galleryController.getAllImages);
+router.get("/all-images", verifyFrontendToken, galleryController.getAllImages);
 router.delete('/delete-image/:id', galleryController.deleteImageById);
 router.post('/approve-image', galleryController.approveImage);
 router.post('/disapprove-image', galleryController.disApproveImage);

@@ -221,6 +221,9 @@ export const getAllImages = (category_id = null) => async (dispatch) => {
       `${process.env.NEXT_PUBLIC_API_URL}/all-images`,
       {
         params: category_id ? { category_id } : {},
+        headers: {
+          // Authorization: `Bearer ${token}`,
+        },
       }
     );
 
