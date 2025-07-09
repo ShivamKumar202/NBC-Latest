@@ -1,4 +1,5 @@
-import EventView from '@/components/media-events/event/EventView'
+
+import EventView from '@/components/Home-pages/media-events/event/EventView'
 import React from 'react'
 
 const page = () => {
