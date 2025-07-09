@@ -222,7 +222,7 @@ export const getAllImages = (category_id = null) => async (dispatch) => {
       {
         params: category_id ? { category_id } : {},
         headers: {
-          // Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${token}`,
         },
       }
     );
