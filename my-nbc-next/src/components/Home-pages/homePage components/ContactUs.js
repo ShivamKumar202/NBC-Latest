@@ -43,15 +43,6 @@ const ContactUs = () => {
 
                     <div className="col-lg-6">
                         <div className="intro-video-box">
-                            <div className="video-play-button">
-                                <a
-                                    href="https://www.youtube.com/watch?v=Y-x0efG1seA"
-                                    className="popup-video"
-                                    data-cursor-text="Play"
-                                >
-                                    <i className="fa-solid fa-play"></i>
-                                </a>
-                            </div>
                         </div>
                     </div>
 

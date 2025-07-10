@@ -889,7 +889,6 @@ header.main-header .header-sticky.hide {
 
 .hero {
 	position: relative;
-	background: url('/images/hero-bg.jpg');
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
@@ -1651,6 +1650,7 @@ header.main-header .header-sticky.hide {
 
 .why-choose-image-1 figure,
 .why-choose-image-2 figure {
+	pointer-events: none;
 	display: block;
 	overflow: hidden;
 	border-radius: 50%;

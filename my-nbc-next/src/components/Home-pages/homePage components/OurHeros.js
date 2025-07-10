@@ -24,12 +24,6 @@ const OurHeros = () => {
                 <div className="hero-btn">
                   <Link href='/auth/register' className="btn-default">Become a Volunteer</Link>
                 </div>
-                {/* <div className="video-play-button">
-                  <p>Play video</p>
-                  <a href="https://www.youtube.com/watch?v=Y-x0efG1seA" className="popup-video" data-cursor-text="Play">
-                    <i className="fa-solid fa-play"></i>
-                  </a>
-                </div> */}
               </div>
             </div>
           </div>

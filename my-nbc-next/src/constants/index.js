@@ -399,5 +399,35 @@ Although now retired, Dr. Naresh continues to remain active in community health 
     Beyond his professional accomplishments, Ramesh is a passionate advocate for physical fitness. Between 2013 and 2023, he completed an astounding 101 half-marathons across all six continents. In his free time, he enjoys tennis, badminton, squash, reading, hiking, camping, wildlife photography, and socializing.  
     <br/><br/>
     His multifaceted expertise, discipline, and global perspective make him a valuable guide and mentor for our community. We are excited to benefit from his leadership, insights, and unwavering dedication to excellence.</p></div>`
-  }
+  },
+  {
+    id: 'Anurag-Yadav',
+    name: 'Mr. Anurag Yadav | CEO – IHH Healthcare India',
+    role: 'Mentor',
+    image: "/images/author1.png",
+    description:
+      "Mr. Anurag Yadav, CEO of Gleneagles Healthcare India (part of IHH Healthcare), is a highly respected leader in the healthcare sector and serves as a mentor for Nangal by Cycle (NBC). With over 25 years of leadership experience, Mr. Yadav brings strategic insight and unwavering support to our mission.",
+    sections: [
+      {
+        title: 'Visionary Leadership in Healthcare',
+        content:
+          "As CEO of Gleneagles Healthcare India, Mr. Yadav leads the strategic direction and growth of the hospital chain. His previous roles span Fortis Healthcare, Manipal Health Enterprises, and Sakra World Hospital, alongside stints at Hutchison Telecom and Coca-Cola India.",
+      },
+      {
+        title: 'Impressive Academic & Professional Background',
+        content:
+          "Mr. Yadav is a Fellow Chartered Accountant and holds a Master’s in Commerce and a Law Degree. He’s a seasoned board member, audit committee chair, and has led IPOs, mergers, acquisitions, and greenfield hospital projects across India.",
+      },
+      {
+        title: 'A Trusted Mentor',
+        content:
+          "A mentor since 1996 to our founder Mr. Rohit Garg, Mr. Yadav’s guidance has been instrumental since their Hutchison Telecom days. His warm leadership style and strategic vision continue to inspire NBC’s journey.",
+      },
+      {
+        title: 'Driving Community Transformation',
+        content:
+          "At NBC, Mr. Yadav’s mentorship helps align our work with principles of health, sustainability, and active living. His commitment supports our outreach across 100+ villages, promoting well-being and environmental consciousness.",
+      },
+    ],
+  },
 ];

@@ -12,7 +12,7 @@ const Gallery = () => {
   const router = useRouter();
 
   const { allImages, galleryCategory } = useSelector((state) => state.image);
-  console.log(allImages);
+
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   useEffect(() => {
