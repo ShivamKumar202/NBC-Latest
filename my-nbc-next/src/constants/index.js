@@ -274,46 +274,33 @@ export const teamMembers = [
     role: "Brand Ambassador - NBC",
     image: "/images/karanImg.jpg",
     description: "Meet Karan Chaudhary, dedicated pharmacist born on February 22, 1991, who has been running his family-owned pharmacy since 1984 alongside his father. However, Karan's impact extends far beyond his professional life. Karan's commitment to community service has earned him recognition as the District Organising Secretary of RDCA. He has also been awarded by the Government of Punjab as a Covid Warrior for his selfless service during the pandemic.",
-    long_description: `<h4 style="font-weight:500">Pharmacist with Passion for Sports and Community Service </h4> 
-    <p>Meet Karan Chaudhary, dedicated pharmacist born on February 22, 1991, who has been running his family- owned pharmacy since 1984 alongside his father.However, Karan's impact extends far beyond his professional life.</p>
-
-    <div class="mt-3">
- <h4 style="font-weight:500">A Sports Enthusiast</h4>
-<p>In his free time, Karan enjoys playing golf and cycling, which reflects his love for fitness and the outdoors.This passion has also driven him to organize various sports events, including:</p>
-
-<ul class="m-0">
-<li>Bhakra Nangal Wheels and Stride: Punjab's largest cyclothon and marathon event</li>
-<li>Pedal of Honour: Punjab's biggest online cycling event</li>
-<li>Numerous marathons and sports events promoting community participation</li>
-</ul>
-</div>
-
-<div class="mt-3">
-<h4 style="font-weight:500">Recognized Community Leader</h4>
-<p>Karan's commitment to community service has earned him recognition as the District Organising Secretary of RDCA. He has also been awarded by the Government of Punjab as a Covid Warrior for his selfless service during the pandemic.</p>
-</div>
-
-<div class="mt-3">
-<h4 style="font-weight:500">Dedicated Activist</h4>
-<h6>Karan is consistent promoter and supporter of events focused on:</h6>
-
-<ul class="m-0">
-<li>Sports and fitness</li>
-<li>People awareness and education</li>
-<li>Plantation and environmental conservation Promoting Nangal By Cycle As Brand Ambassador, Karan is excited to promote Nangal By Cycle, website that aligns with his values and passions.Through this partnership, he aims to inspire others to adopt a healthy and sustainable lifestyle.With his unique blend of professional expertise, sports enthusiasm, and community spirit, Karan Chaudhary is an inspiring individual making a positive impact in his community.</li>
-</ul>
-</div>
-
-<div class="mt-3">
-<h4 style="font-weight:500">Promoting Nangal By Cycle</h4>
-<div>
-<p>
-As Brand Ambassador, Karan is excited to promote <b>Nangal By Cycle</b>, website that aligns with his values and passions. Through this partnership, he aims to inspire others to adopt a healthy and sustainable lifestyle.
-With his unique blend of professional expertise, sports enthusiasm, and community spirit, Karan Chaudhary is an inspiring individual making a positive impact in his community.
-</p>
-</div>
-`
-
+    sections: [
+      {
+        title: "Pharmacist with a Community Focus",
+        content:
+          "Karan Chaudhary, born on February 22, 1991, is a passionate pharmacist managing his family-run pharmacy, established in 1984. Working alongside his father, Karan has been a constant source of healthcare support in the community — but his contributions go far beyond his profession.",
+      },
+      {
+        title: "A Sports Enthusiast and Event Organizer",
+        content:
+          "Karan is an avid golfer and cyclist, deeply passionate about fitness and outdoor activities. He has spearheaded numerous community sporting events, including:\n\n• Bhakra Nangal Wheels and Stride – Punjab's largest cyclothon and marathon\n• Pedal of Honour – the biggest online cycling event in Punjab\n• Various marathons and fitness initiatives promoting community participation",
+      },
+      {
+        title: "Recognized Community Leader",
+        content:
+          "Karan’s dedication to community service earned him the role of District Organising Secretary of RDCA. During the COVID-19 pandemic, his selfless service was recognized by the Government of Punjab with the prestigious Covid Warrior award.",
+      },
+      {
+        title: "Active Advocate for Awareness and Sustainability",
+        content:
+          "Karan is a consistent promoter of causes that foster community well-being. His work supports:\n\n• Sports and fitness initiatives\n• Awareness and educational drives\n• Environmental conservation and plantation campaigns",
+      },
+      {
+        title: "Promoting Nangal By Cycle",
+        content:
+          "As Brand Ambassador of Nangal by Cycle, Karan proudly promotes values that mirror his own — health, sustainability, and active living. Through this platform, he aims to inspire others to embrace a healthy lifestyle and connect deeply with their community and environment.",
+      },
+    ],
   },
   {
     id: 'Tarun-Kumar',
@@ -321,10 +308,28 @@ With his unique blend of professional expertise, sports enthusiasm, and communit
     role: 'Director – Legal & Compliance',
     image: "/images/tarunImg.jpg",
     description: 'Tarun, distinguished law graduate from the prestigious Panjab University, Chandigarh, is specialist in Real Estate transactions. Renowned for his go-getter approach and disciplined work ethic, Tarun brings exceptional energy and dedication to his legal practice. With extensive experience in court proceedings and legal drafting, he effectively represents corporates and builders, making him a powerhouse in the legal field.',
-    long_description: `<div>
-    <p>Tarun, distinguished law graduate from the prestigious Panjab University, Chandigarh, is specialist in Real Estate transactions. Renowned for his go-getter approach and disciplined work ethic, Tarun brings exceptional energy and dedication to his legal practice. With extensive experience in court proceedings and legal drafting, he effectively represents corporates and builders, making him a powerhouse in the legal field.
-Beyond his professional achievements, Tarun is a nature lover and avid cyclist. He channels his passion for cycling into his dynamic and energetic legal practice, demonstrating the same enthusiasm and commitment in both arenas. Additionally, Tarun is a talented photographer, capturing the beauty of nature through his lens. His unique blend of legal expertise, passion for the outdoors, and artistic talent make him an invaluable asset to our community support team.</p>
-    </div>`,
+    sections: [
+      {
+        title: 'Legal Expert in Real Estate',
+        content:
+          "Tarun Kumar is a distinguished law graduate from Panjab University, Chandigarh, with deep expertise in Real Estate transactions. He has built a strong reputation for representing corporates and builders in complex legal matters with precision and professionalism.",
+      },
+      {
+        title: 'Driven and Disciplined Professional',
+        content:
+          "Known for his go-getter attitude and strong work ethic, Tarun brings unmatched energy to his legal practice. His extensive experience spans court proceedings, legal drafting, and compliance advisory, making him a formidable presence in the legal domain.",
+      },
+      {
+        title: 'Cyclist, Nature Lover & Photographer',
+        content:
+          "Outside of law, Tarun is an avid cyclist and nature enthusiast. His love for the outdoors fuels his dynamic personality and helps maintain a healthy work-life balance. He also expresses his creative side through photography, capturing the natural world with a unique perspective.",
+      },
+      {
+        title: 'Valuable Contributor to NBC',
+        content:
+          "As Director of Legal & Compliance at Nangal by Cycle, Tarun’s multifaceted skills contribute to the team’s strategic and legal strength. His combination of legal acumen, passion for nature, and artistic vision makes him an indispensable part of the NBC community.",
+      },
+    ],
   },
   {
     id: 'Ajay-bansal',
@@ -332,18 +337,33 @@ Beyond his professional achievements, Tarun is a nature lover and avid cyclist. 
     role: "Director - Content and Creativity",
     image: "/images/ajayImg.jpg",
     description: "With over 25 years of experience in the graphic design industry, Ajay has mastered the art of transforming concepts into impactful visual experiences. Specializing in branding, print design, and digital media, he has built diverse portfolio across sectors like corporate, retail, healthcare, education, and non-profits.",
-    long_description: `<div><p>With over 25 years of experience in the graphic design industry, 
-    Ajay has mastered the art of transforming concepts into impactful visual experiences. 
-    Specializing in branding, print design, and digital media, he has built diverse portfolio across sectors like corporate, retail, 
-    healthcare, education, and non-profits. Ajay has worked with renowned brands and small businesses alike, 
-    helping them establish and elevate their visual identities.Known for his keen eye for detail, innovative design thinking, 
-    and ability to stay ahead of trends, Ajay consistently delivers solutions that are both visually stunning and effective in driving engagement 
-    and results. His wide-ranging expertise spans logo design, typography, web design, and user interface (UI) development. 
-    Whether leading Creative Team or working independently, Ajay brings blend of technical expertise and artistic flair to every project, 
-    ensuring a cohesive visual message that resonates with target audiences.In addition to his design work, 
-    Ajay is passionate about mentoring the next generation of designers and sharing insights on industry trends, 
-    software advancements, and design theory. His career is marked by continuous learning and innovation, 
-    making him an invaluable asset to our community support website project.</p></div>`
+    sections: [
+      {
+        title: 'A Design Veteran with 25+ Years of Experience',
+        content:
+          "Ajay brings over two decades of expertise in the graphic design industry. His career spans branding, print design, and digital media, creating powerful visual identities for both global brands and small businesses.",
+      },
+      {
+        title: 'Mastering Multi-Sector Creativity',
+        content:
+          "Ajay’s portfolio includes work across a range of sectors such as corporate, retail, healthcare, education, and non-profits. His ability to adapt his creative vision to meet diverse needs makes him a versatile and reliable design professional.",
+      },
+      {
+        title: 'Innovative and Detail-Oriented',
+        content:
+          "Known for his attention to detail and trend-savvy approach, Ajay delivers visually compelling and effective solutions. His skill set includes logo design, typography, web design, and UI development — always ensuring audience-focused and impactful results.",
+      },
+      {
+        title: 'Mentor and Creative Leader',
+        content:
+          "Beyond design execution, Ajay leads creative teams with a balance of technical acumen and artistic flair. He is also a passionate mentor, sharing his knowledge on design theory, software tools, and evolving industry trends with aspiring designers.",
+      },
+      {
+        title: 'Driving NBC’s Visual Identity',
+        content:
+          "As Director of Content and Creativity at NBC, Ajay plays a pivotal role in shaping the platform’s visual communication. His dedication to clarity, storytelling, and consistent design contributes significantly to our outreach and engagement efforts.",
+      },
+    ],
   },
   {
     id: 'Naresh',
@@ -353,36 +373,59 @@ Beyond his professional achievements, Tarun is a nature lover and avid cyclist. 
     description: `
     Dr. Naresh, highly respected medical professional, has dedicated his career to public healthcare. He served as the Head of the Government Hospital in Nangal, Punjab, where he played pivotal role in improving the medical infrastructure and providing exceptional healthcare services to the local community. His leadership and commitment to patient care have earned him widespread recognition.
 
- 
-
-Dr. Naresh has been instrumental in modernizing the hospital's facilities, introducing advanced medical practices, and ensuring that the hospital meets the growing needs of the region. His expertise spans various aspects of healthcare management, and his hands-on approach to treating patients has made him a beloved figure in Nangal Area.
-
-    `,
-    long_description: `
-    <div>
-    <p>
-    Dr. Naresh, highly respected medical professional, has dedicated his career to public healthcare. He served as the Head of the Government Hospital in Nangal, Punjab, where he played pivotal role in improving the medical infrastructure and providing exceptional healthcare services to the local community. His leadership and commitment to patient care have earned him widespread recognition.
-Dr. Naresh has been instrumental in modernizing the hospital's facilities, introducing advanced medical practices, and ensuring that the hospital meets the growing needs of the region. His expertise spans various aspects of healthcare management, and his hands-on approach to treating patients has made him a beloved figure in Nangal Area.
-Although now retired, Dr. Naresh continues to remain active in community health initiatives, sharing his wealth of experience to mentor young doctors and contribute to health awareness campaigns. His dedication to public service and his profound impact on Nangal’s healthcare system leave lasting legacy.
-    </p>
-    </div>
-    `
+    Dr. Naresh has been instrumental in modernizing the hospital's facilities, introducing advanced medical practices, and ensuring that the hospital meets the growing needs of the region. His expertise spans various aspects of healthcare management, and his hands-on approach to treating patients has made him a beloved figure in Nangal Area.
+  `,
+    sections: [
+      {
+        title: 'Veteran Healthcare Leader',
+        content:
+          "Dr. Naresh is a highly respected medical professional known for his lifelong dedication to public healthcare. As the former Head of the Government Hospital in Nangal, he was instrumental in transforming the institution into a center of modern medical excellence.",
+      },
+      {
+        title: 'Transforming Healthcare in Nangal',
+        content:
+          "Under his leadership, the hospital saw major advancements in infrastructure and service delivery. Dr. Naresh introduced advanced medical practices and played a key role in expanding the hospital’s capacity to meet the needs of the growing local population.",
+      },
+      {
+        title: 'A Trusted and Beloved Physician',
+        content:
+          "Known for his hands-on approach and compassionate care, Dr. Naresh built strong bonds with the community. His leadership and consistent commitment to patient well-being earned him immense trust and admiration from both patients and staff.",
+      },
+      {
+        title: 'Continuing Impact Post-Retirement',
+        content:
+          "Though retired, Dr. Naresh remains actively involved in community health initiatives. He mentors young doctors and contributes to health awareness campaigns, continuing to share his vast experience for the betterment of society.",
+      },
+    ],
   },
   {
     id: 'Abhishek',
     name: 'Abhishek',
     role: "Explorer-in-Chief",
     image: "/images/abhishekImg.jpg",
-    "description": "Abhishek, the founder of the popular Instagram handle @primetime_with_abhishek, is a passionate content creator dedicated to showcasing the rich cultural heritage and scenic beauty of the Nangal region. As Explorer-in-Chief, he brings his expertise in digital storytelling and community outreach to highlight and preserve the essence of Punjab’s traditions, events, and landscapes.",
-    "long_description": `<div><p>We are thrilled to welcome Abhishek, the founder of the popular Instagram handle @primetime_with_abhishek, to the Nangal by Cycle core team as our Explorer-in-Chief.  
-    <br/><br/>
-    Hailing from Bhabour Sahib, Abhishek is a dedicated content creator committed to promoting the rich cultural heritage and scenic beauty of the Nangal region. Through his engaging content, he passionately captures the essence of Punjab's traditions, events, and landscapes, helping to spread awareness and appreciation for the local culture.  
-    <br/><br/>
-    His deep-rooted connection to the community is evident in his work, having showcased various facets of Nangal, including the historic Bhado Ashtmi Mela at Sri Bhabour Sahib. Abhishek's dedication to social work and community engagement aligns perfectly with the mission of Nangal by Cycle, making him a valuable addition to our team.  
-    <br/><br/>
-    As Explorer-in-Chief, Abhishek will lead initiatives to explore and document the hidden gems of our region, inspiring both locals and visitors to appreciate and preserve our heritage. His expertise in digital storytelling and community outreach will play a crucial role in driving our vision forward.  
-    <br/><br/>
-    We look forward to the exciting journeys and stories that Abhishek will bring to the Nangal by Cycle community, further strengthening our efforts to celebrate and protect our cultural and natural heritage.</p></div>`
+    description: "Abhishek, the founder of the popular Instagram handle @primetime_with_abhishek, is a passionate content creator dedicated to showcasing the rich cultural heritage and scenic beauty of the Nangal region. As Explorer-in-Chief, he brings his expertise in digital storytelling and community outreach to highlight and preserve the essence of Punjab’s traditions, events, and landscapes.",
+    sections: [
+      {
+        title: 'Passionate Storyteller of Punjab',
+        content:
+          "Abhishek, the creative mind behind @primetime_with_abhishek, is renowned for promoting the cultural richness and natural beauty of the Nangal region through compelling digital content. His visual storytelling has sparked appreciation for Punjab's traditions and vibrant landscapes.",
+      },
+      {
+        title: 'Rooted in the Community',
+        content:
+          "A native of Bhabour Sahib, Abhishek's work reflects a deep connection to the land and its people. He has covered iconic local events such as the Bhado Ashtmi Mela at Sri Bhabour Sahib, helping to elevate community stories to a broader audience.",
+      },
+      {
+        title: 'Explorer-in-Chief at NBC',
+        content:
+          "In his role at Nangal by Cycle, Abhishek leads initiatives to explore, document, and showcase hidden gems of the region. His efforts inspire residents and visitors alike to rediscover and protect the area’s cultural and natural heritage.",
+      },
+      {
+        title: 'Driving Cultural Awareness',
+        content:
+          "With a strong commitment to social work and community engagement, Abhishek brings value through digital outreach and grassroots storytelling. His involvement amplifies NBC’s mission to preserve heritage, promote sustainability, and foster local pride.",
+      },
+    ],
   },
   {
     id: 'Ramesh-Chandra-Singh',
@@ -390,15 +433,28 @@ Although now retired, Dr. Naresh continues to remain active in community health 
     role: "Mentor",
     image: "/images/rameshImg.PNG",
     description: "Ramesh Chandra Singh is a seasoned security expert and former IPS officer with over 30 years of global experience in high-risk environments. Currently serving as the United Nations Security Adviser for Sri Lanka and Maldives, he brings a wealth of expertise in crisis management, counter-terrorism, and leadership.",
-    long_description: `<div><p>We are honored to welcome Ramesh Chandra Singh to the Nangal by Cycle core team as a Mentor.  
-    <br/><br/>
-    Currently serving as the United Nations Security Adviser for Sri Lanka and Maldives, Ramesh brings over three decades of experience in international security and crisis response. His career has taken him to some of the world’s most challenging regions, including Sierra Leone, Darfur, South Sudan, Lebanon, Nigeria, Yemen, Azerbaijan, and Bangladesh.  
-    <br/><br/>
-    Before joining the UN, Ramesh served 20 years in the Punjab cadre of the Indian Police Service (IPS), specializing in crime prevention, anti-corruption, counter-terrorism, and close protection. A notable highlight of his service includes leading the Close Protection Team for former Indian Prime Minister Atal Bihari Vajpayee.  
-    <br/><br/>
-    Beyond his professional accomplishments, Ramesh is a passionate advocate for physical fitness. Between 2013 and 2023, he completed an astounding 101 half-marathons across all six continents. In his free time, he enjoys tennis, badminton, squash, reading, hiking, camping, wildlife photography, and socializing.  
-    <br/><br/>
-    His multifaceted expertise, discipline, and global perspective make him a valuable guide and mentor for our community. We are excited to benefit from his leadership, insights, and unwavering dedication to excellence.</p></div>`
+    sections: [
+      {
+        title: 'Global Security Leadership',
+        content:
+          "Ramesh Chandra Singh currently serves as the United Nations Security Adviser for Sri Lanka and Maldives. With over 30 years of international experience, he has worked in some of the most challenging and volatile regions, including Sierra Leone, Darfur, South Sudan, Lebanon, Nigeria, Yemen, Azerbaijan, and Bangladesh.",
+      },
+      {
+        title: 'Distinguished IPS Career',
+        content:
+          "Before joining the United Nations, Ramesh served for 20 years in the Punjab cadre of the Indian Police Service (IPS). He specialized in crime prevention, anti-corruption, counter-terrorism, and close protection. A highlight of his career was leading the Close Protection Team for former Indian Prime Minister Atal Bihari Vajpayee.",
+      },
+      {
+        title: 'Passion for Fitness and Adventure',
+        content:
+          "Between 2013 and 2023, Ramesh completed 101 half-marathons across all six continents — a testament to his passion for fitness and discipline. Outside of work, he enjoys playing tennis, badminton, and squash, and also finds joy in reading, hiking, camping, and wildlife photography.",
+      },
+      {
+        title: 'Inspiring Mentor at NBC',
+        content:
+          "We are honored to have Ramesh as a Mentor at Nangal by Cycle. His multifaceted expertise, leadership experience, and global perspective provide invaluable guidance to our team and community. His dedication to excellence and active living aligns perfectly with our mission.",
+      },
+    ],
   },
   {
     id: 'Anurag-Yadav',

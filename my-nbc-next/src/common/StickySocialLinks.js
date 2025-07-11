@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
 import {
@@ -37,13 +37,21 @@ const containerStyle = {
 
 const StickySocialLinks = () => {
   const [isPlaying, setIsPlaying] = useState(false);
-  //  const [volume, setVolume] = useState(1); // Default full volume
   const audioRef = useRef(null);
 
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
-      audio.play()
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(error => {
+            console.warn('Autoplay prevented by browser:', error);
+          });
+      }
     }
   }, []);
 
@@ -71,22 +79,46 @@ const StickySocialLinks = () => {
       : baseIconStyle.boxShadow,
   };
 
-  // const handleVolumeChange = (e) => {
-  //   const newVolume = parseFloat(e.target.value);
-  //   setVolume(newVolume);
-  //   if (audioRef.current) {
-  //     audioRef.current.volume = newVolume;
-  //   }
-  // };
-
   return (
     <div style={containerStyle}>
-      <a href="https://www.facebook.com/officialnangalbycycle" target="_blank" rel="noopener noreferrer" style={baseIconStyle}><FaFacebookF /></a>
-      <a href="https://x.com/nangalbycycle_" target="_blank" rel="noopener noreferrer" style={baseIconStyle}><FaXTwitter /></a>
-      <a href="https://www.instagram.com/nangalbycycle" target="_blank" rel="noopener noreferrer" style={baseIconStyle}><FaInstagram /></a>
-      <a href="https://www.youtube.com/@Nangalbycycle" target="_blank" rel="noopener noreferrer" style={baseIconStyle}><FaYoutube /></a>
+      <a
+        href="https://www.facebook.com/officialnangalbycycle"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={baseIconStyle}
+        title="Facebook"
+      >
+        <FaFacebookF />
+      </a>
+      <a
+        href="https://x.com/nangalbycycle_"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={baseIconStyle}
+        title="Twitter/X"
+      >
+        <FaXTwitter />
+      </a>
+      <a
+        href="https://www.instagram.com/nangalbycycle"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={baseIconStyle}
+        title="Instagram"
+      >
+        <FaInstagram />
+      </a>
+      <a
+        href="https://www.youtube.com/@Nangalbycycle"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={baseIconStyle}
+        title="YouTube"
+      >
+        <FaYoutube />
+      </a>
 
-      <div onClick={toggleAudio} style={playPauseButtonStyle}>
+      <div onClick={toggleAudio} style={playPauseButtonStyle} title={isPlaying ? 'Pause Music' : 'Play Music'}>
         {isPlaying ? <FaPause /> : <FaPlay />}
       </div>
 
@@ -94,32 +126,6 @@ const StickySocialLinks = () => {
         <source src="/images/Koshish Tan Kariye - Satinder Sartaaj.mp3" type="audio/mp3" />
         Your browser does not support the audio element.
       </audio>
-
-      {/* <input
-        type="range"
-        min="0"
-        max="1"
-        step="0.01"
-        value={volume}
-        onChange={handleVolumeChange}
-        style={{ transform: 'rotate(-90deg)', width: '80px', alignSelf: 'center' }}
-        title="Volume"
-      />
-
-      {/* 🎶 Audio Element */}
-      {/* <audio ref={audioRef} loop preload="auto">
-        <source src="/images/Koshish Tan Kariye - Satinder Sartaaj.mp3" type="audio/mp3" />
-        Your browser does not support the audio element.
-      </audio> */}
-
-      {/* 🔁 CSS Keyframes (Inject with style tag) */}
-      {/* <style>{`
-        @keyframes pulse {
-          0% { transform: scale(1); }
-          50% { transform: scale(1.15); }
-          100% { transform: scale(1); }
-        }
-      `}</style> */} 
     </div>
   );
 };
