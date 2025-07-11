@@ -69,9 +69,9 @@ const UserHeader = ({ mobiletoggleNav }) => {
                             <nav id="navigation" className="navigation d-none d-lg-inline-block">
                                 <ul>
                                     <li>
-                                        <a className="nav-link" href="/" >
+                                        <Link className="nav-link" href="/" >
                                             Home
-                                        </a>
+                                        </Link>
                                     </li>
 
                                     <li className="menu-item-has-children">
