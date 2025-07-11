@@ -16,7 +16,6 @@ const socialMediaslice = createSlice({
       state.isLoading = false;
     },
     getUserLinkSuccess: (state, action) => {
-      // debugger
       state.userlinks = action.payload;
       state.isLoading = false;
     },
@@ -74,12 +73,10 @@ export const getAllLinks =
 
 export const userLinks = (id) => async (dispatch) => {
   try {
-    debugger
     dispatch(setLoading(true));
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_API_URL}/user-links/${id}`, {
     });
-    // debugger
     if (response.status === 200) {
       dispatch(getUserLinkSuccess(response.data));
     }

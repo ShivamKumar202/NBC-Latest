@@ -34,6 +34,7 @@ const UserHeader = ({ mobiletoggleNav }) => {
         if (userInfo) setUser(userInfo);
     }, []);
 
+    console.log(user)
     const role = user?.roleName
 
     const hasSkilledPersonRole = Array.isArray(role) ? role.includes('skilled person') : role === 'skilled person';
@@ -54,61 +55,9 @@ const UserHeader = ({ mobiletoggleNav }) => {
     return (
         <>
             <header id="masthead" className="container-fluid site-header position-relative site-header-transparent" style={{ background: "#121213" }}>
-                <div className="top-header">
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-lg-8 d-none d-lg-block">
-                                <div className="header-contact-info">
-                                    <ul className="d-none">
-                                        <li>
-                                            <a href="tel:+01977259912">
-                                                <i className="fas fa-phone-alt"></i> +01 (977) 2599 12
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="mailto:email@example.com">
-                                                <i className="fas fa-envelope"></i> email@example.com
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <i className="fas fa-map-marker-alt"></i> 3146 Koontz Lane, California
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div className="col-lg-4 d-flex justify-content-lg-end justify-content-between">
-                                <div className="header-social social-links">
-                                    <ul>
-                                        <li>
-                                            <a href="https://www.facebook.com/nangalbycycle" target="_blank" rel="noopener noreferrer">
-                                                <i className="fab fa-facebook-f" aria-hidden="true"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="https://x.com/nangalbycycle" target="_blank" rel="noopener noreferrer">
-                                                <i className="fab fa-x-twitter" aria-hidden="true"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="https://www.youtube.com/@Nangalbycycle" target="_blank" rel="noopener noreferrer">
-                                                <i className="fab fa-youtube" aria-hidden="true"></i>
-                                            </a>
-                                        </li>
-                                        <li>
-                                            <a href="https://www.instagram.com/nangalbycycle" target="_blank" rel="noopener noreferrer">
-                                                <i className="fab fa-instagram" aria-hidden="true"></i>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <TranslateComponent />
                 <div className="bottom-header">
                     <div className="container d-flex justify-content-between align-items-center">
-                        {/* Logo */}
                         <div className="site-identity">
                             <h1 className="site-title">
                                 <Link href="/">
@@ -116,81 +65,54 @@ const UserHeader = ({ mobiletoggleNav }) => {
                                 </Link>
                             </h1>
                         </div>
-
-                        {/* Navigation */}
                         <div className="main-navigation">
                             <nav id="navigation" className="navigation d-none d-lg-inline-block">
                                 <ul>
                                     <li>
-                                        <Link href="/" className={isActive('/home') ? 'current-menu-item' : ''}>
+                                        <a className="nav-link" href="/" >
                                             Home
-                                        </Link>
+                                        </a>
                                     </li>
 
                                     <li className="menu-item-has-children">
-                                        <Link href="#">Community Members</Link>
+                                        <a className="nav-link">Community Members</a>
                                         <ul>
-                                            <li>
-                                                <Link href="/volunteers" className={isActive('/volunteers') ? 'current-menu-item' : ''}>
-                                                    Volunteers
-                                                </Link>
-                                            </li>
-                                            <li>
-                                                <Link href="/donor" className={isActive('/donor') ? 'current-menu-item' : ''}>
-                                                    Blood Donors
-                                                </Link>
-                                            </li>
-                                            <li><Link href="/skilled-persons">NBC Members</Link></li>
-                                            <li><Link href="/nangal-heroes">Nangal Heroes</Link></li>
-                                            <li><Link href="/become-volunteer">Become a Volunteer</Link></li>
-                                            <li><Link href="/become-donor">Become a Blood Donor</Link></li>
-                                            <li><Link href="/become-nbc-member">Become an NBC Member</Link></li>
+                                            <li><Link href="/communitymembers/volunteers" className="nav-link">Volunteers</Link></li>
+                                            <li><Link href="/communitymembers/donors" className="nav-link">Blood Donors</Link></li>
+                                            <li><Link href="/communitymembers/nbc-members" className="nav-link">NBC Members</Link></li>
+                                            <li><Link href="/communitymembers/nangal-heros" className="nav-link">Nangal Heroes</Link></li>
+                                            <li><Link href="/communitymembers/become-volunteer" className="nav-link">Become a Volunteer</Link></li>
+                                            <li><Link href="/communitymembers/become-donor" className="nav-link">Become a Blood Donor</Link></li>
+                                            <li><Link href="/communitymembers/become-nbc-member" className="nav-link">Become an NBC Member</Link></li>
                                         </ul>
                                     </li>
 
                                     <li className="menu-item-has-children">
-                                        <Link href="#">Media & Events</Link>
+                                        <a className="nav-link">Media & Events</a>
                                         <ul>
-                                            <li>
-                                                <Link href="/events" className={isActive('/events') ? 'current-menu-item' : ''}>
-                                                    Events
-                                                </Link>
-                                            </li>
-                                            <li>
-                                                <Link href="/blogs" className={isActive('/blogs') ? 'current-menu-item' : ''}>
-                                                    Blogs
-                                                </Link>
-                                            </li>
-                                            <li>
-                                                <Link href="/gallery" className={isActive('/gallery') ? 'current-menu-item' : ''}>
-                                                    Gallery
-                                                </Link>
-                                            </li>
+                                            <li><Link href="/mediaevents/events" className="nav-link">Events</Link></li>
+                                            <li><Link href="/mediaevents/blogs" className="nav-link">Blogs</Link></li>
+                                            <li><Link href="/mediaevents/news" className="nav-link">News</Link></li>
+                                            <li><Link href="/mediaevents/gallery" className="nav-link">Gallery</Link></li>
                                         </ul>
                                     </li>
 
                                     <li className="menu-item-has-children">
-                                        <Link href="#">Discover Us</Link>
+                                        <a className="nav-link">Discover Us</a>
                                         <ul>
-                                            <li>
-                                                <Link href="/about"><span className="semi-bold">Who We Are</span></Link>
-                                            </li>
-                                            <li>
-                                                <Link href="/team"><span className="semi-bold">Team</span></Link>
-                                            </li>
+                                            <li><Link href="/discoverus/whoweare" className="nav-link">Who We Are</Link></li>
+                                            <li><Link href="/discoverus/team" className="nav-link">Our Team</Link></li>
                                         </ul>
                                     </li>
                                 </ul>
                             </nav>
                         </div>
 
-                        {/* Contact Button */}
                         <div className="header-btn d-inline-block">
                             <Link href="/contact" className="button-round">Contact Us</Link>
                         </div>
 
-                        {/* Profile Dropdown */}
-                        <Dropdown>
+                        <Dropdown align="end">
                             <Dropdown.Toggle id="dropdown-basic" className="btn-dark">
                                 <Image
                                     src={user?.userProfile || '/images/Generic-img.png'}
@@ -201,126 +123,105 @@ const UserHeader = ({ mobiletoggleNav }) => {
                                 />
                             </Dropdown.Toggle>
 
-                            <Dropdown.Menu>
-                                <Dropdown.Item>
-                                    <Link href="/user/edit-profile">
-                                        <i className="fa-solid fa-user px-2"></i> Edit Profile
+                            <Dropdown.Menu
+                                style={{
+                                    minWidth: '220px',
+                                    border: 'none',
+                                    borderRadius: '10px',
+                                    marginTop: '10px',
+                                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
+                                    padding: '0',
+                                    overflow: 'hidden',
+                                }}
+                            >
+                                <Dropdown.Item as="div" style={{ padding: 0 }}>
+                                    <Link
+                                        href="/user"
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '10px',
+                                            padding: '10px 15px',
+                                            textDecoration: 'none',
+                                            color: '#212529',
+                                        }}
+                                    >
+                                        <i className="fa-solid fa-user" style={{ width: '18px', textAlign: 'center' }}></i> Edit Profile
                                     </Link>
                                 </Dropdown.Item>
-                                <Dropdown.Item>
-                                    <Link href="/user/socialmedialinks">
-                                        <i className="fa-solid fa-users px-2"></i> Social Media
+
+                                <Dropdown.Item as="div" style={{ padding: 0 }}>
+                                    <Link
+                                        href="/user/socialmedialinks"
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '10px',
+                                            padding: '10px 15px',
+                                            textDecoration: 'none',
+                                            color: '#212529',
+                                        }}
+                                    >
+                                        <i className="fa-solid fa-users" style={{ width: '18px', textAlign: 'center' }}></i> Social Media
                                     </Link>
                                 </Dropdown.Item>
 
                                 {hasSkilledPersonRole && (
-                                    <Dropdown.Item>
-                                        <Link href="/member/my/specializedskill">
-                                            <i className="fa-solid fa-lightbulb px-2"></i> Specialized Skill
+                                    <Dropdown.Item as="div" style={{ padding: 0 }}>
+                                        <Link
+                                            href="/member/my/specializedskill"
+                                            style={{
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '10px',
+                                                padding: '10px 15px',
+                                                textDecoration: 'none',
+                                                color: '#212529',
+                                            }}
+                                        >
+                                            <i className="fa-solid fa-lightbulb" style={{ width: '18px', textAlign: 'center' }}></i> Specialized Skill
                                         </Link>
                                     </Dropdown.Item>
                                 )}
 
-                                <Dropdown.Item>
-                                    <Link href="/password/change-password">
-                                        <i className="fa-solid fa-key px-2"></i> Change Password
+                                <Dropdown.Item as="div" style={{ padding: 0 }}>
+                                    <Link
+                                        href="/user/password/change-password"
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            gap: '10px',
+                                            padding: '10px 15px',
+                                            textDecoration: 'none',
+                                            color: '#212529',
+                                        }}
+                                    >
+                                        <i className="fa-solid fa-key" style={{ width: '18px', textAlign: 'center' }}></i> Change Password
                                     </Link>
                                 </Dropdown.Item>
 
-                                <Dropdown.Item onClick={handleLogout} style={{ color: 'red' }}>
-                                    <i className="fa-solid fa-arrow-right-from-bracket px-2"></i> Log Out
+                                <div
+                                    style={{
+                                        height: '1px',
+                                        backgroundColor: '#e9ecef',
+                                        margin: '5px 0',
+                                    }}
+                                />
+
+                                <Dropdown.Item
+                                    onClick={handleLogout}
+                                    style={{
+                                        color: 'red',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '10px',
+                                        padding: '10px 15px',
+                                    }}
+                                >
+                                    <i className="fa-solid fa-arrow-right-from-bracket" style={{ width: '18px', textAlign: 'center' }}></i> Log Out
                                 </Dropdown.Item>
                             </Dropdown.Menu>
                         </Dropdown>
-                    </div>
-                </div>
-                <div className="mobile-menu-container">
-                    <div className="slicknav_menu">
-                        <button onClick={toggleNav} aria-haspopup="true" className="slicknav_btn slicknav_collapsed">
-                            <span className="slicknav_menutxt">Menu</span>
-                            <span className="slicknav_icon">
-                                <span className="slicknav_icon-bar"></span>
-                                <span className="slicknav_icon-bar"></span>
-                                <span className="slicknav_icon-bar"></span>
-                            </span>
-                        </button>
-
-                        <nav id="navigation" className={`slicknav_nav navigation ${isNavVisible ? "d-block" : "d-none"} d-lg-inline-block`}>
-                            <ul>
-                                <li>
-                                    <Link href="/home" className={isActive('/home')} onClick={mobiletoggleNav}>
-                                        Home
-                                    </Link>
-                                </li>
-
-                                {/* Community Members Dropdown */}
-                                <li className="menu-item-has-children slicknav_parent slicknav_collapsed">
-                                    <div className="slicknav_parent-link slicknav_row">
-                                        <span>Community Members</span>
-                                        <button onClick={toggleCommunity} className="slicknav_item" aria-haspopup="true">
-                                            <span className="slicknav_arrow">
-                                                {showCommunity ? <i className="fas fa-minus"></i> : <i className="fas fa-plus"></i>}
-                                            </span>
-                                        </button>
-                                    </div>
-                                    <ul role="menu" aria-hidden={!showCommunity} style={{
-                                        height: showCommunity ? '315px' : '0px',
-                                        overflow: 'hidden',
-                                        transition: 'height 1s ease'
-                                    }}>
-                                        <li><Link href="/volunteers" className={isActive('/volunteers')} onClick={mobiletoggleNav}>Volunteers</Link></li>
-                                        <li><Link href="/donor" className={isActive('/donor')} onClick={mobiletoggleNav}>Donors</Link></li>
-                                        <li><Link href="/skilled-persons" onClick={mobiletoggleNav}>NBC Members</Link></li>
-                                        <li><Link href="/nangal-heroes" onClick={mobiletoggleNav}>Nangal Heroes</Link></li>
-                                        <li><Link href="/become-volunteer" onClick={mobiletoggleNav}>Become a volunteer</Link></li>
-                                        <li><Link href="/become-donor" onClick={mobiletoggleNav}>Become a Blood Donor</Link></li>
-                                        <li><Link href="/become-nbc-member" onClick={mobiletoggleNav}>Become an NBC Member</Link></li>
-                                    </ul>
-                                </li>
-
-                                {/* Media & Events Dropdown */}
-                                <li className="menu-item-has-children slicknav_parent slicknav_collapsed">
-                                    <div className="slicknav_parent-link slicknav_row">
-                                        <span>Media & Events</span>
-                                        <button onClick={toggleMedia} className="slicknav_item" aria-haspopup="true">
-                                            <span className="slicknav_arrow">
-                                                {showMedia ? <i className="fas fa-minus"></i> : <i className="fas fa-plus"></i>}
-                                            </span>
-                                        </button>
-                                    </div>
-                                    <ul role="menu" aria-hidden={!showMedia} style={{
-                                        height: showMedia ? '135px' : '0px',
-                                        overflow: 'hidden',
-                                        transition: 'height 1s ease'
-                                    }}>
-                                        <li><Link href="/events" className={isActive('/events')} onClick={mobiletoggleNav}>Events</Link></li>
-                                        <li><Link href="/blogs" className={isActive('/blogs')} onClick={mobiletoggleNav}>Blogs</Link></li>
-                                        <li><Link href="/gallery" className={isActive('/gallery')} onClick={mobiletoggleNav}>Gallery</Link></li>
-                                    </ul>
-                                </li>
-
-                                {/* Discover Us Dropdown */}
-                                <li className="menu-item-has-children slicknav_parent slicknav_collapsed">
-                                    <div className="slicknav_parent-link slicknav_row">
-                                        <span>Discover Us</span>
-                                        <button onClick={toggleDiscover} className="slicknav_item" aria-haspopup="true">
-                                            <span className="slicknav_arrow">
-                                                {showDiscover ? <i className="fas fa-minus"></i> : <i className="fas fa-plus"></i>}
-                                            </span>
-                                        </button>
-                                    </div>
-                                    <ul role="menu" aria-hidden={!showDiscover} style={{
-                                        height: showDiscover ? '135px' : '0px',
-                                        overflow: 'hidden',
-                                        transition: 'height 1s ease'
-                                    }}>
-                                        <li><Link href="/about" className={isActive('/about')} onClick={mobiletoggleNav}>Who We Are</Link></li>
-                                        <li><Link href="/team" className={isActive('/team')} onClick={mobiletoggleNav}>Team</Link></li>
-                                        <li><Link href="/contact" className={isActive('/contact')} onClick={mobiletoggleNav}>Contact Us</Link></li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </nav>
                     </div>
                 </div>
             </header>

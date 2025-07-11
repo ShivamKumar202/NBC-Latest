@@ -487,3 +487,41 @@ export const teamMembers = [
     ],
   },
 ];
+
+
+export const NAV_ROUTES = {
+  home: { path: '/', label: 'Home' },
+  contact: { path: '/contact', label: 'Contact Us' },
+
+  community: {
+    label: 'Community Members',
+    children: [
+      { path: '/communitymembers/volunteers', label: 'Volunteers' },
+      { path: '/communitymembers/donors', label: 'Blood Donors' },
+      { path: '/communitymembers/nbc-members', label: 'NBC Members' },
+      { path: '/communitymembers/nangal-heros', label: 'Nangal Heroes' },
+      { path: '/communitymembers/become-volunteer', label: 'Become a Volunteer' },
+      { path: '/communitymembers/become-donor', label: 'Become a Blood Donor' },
+      { path: '/communitymembers/become-nbc-member', label: 'Become an NBC Member' },
+    ],
+  },
+
+  media: {
+    label: 'Media & Events',
+    children: [
+      { path: '/mediaevents/events', label: 'Events' },
+      { path: '/mediaevents/blogs', label: 'Blogs' },
+      { path: '/mediaevents/news', label: 'News' },
+      { path: '/mediaevents/gallery', label: 'Gallery' },
+    ],
+  },
+
+  discover: {
+    label: 'Discover Us',
+    children: [
+      { path: '/discoverus/whoweare', label: 'Who We Are' },
+      { path: '/discoverus/team', label: 'Our Team' },
+    ],
+  },
+};
+

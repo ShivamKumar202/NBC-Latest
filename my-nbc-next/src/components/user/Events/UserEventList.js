@@ -6,7 +6,7 @@ import { useSelector, useDispatch } from "react-redux";
 import moment from "moment";
 import { confirmAlert } from "react-confirm-alert";
 import { Table } from "antd";
-import { deleteEvent, getAllEvents, userEvents } from "@/Slice/events";
+import { deleteEvent, userEvents } from "@/Slice/events";
 import Loader from "@/common/Loader";
 import { getUserInfoFromToken } from "@/constants";
 
