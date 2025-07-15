@@ -188,3 +188,56 @@ html {
   left: 10px;
   z-index: 1000;
 }
+
+
+/* Floating wrapper for translate button */
+.translate-floating-wrapper {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 9999;
+}
+
+/* Custom button */
+.translate-toggle-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+  transition: background 0.3s ease;
+}
+
+.translate-toggle-btn:hover {
+  background-color: #0056b3;
+}
+
+/* The widget box that appears on click */
+.translate-widget-box {
+  margin-top: 8px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Limit the widget width */
+.google_translate_element {
+  max-width: 180px;
+}
+
+/* Hide branding (optional) */
+.goog-logo-link,
+.goog-te-gadget span {
+  display: none !important;
+}
+
+.goog-te-gadget {
+  font-size: 13px !important;
+  color: #333 !important;
+  font-weight: 500;
+}
