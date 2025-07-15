@@ -462,7 +462,11 @@ export const teamMembers = [
     role: 'Mentor',
     image: "/images/author1.png",
     description:
-      "Mr. Anurag Yadav, CEO of Gleneagles Healthcare India (part of IHH Healthcare), is a highly respected leader in the healthcare sector and serves as a mentor for Nangal by Cycle (NBC). With over 25 years of leadership experience, Mr. Yadav brings strategic insight and unwavering support to our mission.",
+      `We are proud to have Mr. Anurag Yadav, highly respected healthcare leader and visionary, as a Mentor for Nangal by Cycle (NBC).
+With over 25 years of multi-sectoral leadership experience, Mr. Yadav currently serves as the Chief Executive Officer of IHH Healthcare India, where he leads strategic direction, operational efficiency, and growth across the Gleneagles chain of hospitals. His career spans senior leadership roles in Fortis Healthcare, Manipal Health Enterprises, Sakra World Hospital, and corporate stints with Hutchison Telecom and Coca-Cola India.
+Mr. Yadav holds distinguished academic credentials as a Fellow Chartered Accountant, with a Master’s in Commerce and a Law Degree. He is also a seasoned Board Member and Audit Committee Chair, having led IPOs, mergers, and greenfield hospital projects across India.
+I have privileged to have known Mr. Yadav as a mentor since 1996 during our days at Hutchison Max Telecom in Patiala. His guidance has remained a constant source of wisdom for us, and his warm leadership style continues to inspire our community work.
+At NBC, Mr. Anurag mentorship brings strategic insight and deep values that help us stay true to our mission — to promote active living, environmental responsibility, and community well-being across 100+ villages in and around Nangal.`,
     sections: [
       {
         title: 'Visionary Leadership in Healthcare',
