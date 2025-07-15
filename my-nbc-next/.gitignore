@@ -39,3 +39,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Bubblewrap TWA build artifacts
+/app/
+android.keystore
+twa-manifest.json.backup
+
+# Gradle build outputs
+/build/
+.gradle/
+*.iml
+
+# Android build outputs
+app-release*.apk
+app-release*.aab
+
+# OS and Editor junk
+.DS_Store
+.vscode/

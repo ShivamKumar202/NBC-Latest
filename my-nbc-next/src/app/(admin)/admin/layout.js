@@ -1,6 +1,4 @@
-'use client';
-
-import React, { useState } from 'react';
+import React from 'react';
 import './globals.css';
 import { Providers } from '../../providers';
 import AdminHeader from '@/common/AdminHeader';
@@ -13,17 +11,20 @@ import { Toaster } from "react-hot-toast";
 import AuthGuard from '@/common/AuthGuard';
 import "react-confirm-alert/src/react-confirm-alert.css";
 
+export const metadata = {
+  manifest: "/manifest.json",
+  title: "Admin | My NBC App",
+  description: "Admin panel of My NBC App",
+};
+
 export default function AdminLayout({ children }) {
-  const [isShow, setShow] = useState(false);
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
 
   return (
     <html lang="en">
       <body>
         <Providers>
           <AuthGuard allowedRoles={['admin']}>
-            <AdminHeader handleShow={handleShow} />
+            <AdminHeader />
             <div className="container-fluid" id="main">
               <div className="row">
                 <AdminSideBar />

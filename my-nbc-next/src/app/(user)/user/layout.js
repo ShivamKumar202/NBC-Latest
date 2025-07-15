@@ -1,5 +1,3 @@
-"use client";
-
 import "./globals.css";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -20,6 +18,12 @@ const onest = Onest({
   display: 'swap',
 });
 
+export const metadata = {
+  manifest: "/manifest.json",
+  title: "User Dashboard | My NBC App",
+  description: "Dashboard for registered users",
+};
+
 export default function UserLayout({ children }) {
   return (
     <html lang="en">
@@ -31,7 +35,7 @@ export default function UserLayout({ children }) {
               <div className="row">
                 <div className="col-md-3 volunteer-contact-form mt-3 rounded-3 p-3" id="sidebar" role="navigation">
                   <UserSideBar />
-                </div>     
+                </div>
                 <div className="col-md-9 main mt-3">
                   {children}
                   <Toaster position="top-right" reverseOrder={false} />
