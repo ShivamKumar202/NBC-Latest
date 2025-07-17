@@ -14,6 +14,7 @@ const EventRegisterModal = ({ onClose, eventId }) => {
                 justifyContent: "center",
                 alignItems: "center",
                 zIndex: 1000,
+                transition: "opacity 0.3s ease-in-out",
             }}
         >
             <div
@@ -26,6 +27,7 @@ const EventRegisterModal = ({ onClose, eventId }) => {
                     width: "400px",
                     maxWidth: "80%",
                     position: "relative",
+                    animation: "fadeIn 0.5s",
                 }}
             >
                 <button
@@ -45,10 +47,8 @@ const EventRegisterModal = ({ onClose, eventId }) => {
 
                 <b>
                     <p>
-                        <strong>
-                            It looks like you&rsquo;re not logged in! Not a member yet? Sign up now
-                            to join the event and be part of the experience&rdquo;!
-                        </strong>
+                        "It looks like you’re not logged in! Not a member yet? Sign up now
+                        to join the event or Register as guest u and be part of the experience!".
                     </p>
                 </b>
                 <button
@@ -68,6 +68,22 @@ const EventRegisterModal = ({ onClose, eventId }) => {
                     }
                 >
                     Go to NBC Member Register
+                </button>
+                <button
+                    style={{
+                        backgroundColor: "#f15b43",
+                        color: "white",
+                        padding: "10px 20px",
+                        margin: "10px",
+                        border: "none",
+                        borderRadius: "5px",
+                        cursor: "pointer",
+                    }}
+                    onClick={() =>
+                        (window.location.href = `/event/participation/${numberToString(eventId)}`)
+                    }
+                >
+                    Register as a Guest User
                 </button>
                 <button
                     style={{

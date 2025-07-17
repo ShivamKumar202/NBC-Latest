@@ -10,7 +10,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import moment from 'moment';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react'
 import { Controller, useForm } from 'react-hook-form';
 import { IoClose } from 'react-icons/io5';
@@ -32,7 +32,7 @@ const UpdateEvent = () => {
 
     const { id } = useParams();
     const dispatch = useDispatch();
-    // const navigate = useNavigate();
+    const router  = useRouter();
 
     const { event, isLoading } = useSelector((state) => state.event);
     const [thumbnailUrl, setThumbnailUrl] = useState("");
@@ -114,7 +114,7 @@ const UpdateEvent = () => {
     const onSubmit = (data) => {
         const startDateTime = `${data?.startDate} ${data?.startTime}`;
         const endDateTime = `${data?.endDate} ${data?.endTime}`;
-        const maxParticipants = data?.Participants === "true" ? data.maxParticipants : 0; // Use strict comparison
+        const maxParticipants = data?.Participants === "true" ? data.maxParticipants : 0;  
         const formData = new FormData();
         formData.append("title", data?.title);
         formData.append("organiser", data?.organiserName);
@@ -132,9 +132,8 @@ const UpdateEvent = () => {
         for (let i = 0; i < cloneAdditionalThumbnail.length; i++) {
             formData.append('additionalThumbnail', cloneAdditionalThumbnail[i]);
         }
-        dispatch(updateEvent(id, formData,
-            // navigate
-        ));
+        console.log(data)
+        dispatch(updateEvent(id, formData, router ));
     };
 
     useEffect(() => {

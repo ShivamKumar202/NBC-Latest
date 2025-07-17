@@ -22,7 +22,7 @@ export const eventSchema = yup.object({
         ),
     endTime: yup.string().required("End time of event is required"),
     contact: yup.string(),
-    category: yup.object().required("Mandatory*"),
+    category: yup.number().required("Mandatory*"),
     eventType: yup.string().required("Mandatory*"),
     requireUpload: yup.string().required("Mandatory*"),
     Participants: yup.string().required("Mandatory*"),

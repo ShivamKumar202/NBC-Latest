@@ -8,6 +8,8 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'next/navigation';
 import { numberToString, stringToNumber } from '@/constants/utils';
+import EventRegister from '@/common/EventRegister';
+import EventRegisterModal from '@/common/EventRegisterModal';
 
 export default function EventView() {
   const { title } = useParams();
@@ -45,41 +47,6 @@ export default function EventView() {
   const closeModal = () => {
     setState({ showModal: false, selectedEventId: null });
   };
-
-  const PopupModal = ({ onClose, eventId }) => (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-      <div className="bg-white p-10 rounded shadow-lg w-[90%] max-w-md relative">
-        <button className="absolute top-3 right-3 text-xl" onClick={onClose}>
-          &times;
-        </button>
-        <p className="font-bold mb-4">
-          It looks like you’re not logged in! Not a member yet? Sign up now to join the event and be part of the experience!
-        </p>
-        <button
-          className="bg-orange-600 text-white px-4 py-2 rounded m-2"
-          onClick={() => (window.location.href = `/auth/skills?event=${numberToString(eventId)}`)}
-        >
-          Go to NBC Member Register
-        </button>
-        <button
-          className="bg-orange-600 text-white px-4 py-2 rounded m-2"
-          onClick={() => (window.location.href = `/auth/login?event=${numberToString(eventId)}`)}
-        >
-          Login
-        </button>
-      </div>
-    </div>
-  );
-
-  const handleRegisterClick = (eventId) => {
-    if (user) {
-      window.location.href = `/event/participation/${numberToString(eventId)}`;
-    } else {
-      setState({ showModal: true, selectedEventId: eventId });
-    }
-  };
-
-  const isExpired = new Date(event?.endDateTime) < new Date();
 
   return (
     <>
@@ -127,7 +94,8 @@ export default function EventView() {
                         alt={event?.title || "Event Image"}
                         width={1200}
                         height={600}
-                        className="w-full h-auto"
+                        style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
+                        unoptimized
                       />
                     </figure>
                   </div>
@@ -186,15 +154,19 @@ export default function EventView() {
                       </div>
                     </div>
 
-                    {!isExpired && (
-                      <div className="text-center mt-6">
-                        <button
-                          className="bg-orange-500 text-white px-6 py-3 rounded-md"
-                          onClick={() => handleRegisterClick(event?.id)}
-                        >
-                          Register Now
-                        </button>
-                      </div>
+                    {/* <EventRegister
+                      eventId={selectedEvent.event_id}
+                      isExpired={isExpired}
+                      categoryId={selectedEvent.category_id}
+                      onNotLoggedIn={handleNotLoggedIn}
+                    /> */}
+
+                    {/* Modal for Not Logged In Users */}
+                    {modalState.show && (
+                      <EventRegisterModal
+                        onClose={closeModal}
+                        eventId={modalState.eventId}
+                      />
                     )}
 
                   </div>

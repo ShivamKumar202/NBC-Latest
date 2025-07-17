@@ -157,10 +157,17 @@ const Events = () => {
                               </Link>
                               <EventRegister
                                 eventId={event.eventId}
-                                isExpired={event.isExpired}
+                                isExpired={new Date(event.endDateTime) < new Date()}
                                 categoryId={event.categoryId}
-                                onNotLoggedIn={handleRegisterClick}
+                                onNotLoggedIn={(eventId) => {
+                                  setState((prev) => ({
+                                    ...prev,
+                                    showModal: true,
+                                    selectedEventId: eventId,
+                                  }));
+                                }}
                               />
+
                             </div>
                           </div>
                         </div>

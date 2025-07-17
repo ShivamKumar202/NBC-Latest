@@ -757,14 +757,14 @@ function ProfileUpdate() {
                                         defaultValue={file}
                                     />
                                     {previewUrl && (
-                                        <div className="preview-image-container" style={{ width: 310, height: 'auto', position: 'relative' }}>
+                                        <div style={{ width: 310 }}>
                                             <Image
                                                 src={previewUrl}
                                                 alt="Preview"
-                                                fill
-                                                className="preview-image"
+                                                width={310}
+                                                height={310}
                                                 style={{ objectFit: 'contain' }}
-                                                unoptimized // ⚠️ Required for blob/base64/image previews
+                                                unoptimized
                                             />
                                         </div>
                                     )}
@@ -772,28 +772,6 @@ function ProfileUpdate() {
                                         <div style={{ color: "red", textAlign: 'left' }}>{errors?.userProfile?.message}</div>
                                     )}
                                 </div>
-                                {/* <h3>Additional Details:</h3> */}
-                                {/* <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
-                                    <label htmlFor="" className="text-left">Additional Comments</label>
-                                    <Controller
-                                        name="additionalComments"
-                                        control={control}
-                                        render={({ field: { value, onChange } }) => (
-                                            <textarea
-                                                className={`input_fixed_width ${errors?.additionalComments ? 'valid_error' : ''}`}
-                                                type="text"
-                                                value={value}
-                                                onChange={onChange}
-                                            />
-                                        )}
-                                        defaultValue={user?.comment || ""}
-                                    />
-                                    {errors?.additionalComments && (
-                                        <p style={{ color: "red", textAlign: 'left' }}>
-                                            {errors?.additionalComments?.message}
-                                        </p>
-                                    )}
-                                </div> */}
                                 <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
                                     <label className="text-left">Mode of Contact <span style={{ color: "red" }}> *</span></label>
                                     <div className="d-flex form_radio_wrapper_align_center">

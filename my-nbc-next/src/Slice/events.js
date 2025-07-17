@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 import { ROLES, getUserInfoFromToken, commonPaginatedState } from "../constants/index";
+import rootReducer from "@/redux/reducers";
 const token = process.env.NEXT_PUBLIC_STATIC_BEARER_TOKEN;
 
 const eventslice = createSlice({
@@ -401,7 +402,7 @@ export const getEventByTitle = (title) => async (dispatch) => {
   }
 };
 
-export const updateEvent = (id, data, navigate) => async (dispatch) => {
+export const updateEvent = (id, data, router) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.put(
@@ -416,7 +417,7 @@ export const updateEvent = (id, data, navigate) => async (dispatch) => {
     if (response.status === 200) {
       var userInfo = getUserInfoFromToken();
       if (userInfo !== null && userInfo.roleName?.includes(ROLES.Admin)) {
-        navigate(`/admin/all-events`);
+        router.push(`/admin/event/eventlist`);
       }
       dispatch(updateEventsuccess());
       toast.success(response.data.message);
