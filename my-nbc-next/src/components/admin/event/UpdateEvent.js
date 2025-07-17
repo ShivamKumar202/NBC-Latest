@@ -143,7 +143,7 @@ const UpdateEvent = () => {
     useEffect(() => {
         const timer = setTimeout(() => {
             setIsDelay(false);
-        }, 2000); // 1 second delay
+        }, 2000); 
 
         return () => clearTimeout(timer);
     }, []);

@@ -98,7 +98,7 @@ const FeedBackWidget = () => {
                     </div>
                     <div className="contact-page-section">
                         <div className="contact-form-inner">
-                            <div className="container">
+                            <div className="container pt-5 pb-5">
                                 <div
                                     style={{
                                         width: "400px",

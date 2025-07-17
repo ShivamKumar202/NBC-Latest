@@ -8,8 +8,6 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useParams } from 'next/navigation';
 import { numberToString, stringToNumber } from '@/constants/utils';
-import EventRegister from '@/common/EventRegister';
-import EventRegisterModal from '@/common/EventRegisterModal';
 
 export default function EventView() {
   const { title } = useParams();
@@ -45,7 +43,162 @@ export default function EventView() {
   });
 
   const closeModal = () => {
-    setState({ showModal: false, selectedEventId: null });
+    setState((prevState) => ({
+      ...prevState,
+      showModal: false,
+      selectedEventId: null,
+    }));
+  };
+
+  const PopupModal = ({ onClose, eventId }) => (
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        backgroundColor: "rgba(0,0,0,0.5)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        zIndex: 1000,
+        transition: "opacity 0.3s ease-in-out",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#fff",
+          padding: "40px",
+          borderRadius: "8px",
+          textAlign: "center",
+          boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
+          width: "400px",
+          maxWidth: "80%",
+          position: "relative",
+          animation: "fadeIn 0.5s",
+        }}
+      >
+        <button
+          style={{
+            position: "absolute",
+            top: "10px",
+            right: "10px",
+            background: "transparent",
+            border: "none",
+            fontSize: "20px",
+            cursor: "pointer",
+          }}
+          onClick={onClose}
+        >
+          &times;
+        </button>
+
+        <b>
+          <p>
+            "It looks like you’re not logged in! Not a member yet? Sign up now
+            to join the event and be part of the experience!".
+          </p>
+        </b>
+        <button
+          style={{
+            backgroundColor: "#f15b43",
+            color: "white",
+            padding: "10px 20px",
+            margin: "10px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+          onClick={() =>
+          (window.location.href = `/auth/nbcmemberregister?event=${numberToString(
+            eventId
+          )}`)
+          }
+        >
+          Go to NBC Member Register
+        </button>
+        <button
+          style={{
+            backgroundColor: "#f15b43",
+            color: "white",
+            padding: "10px 20px",
+            margin: "10px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+          onClick={() =>
+            (window.location.href = `/auth/eventparticipationform/${numberToString(eventId)}`)
+          }
+        >
+          Register as a Guest User
+        </button>
+        <button
+          style={{
+            backgroundColor: "#f15b43",
+            color: "white",
+            padding: "10px 20px",
+            margin: "10px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+          onClick={() =>
+          (window.location.href = `/auth/login?event=${numberToString(
+            eventId
+          )}`)
+          }
+        >
+          Login
+        </button>
+      </div>
+    </div>
+  );
+
+  const currentDateIST = new Date();
+  const eventExpiryDateTime = new Date(event?.endDateTime);
+  const isExpired = eventExpiryDateTime < currentDateIST;
+
+  const handleRegisterClick = (event) => {
+    const eventExpiryDateTime = new Date(event.endDateTime);
+    const isExpired = eventExpiryDateTime < currentDateIST;
+
+    if (!isExpired && event.allowParticipants === 1) {
+      if (user) {
+        confirmAlert({
+          title: "Confirm to register for this event",
+          message: "Are you sure you want to register for this event?",
+          buttons: [
+            {
+              label: "Yes",
+              onClick: () => {
+                dispatch(addEventParticipant({ email, intID }))
+              },
+            },
+            {
+              label: "No",
+            },
+          ],
+        });
+      } else {
+        setState((prevState) => ({
+          ...prevState,
+          showModal: true,
+          selectedEventId: event.eventId,
+        }));
+      }
+    } else if (!isExpired && event.categoryId === 31) {
+      window.location.href = "/auth/register";
+    } else {
+      if (!user) {
+        setState((prevState) => ({
+          ...prevState,
+          showModal: true,
+          selectedEventId: event.eventId,
+        }));
+      }
+    }
   };
 
   return (
@@ -81,12 +234,10 @@ export default function EventView() {
               </div>
             </div>
           </div>
-
           <div className="page-single-post py-12">
             <div className="container">
               <div className="row">
                 <div className="col-lg-12">
-
                   <div className="post-image mb-6">
                     <figure className="image-anime reveal">
                       <Image
@@ -94,18 +245,50 @@ export default function EventView() {
                         alt={event?.title || "Event Image"}
                         width={1200}
                         height={600}
-                        style={{ width: '100%', height: 'auto', objectFit: 'cover' }}
-                        unoptimized
+                        className="w-full h-auto"
                       />
                     </figure>
                   </div>
-
                   <div className="post-content space-y-6">
                     <div className="post-entry">
-                      <h3 className="wow fadeInUp" data-wow-delay="0.8s">
-                        {event?.subtitle || 'About The Event'}
-                      </h3>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          flexWrap: 'wrap',
+                          marginBottom: '20px',
+                          gap: '10px',
+                        }}
+                      >
+                        <h3>
+                          {event?.subtitle || 'About The Event'}
+                        </h3>
 
+                        {!isExpired && (event.allowParticipants === 1 || event.categoryId === 31) && (
+                          <button
+                            onClick={() => handleRegisterClick(event)}
+                            style={{
+                              backgroundColor: '#f15b43',
+                              color: 'white',
+                              border: 'none',
+                              padding: '8px 16px',
+                              borderRadius: '4px',
+                              fontWeight: 500,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                            }}
+                          >
+                            <i
+                              className="fas fa-user-plus"
+                              style={{ marginRight: '5px' }}
+                            ></i>
+                            Register
+                          </button>
+                        )}
+                      </div>
                       <div
                         className="wow fadeInUp"
                         data-wow-delay="0.2s"
@@ -153,22 +336,6 @@ export default function EventView() {
                         </div>
                       </div>
                     </div>
-
-                    {/* <EventRegister
-                      eventId={selectedEvent.event_id}
-                      isExpired={isExpired}
-                      categoryId={selectedEvent.category_id}
-                      onNotLoggedIn={handleNotLoggedIn}
-                    /> */}
-
-                    {/* Modal for Not Logged In Users */}
-                    {modalState.show && (
-                      <EventRegisterModal
-                        onClose={closeModal}
-                        eventId={modalState.eventId}
-                      />
-                    )}
-
                   </div>
                 </div>
               </div>
@@ -177,6 +344,9 @@ export default function EventView() {
         </>
       )
       }
+      {state.showModal && (
+        <PopupModal onClose={closeModal} eventId={state.selectedEventId} />
+      )}
     </>
   );
 }

@@ -83,7 +83,7 @@ export const getAllGuestUsers = (search, page, pageSize) => async (dispatch) => 
   }
 };
 
-export const addGuestUser = (data, navigate, reset) => async (dispatch) => {
+export const addGuestUser = (data, router, reset) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/add-volunteer`, data, {
@@ -95,7 +95,7 @@ export const addGuestUser = (data, navigate, reset) => async (dispatch) => {
       reset();
       dispatch(addGuestUserSuccess(data));
       toast.success(response.data.message);
-      navigate("/admin/all-GuestUsers")
+      router.push("/admin/all-GuestUsers")
     }
   } catch (error) {
     dispatch(addGuestUserFailure());

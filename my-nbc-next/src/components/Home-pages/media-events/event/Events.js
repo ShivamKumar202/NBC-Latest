@@ -5,8 +5,6 @@ import Image from "next/image";
 import { useDispatch, useSelector } from "react-redux";
 import { getPaginatedEvents } from "@/Slice/events";
 import moment from "moment";
-import EventRegister from "@/common/EventRegister";
-import EventRegisterModal from "@/common/EventRegisterModal";
 import Loader from "@/common/Loader";
 import { rewriteUrl } from "@/constants";
 import { numberToString } from "@/constants/utils";
@@ -59,7 +57,7 @@ const Events = () => {
   const handleClick = () => {
     setState((prevState) => ({
       ...prevState,
-      pageSize: prevState.pageSize + 9,
+      pageSize: prevState.pageSize + state.pageSize,
     }));
   };
 
@@ -71,17 +69,155 @@ const Events = () => {
     }));
   };
 
-  const handleRegisterClick = (eventId) => {
-    if (user) {
-      window.location.href = `/event/participation/${eventId}`;
+  const PopupModal = ({ onClose, eventId }) => (
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        backgroundColor: "rgba(0,0,0,0.5)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        zIndex: 1000,
+        transition: "opacity 0.3s ease-in-out",
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#fff",
+          padding: "40px",
+          borderRadius: "8px",
+          textAlign: "center",
+          boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
+          width: "400px",
+          maxWidth: "80%",
+          position: "relative",
+          animation: "fadeIn 0.5s",
+        }}
+      >
+        <button
+          style={{
+            position: "absolute",
+            top: "10px",
+            right: "10px",
+            background: "transparent",
+            border: "none",
+            fontSize: "20px",
+            cursor: "pointer",
+          }}
+          onClick={onClose}
+        >
+          &times;
+        </button>
+
+        <b>
+          <p>
+            "It looks like you’re not logged in! Not a member yet? Sign up now
+            to join the event or Register as guest u and be part of the experience!".
+          </p>
+        </b>
+        <button
+          style={{
+            backgroundColor: "#f15b43",
+            color: "white",
+            padding: "10px 20px",
+            margin: "10px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+          onClick={() =>
+          (window.location.href = `/auth/skills?event=${numberToString(
+            eventId
+          )}`)
+          }
+        >
+          Go to NBC Member Register
+        </button>
+        <button
+          style={{
+            backgroundColor: "#f15b43",
+            color: "white",
+            padding: "10px 20px",
+            margin: "10px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+          onClick={() =>
+            (window.location.href = `/auth/eventparticipationform/${numberToString(eventId)}`)
+          }
+        >
+          Register as a Guest User
+        </button>
+        <button
+          style={{
+            backgroundColor: "#f15b43",
+            color: "white",
+            padding: "10px 20px",
+            margin: "10px",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+          onClick={() =>
+          (window.location.href = `/auth/login?event=${numberToString(
+            eventId
+          )}`)
+          }
+        >
+          Login
+        </button>
+      </div>
+    </div>
+  );
+
+  const currentDateIST = new Date();
+
+  const handleRegisterClick = (event) => {
+    const eventExpiryDateTime = new Date(event.endDateTime);
+    const isExpired = eventExpiryDateTime < currentDateIST;
+
+    if (!isExpired && event.allowParticipants === 1) {
+      if (user) {
+        confirmAlert({
+          title: "Confirm to register for this event",
+          message: "Are you sure you want to register for this event?",
+          buttons: [
+            {
+              label: "Yes",
+              onClick: () => {
+                (window.location.href = `/auth/eventparticipationform/${numberToString(event?.eventId)}`)
+              },
+            },
+            {
+              label: "No",
+            },
+          ],
+        });
+      } else {
+        setState((prevState) => ({
+          ...prevState,
+          showModal: true,
+          selectedEventId: event.eventId,
+        }));
+      }
+    } else if (!isExpired && event.categoryId === 31) {
+      window.location.href = "/auth/register";
     } else {
-      setState((prevState) => ({
-        ...prevState,
-        showModal: true,
-        selectedEventId: eventId,
-      }));
+      if (!user) {
+        setState((prevState) => ({
+          ...prevState,
+          showModal: true,
+          selectedEventId: event.eventId,
+        }));
+      }
     }
   };
+
 
   return (
     <>
@@ -115,67 +251,73 @@ const Events = () => {
           <div className="page-team">
             <div className="container">
               <div className="row">
-                {clientAllEvents?.map((event) => (
-                  <div className="col-lg-12 col-md-6" key={event.eventId}>
-                    <div className="team-item wow fadeInUp" data-wow-delay="0.2s">
-                      <div className="service-entry-content-list m-0">
-                        <div className="service-entry-content-item">
-                          <div className="service-entry-image">
-                            <figure className="ul-event-img image-anime reveal">
-                              <div className="position-relative" style={{ width: "100%", height: "300px" }}>
-                                <Image
-                                  src={event.imageUrl}
-                                  alt={event.title}
-                                  layout="fill"
-                                  objectFit="cover"
-                                  className="rounded"
-                                />
+                {clientAllEvents?.map((event) => {
+                  const eventExpiryDateTime = new Date(event.endDateTime);
+                  const currentDateIST = new Date();
+                  const isExpired = eventExpiryDateTime < currentDateIST;
+
+                  return (
+                    <div className="col-lg-12 col-md-6" key={event.eventId}>
+                      <div className="team-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div className="service-entry-content-list m-0">
+                          <div className="service-entry-content-item">
+                            <div className="service-entry-image">
+                              <figure className="ul-event-img image-anime reveal">
+                                <div className="position-relative" style={{ width: "100%", height: "300px" }}>
+                                  <Image
+                                    src={event.imageUrl}
+                                    alt={event.title}
+                                    layout="fill"
+                                    objectFit="cover"
+                                    className="rounded"
+                                  />
+                                </div>
+                                <span className="date">
+                                  {formatDate(event.startDateTime)} <span className="mt-2">{formatMonth(event.startDateTime)}</span>
+                                </span>
+                              </figure>
+                            </div>
+
+                            <div className="service-entry-content-box wow fadeInUp">
+                              <div className="service-entry-content">
+                                <h2 className="fw-bold mb-2">{event.title}</h2>
+                                {(() => {
+                                  const parser = new DOMParser();
+                                  const htmlDoc = parser.parseFromString(event.description, "text/html");
+                                  const textElements = htmlDoc.querySelectorAll("p");
+                                  const parsedText = Array.from(textElements)
+                                    .map((p) => p.innerText)
+                                    .join(" ");
+                                  return <p>{truncateText(parsedText, 100)}</p>;
+                                })()}
+
+                                <div className="d-flex flex-wrap gap-2 mt-2">
+                                  <Link
+                                    href={`/mediaevents/event/${rewriteUrl(event?.title)}-${numberToString(event?.eventId)}`}
+                                    className="ul-btn"
+                                  >
+                                    <i className="fas fa-angle-double-right"></i> Event Details
+                                  </Link>
+
+                                  {!isExpired &&
+                                    (event.allowParticipants === 1 || event.categoryId === 31) && (
+                                      <button
+                                        onClick={() => handleRegisterClick(event)}
+                                        className="ul-btn"
+                                      >
+                                        <i className="fas fa-user-plus"></i>Register
+                                      </button>
+                                    )}
+                                </div>
                               </div>
-                              <span className="date">
-                                {formatDate(event.startDateTime)} <span className="mt-2">{formatMonth(event.startDateTime)}</span>
-                              </span>
-                            </figure>
-                          </div>
-
-                          <div className="service-entry-content-box wow fadeInUp">
-                            <div className="service-entry-content">
-                              <h2 className="fw-bold mb-2">{event.title}</h2>
-                              {(() => {
-                                const parser = new DOMParser();
-                                const htmlDoc = parser.parseFromString(event.description, "text/html");
-                                const textElements = htmlDoc.querySelectorAll("p");
-                                const parsedText = Array.from(textElements)
-                                  .map((p) => p.innerText)
-                                  .join(" ");
-                                return <p>{truncateText(parsedText, 100)}</p>;
-                              })()}
-                              <Link
-                                href={`/mediaevents/event/${rewriteUrl(event?.title)}-${numberToString(event?.eventId)}`}
-                                className="ul-btn"
-                              >
-                                <i className="fas fa-angle-double-right"></i> Event Details
-                              </Link>
-                              <EventRegister
-                                eventId={event.eventId}
-                                isExpired={new Date(event.endDateTime) < new Date()}
-                                categoryId={event.categoryId}
-                                onNotLoggedIn={(eventId) => {
-                                  setState((prev) => ({
-                                    ...prev,
-                                    showModal: true,
-                                    selectedEventId: eventId,
-                                  }));
-                                }}
-                              />
-
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-
+                  )
+                }
+                )}
                 {hasMore && (
                   <div className="col-12 text-center mt-4">
                     <button
@@ -200,7 +342,7 @@ const Events = () => {
           </div>
 
           {state.showModal && (
-            <EventRegisterModal onClose={closeModal} eventId={state.selectedEventId} />
+            <PopupModal onClose={closeModal} eventId={state.selectedEventId} />
           )}
         </>
       )}
