@@ -115,8 +115,8 @@ const Events = () => {
 
         <b>
           <p>
-            "It looks like you’re not logged in! Not a member yet? Sign up now
-            to join the event or Register as guest u and be part of the experience!".
+            &quot;It looks like you&rsquo;re not logged in! Not a member yet? Sign up now
+            to join the event and be part of the experience!&quot;
           </p>
         </b>
         <button
