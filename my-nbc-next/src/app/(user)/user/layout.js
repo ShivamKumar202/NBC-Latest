@@ -29,7 +29,7 @@ export default function UserLayout({ children }) {
             <UserHeader />
             <div className="container" id="main">
               <div className="row">
-                <div className="col-md-3 volunteer-contact-form mt-3 rounded-3 p-3" id="sidebar" role="navigation">
+                <div className="col-md-3 volunteer-contact-form mt-5 rounded-3 p-3" id="sidebar" role="navigation">
                   <UserSideBar />
                 </div>     
                 <div className="col-md-9 main mt-3">
