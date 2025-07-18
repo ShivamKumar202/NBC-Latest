@@ -263,7 +263,7 @@ s .slicknav_brand {
   color: var(--secondary-color);
 }
 
-.slicknav_nav  ul ul li a {
+.slicknav_nav ul ul li a {
   padding: 8px 20px 8px 30px;
 }
 

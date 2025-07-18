@@ -8,6 +8,25 @@ import { Dropdown, Navbar, Container } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { getUserInfoFromToken, ROLES } from '@/constants';
+import { TbLogs } from 'react-icons/tb';
+
+const navItems = [
+  { href: '/admin/blooddonor/donorlist', icon: 'fa-solid fa-list', label: 'Donor List' },
+  { href: '/admin/bloodrequirement/bloodrequirementlist', icon: 'fa-solid fa-droplet', label: 'Blood Requirement List' },
+  { href: '/admin/volunteer/volunteerlist', icon: 'fa-solid fa-address-card', label: 'Volunteer list' },
+  { href: '/admin/nbcmember/memberlist', icon: 'fas fa-graduation-cap', label: 'NBC Members' },
+  { href: '/admin/nangalheros/nangalheroslist', icon: 'fa-sharp fa-solid fa-star-half-stroke', label: 'Nangal Heroes' },
+  { href: '/admin/event/eventlist', icon: 'fa-solid fa-list', label: 'Events List' },
+  { href: '/admin/event/requestedeventlist', icon: 'fa-solid fas fa-tasks', label: 'Pending Events Request' },
+  { href: '/admin/event/eventparticipants', icon: 'fa-solid fas fa-users', label: 'Event Participants' },
+  { href: '/admin/blog/bloglist', icon: 'fa-solid fa-pen', label: 'Blogs' },
+  { href: '/admin/news/newslist', icon: 'fa-solid fa-newspaper', label: 'News' },
+  { href: '/admin/gallerylist', icon: 'fa-solid fa-image', label: 'Gallery' },
+  { href: '/admin/contactlist', icon: 'fa-solid fa-exchange-alt', label: 'Contact Requests' },
+  { href: '/admin/faqlist', icon: 'fa-solid fa-question-circle', label: 'Faq' },
+  { href: '/admin/audit-logs', reactIcon: <TbLogs />, label: 'Audit Logs' },
+  { href: '/admin/feedbacklist', icon: 'fa-solid fa-comments', label: 'FeedBacks' }
+];
 
 const AdminHeader = () => {
   const dispatch = useDispatch();
@@ -21,15 +40,9 @@ const AdminHeader = () => {
   }, []);
 
   const [isNavVisible, setIsNavVisible] = useState(false);
-  const [showCommunity, setShowCommunity] = useState(false);
-  const [showMedia, setShowMedia] = useState(false);
-  const [showDiscover, setShowDiscover] = useState(false);
   const [showUserWidget, setShowUserWidget] = useState(false);
 
   const toggleNav = () => setIsNavVisible(!isNavVisible);
-  const toggleCommunity = () => setShowCommunity(!showCommunity);
-  const toggleMedia = () => setShowMedia(!showMedia);
-  const toggleDiscover = () => setShowDiscover(!showDiscover);
   const mobiletoggleNav = () => setIsNavVisible(false);
   const toggleUserWidget = () => setShowUserWidget(!showUserWidget);
 
@@ -75,85 +88,81 @@ const AdminHeader = () => {
         </Container>
       </Navbar>
 
-      {/* <div className="slicknav_menu"> */}
-        <nav className={`slicknav_nav a ${isNavVisible ? "d-block" : "d-none"}`}>
-          <ul>
-            <li><Link href="/" onClick={mobiletoggleNav}>Home</Link></li>
+      <nav className={`slicknav_nav a ${isNavVisible ? "d-block" : "d-none"}`}>
+        <ul>
+          {navItems.map((item, idx) => (
+            <li key={idx}>
+              <Link
+                href={item.href}
+                onClick={mobiletoggleNav}
+                className="nav-link d-flex align-items-center gap-2"
+              >
+                {item.reactIcon ? item.reactIcon : <i className={item.icon}></i>}
+                {item.label}
+              </Link>
+            </li>
+          ))}
 
+          {user && (
             <li className="slicknav_parent">
-              <div onClick={toggleCommunity} className="slicknav_row">
-                Community Members <span className="slicknav_arrow">{showCommunity ? "-" : "+"}</span>
+              <div onClick={toggleUserWidget} className="slicknav_row">
+                <Image
+                  src={user?.userProfile || "/images/Generic-img.png"}
+                  alt="user"
+                  width={40}
+                  height={40}
+                  className="user_profile_image"
+                />
               </div>
-              <ul style={{ display: showCommunity ? "block" : "none" }}>
-                <li><Link href="/communitymembers/volunteers" onClick={mobiletoggleNav}>Volunteers</Link></li>
-                <li><Link href="/communitymembers/donors" onClick={mobiletoggleNav}>Blood Donors</Link></li>
-                <li><Link href="/communitymembers/nbc-members" onClick={mobiletoggleNav}>NBC Members</Link></li>
-                <li><Link href="/communitymembers/nangal-heros" onClick={mobiletoggleNav}>Nangal Heroes</Link></li>
-                <li><Link href="/communitymembers/become-volunteer" onClick={mobiletoggleNav}>Become a Volunteer</Link></li>
-                <li><Link href="/communitymembers/become-donor" onClick={mobiletoggleNav}>Become a Blood Donor</Link></li>
-                <li><Link href="/communitymembers/become-nbc-member" onClick={mobiletoggleNav}>Become an NBC Member</Link></li>
+              <ul style={{ display: showUserWidget ? 'block' : 'none' }}>
+                <li>
+                  <Link
+                    href={user.roleName.includes(ROLES.Admin) ? '/admin' : '/user'}
+                    className="nav-link"
+                    onClick={mobiletoggleNav}
+                  >
+                    <i className="fa-solid fa-user px-2"></i>Edit Profile
+                  </Link>
+                </li>
+                {!user.roleName.includes(ROLES.Admin) && (
+                  <>
+                    <li>
+                      <Link href="/user/socialmedialinks" className="nav-link" onClick={mobiletoggleNav}>
+                        <i className="fa-solid fa-users px-2"></i>Social Media
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/user/blogs" className="nav-link" onClick={mobiletoggleNav}>
+                        <i className="fa-solid fa-pen px-2 pt-1"></i>Blogs
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/user/events" className="nav-link" onClick={mobiletoggleNav}>
+                        <i className="fa-solid fa-list px-2 pt-1"></i>Events
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/user/gallery" className="nav-link" onClick={mobiletoggleNav}>
+                        <i className="fa-solid fa-image px-2 pt-1"></i>Gallery
+                      </Link>
+                    </li>
+                  </>
+                )}
+                <li>
+                  <Link href="/admin/password/change-password" className="nav-link" onClick={mobiletoggleNav}>
+                    <i className="fa-solid fa-key px-2"></i>Change Password
+                  </Link>
+                </li>
+                <li>
+                  <a onClick={handleLogOutClick} className="nav-link" style={{ color: 'red', cursor: 'pointer' }}>
+                    <i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out
+                  </a>
+                </li>
               </ul>
             </li>
-
-            <li className="slicknav_parent">
-              <div onClick={toggleMedia} className="slicknav_row">
-                Media & Events <span className="slicknav_arrow">{showMedia ? "-" : "+"}</span>
-              </div>
-              <ul style={{ display: showMedia ? "block" : "none" }}>
-                <li><Link href="/mediaevents/events" onClick={mobiletoggleNav}>Events</Link></li>
-                <li><Link href="/mediaevents/blogs" onClick={mobiletoggleNav}>Blogs</Link></li>
-                <li><Link href="/mediaevents/news" onClick={mobiletoggleNav}>News</Link></li>
-                <li><Link href="/mediaevents/gallery" onClick={mobiletoggleNav}>Gallery</Link></li>
-              </ul>
-            </li>
-
-            <li className="slicknav_parent">
-              <div onClick={toggleDiscover} className="slicknav_row">
-                Discover Us <span className="slicknav_arrow">{showDiscover ? "-" : "+"}</span>
-              </div>
-              <ul style={{ display: showDiscover ? "block" : "none" }}>
-                <li><Link href="/discoverus/whoweare" onClick={mobiletoggleNav}>Who We Are</Link></li>
-                <li><Link href="/discoverus/team" onClick={mobiletoggleNav}>Our Team</Link></li>
-              </ul>
-            </li>
-
-            <li><Link href="/contact" onClick={mobiletoggleNav}>Contact Us</Link></li>
-
-            {!user ? (
-              <li className="nav-item">
-                <Link href="/auth/signin" className="nav-link">Sign in</Link>
-              </li>
-            ) : (
-              <li className="slicknav_parent">
-                <div onClick={toggleUserWidget} className="slicknav_row">
-                  <li className="nav-item">
-                    <Image
-                      src={user?.userProfile || "/images/Generic-img.png"}
-                      alt="user"
-                      width={40}
-                      height={40}
-                      className="user_profile_image"
-                    />
-                  </li>
-                </div>
-                <ul style={{ display: showUserWidget ? "block" : "none" }}>
-                  <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} className="nav-link"><i className="fa-solid fa-user px-2"></i>Edit Profile</Link></li>
-                  {!user.roleName.includes(ROLES.Admin) && (
-                    <>
-                      <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2" onClick={mobiletoggleNav}></i>Social Media</Link></li>
-                      <li><Link href="/user/blogs" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1" onClick={mobiletoggleNav}></i>Blogs</Link></li>
-                      <li><Link href="/user/events" className="nav-link"><i className="fa-solid fa-list px-2 pt-1" onClick={mobiletoggleNav}></i>Events</Link></li>
-                      <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1" onClick={mobiletoggleNav}></i>Gallery</Link></li>
-                    </>
-                  )}
-                  <li><Link href="/admin/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
-                  <li><a onClick={handleLogOutClick} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
-                </ul>
-              </li>
-            )}
-          </ul>
-        </nav>
-      {/* </div> */}
+          )}
+        </ul>
+      </nav>
     </>
   );
 };
