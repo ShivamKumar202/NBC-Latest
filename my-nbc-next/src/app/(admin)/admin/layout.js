@@ -16,7 +16,7 @@ export default function AdminLayout({ children }) {
     <html lang="en">
       <body>
         <Providers>
-          <AuthGuard allowedRoles={['admin']}> 
+          <AuthGuard allowedRoles={['admin']}>
             <AdminHeader />
             <div className="container-fluid" id="main">
               <div className="row">
