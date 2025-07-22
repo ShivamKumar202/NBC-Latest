@@ -130,12 +130,12 @@ const UserHeader = () => {
                         {!user.roleName.includes(ROLES.Admin) && (
                           <>
                             <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2"></i>Social Media</Link></li>
-                            <li><Link href="/user/blogs" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1"></i>Blogs</Link></li>
-                            <li><Link href="/user/events" className="nav-link"><i className="fa-solid fa-list px-2 pt-1"></i>Events</Link></li>
+                            <li><Link href="/user/blogs/blogslist" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1"></i>Blogs</Link></li>
+                            <li><Link href="/user/events/userevents" className="nav-link"><i className="fa-solid fa-list px-2 pt-1"></i>Events</Link></li>
                             <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1"></i>Gallery</Link></li>
                           </>
                         )}
-                        <li><Link href="/admin/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
+                        <li><Link href="/user/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
                         <li><a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
                       </ul>
                     </li>
@@ -231,12 +231,12 @@ const UserHeader = () => {
                     {!user.roleName.includes(ROLES.Admin) && (
                       <>
                         <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2" onClick={mobiletoggleNav}></i>Social Media</Link></li>
-                        <li><Link href="/user/blogs" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1" onClick={mobiletoggleNav}></i>Blogs</Link></li>
-                        <li><Link href="/user/events" className="nav-link"><i className="fa-solid fa-list px-2 pt-1" onClick={mobiletoggleNav}></i>Events</Link></li>
+                        <li><Link href="/user/blogs/blogslist" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1" onClick={mobiletoggleNav}></i>Blogs</Link></li>
+                        <li><Link href="/user/events/userevents" className="nav-link"><i className="fa-solid fa-list px-2 pt-1" onClick={mobiletoggleNav}></i>Events</Link></li>
                         <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1" onClick={mobiletoggleNav}></i>Gallery</Link></li>
                       </>
                     )}
-                    <li><Link href="/admin/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
+                    <li><Link href="/user/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
                     <li><a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
                   </ul>
                 </li>

@@ -2852,12 +2852,18 @@ input[type=submit]:focus {
 }
 
 .home-about-image img {
-  border-radius: 25px;  /* Smooth rounded corners */
-  width: 100%;  /* Make sure the image scales within its container */
-  max-width: 1110px;  /* Maximum width constraint */
-  margin-left: auto;  /* Center the image horizontally */
-  margin-right: auto;  /* Center the image horizontally */
-  height: auto;  /* Let height adjust automatically */
+  border-radius: 25px;
+  /* Smooth rounded corners */
+  width: 100%;
+  /* Make sure the image scales within its container */
+  max-width: 1110px;
+  /* Maximum width constraint */
+  margin-left: auto;
+  /* Center the image horizontally */
+  margin-right: auto;
+  /* Center the image horizontally */
+  height: auto;
+  /* Let height adjust automatically */
 }
 
 .home-about-content ul {
@@ -9165,7 +9171,7 @@ a.nav-link.text-light.active {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* align-items: center; */
 }
 
 /* form radio button */
@@ -9183,7 +9189,8 @@ a.nav-link.text-light.active {
   line-height: 45px;
   letter-spacing: -0.02em;
   text-align: center;
-  color: white;
+  color: white !important;
+  margin-top: 50px !important;
 }
 
 /* form  input field body */
@@ -10390,6 +10397,6 @@ input.feedback-in-email {
   border-right: 2px solid silver;
 }
 
-.event_block_padding{
+.event_block_padding {
   padding: 26px 30px !important;
 }
