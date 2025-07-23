@@ -1,25 +1,20 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
 exports.up = function(knex) {
-    return knex.schema.createTable('event_images', function (table) {
-        table.increments('image_id').primary();
-            table.string('name').notNullable();
-            table.integer("event_id").unsigned().notNullable();
-            table.boolean("isdeleted").nullable();
-            table.boolean("isactivated").nullable();
-            table.dateTime("deletedOn").nullable();
-            table.dateTime("activatedOn").nullable();
-            table.foreign("event_id").references("eventId").inTable("events");
-        });
-  
+  return knex.schema.createTable('event_images', function(table) {
+    table.increments('image_id').unsigned().primary();
+    table.string('name', 255).notNullable();
+    table.integer('event_id').unsigned().notNullable();
+    table.boolean('isdeleted').notNullable().defaultTo(false);
+    table.boolean('isactivated').nullable();
+    table.dateTime('deletedOn').nullable();
+    table.timestamp('activatedOn').notNullable().defaultTo(knex.fn.now());
+
+    table.foreign('event_id')
+         .references('eventId')
+         .inTable('events')
+         .onDelete('CASCADE');
+  });
 };
 
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
 exports.down = function(knex) {
-    return knex.schema.dropTableIfExists('event_images');
+  return knex.schema.dropTable('event_images');
 };

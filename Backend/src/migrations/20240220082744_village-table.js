@@ -1,18 +1,13 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
 exports.up = function(knex) {
-    return knex.schema.createTable('villages', function (table) {
-        table.increments('vill_id').primary();
-        table.string('village_name').notNullable().unique();
-        }); 
+  return knex.schema.createTable('villages', function(table) {
+    table.increments('vill_id').unsigned().primary(); 
+    table.string('village_name', 255).notNullable().unique(); 
+    table.timestamp('created_at').notNullable().defaultTo(knex.fn.now()); 
+    table.boolean('is_deleted').defaultTo(false); 
+    table.timestamp('deleted_on').nullable().defaultTo(null); 
+  });
 };
 
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
 exports.down = function(knex) {
-    return knex.schema.dropTableIfExists('villages');
+  return knex.schema.dropTable('villages');
 };
