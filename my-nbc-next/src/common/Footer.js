@@ -62,23 +62,6 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-links-box">
-                  {/* <div className="newsletter-form">
-                    <form id="newsletterForm" action="#" method="POST">
-                      <div className="form-group"> */}
-                        {/* <input
-                          type="email"
-                          name="email"
-                          className="form-control"
-                          id="mail"
-                          placeholder="Enter Your Email"
-                          required
-                        /> */}
-                        {/* <button type="submit" className="newsletter-btn">
-                          <i className="far fa-paper-plane"></i> 
-                        </button> */}
-                      {/* </div>
-                    </form>
-                  </div> */}
 
                   <div className="footer-links">
                     <h3>Quick link</h3>
@@ -122,6 +105,7 @@ const Footer = () => {
             <div className="row">
               <div className="col-md-12">
                 <div className="copyright-text">
+                  <p>Registration No. 2025-26/33/4/29</p>
                   <p>Copyright © 2025 All Rights Reserved.</p>
                 </div>
               </div>

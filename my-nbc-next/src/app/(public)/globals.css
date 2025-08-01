@@ -241,3 +241,30 @@ html {
   color: #333 !important;
   font-weight: 500;
 }
+
+.partner-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 120px;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .partner-logos {
+    gap: 0;
+  }
+}
+
+.partner-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.partner-caption {
+  margin-top: 10px;
+  font-weight: 500;
+  font-size: 16px;
+}
