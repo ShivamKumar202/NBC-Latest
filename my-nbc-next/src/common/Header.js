@@ -147,6 +147,9 @@ const Header = () => {
               </div>
             </div>
           </div>
+          <div className="registration-text">
+            Registration No. 2025-26/33/4/29
+          </div>
         </nav>
         {/* Mobile Nav (SlickNav-style) */}
         <div className="slicknav_menu d-lg-none">

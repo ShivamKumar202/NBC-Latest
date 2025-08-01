@@ -105,7 +105,6 @@ const Footer = () => {
             <div className="row">
               <div className="col-md-12">
                 <div className="copyright-text">
-                  <p>Registration No. 2025-26/33/4/29</p>
                   <p>Copyright © 2025 All Rights Reserved.</p>
                 </div>
               </div>

@@ -268,3 +268,12 @@ html {
   font-weight: 500;
   font-size: 16px;
 }
+
+.registration-text {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  color: white !important;
+  font-weight: 500;
+}
