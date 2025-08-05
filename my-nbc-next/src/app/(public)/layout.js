@@ -13,6 +13,8 @@ import { Toaster } from "react-hot-toast";
 import FeedbackPopUp from "@/common/FeedBackPopUp";
 import StickySocialLinks from "@/common/StickySocialLinks";
 import GoogleTranslate from "@/common/GoogleTranslate";
+import "react-phone-input-2/lib/style.css";
+import 'react-datepicker/dist/react-datepicker.css';
 
 const onest = Onest({
   subsets: ['latin'],

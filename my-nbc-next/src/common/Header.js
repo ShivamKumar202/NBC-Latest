@@ -148,26 +148,34 @@ const Header = () => {
             </div>
           </div>
           <div className="registration-text">
-            Registration No. 2025-26/33/4/29
+            Registration No. 2025-26/33/4/29<br />
+            PAN No. AAFTN0040G
           </div>
         </nav>
-        {/* Mobile Nav (SlickNav-style) */}
         <div className="slicknav_menu d-lg-none">
-          <Link href="/" className="navbar-brand">
-            <Image
-              src="/images/NBC-Logo.png"
-              alt="Logo"
-              width={180}
-              height={87.31}
-              priority
-            />
-          </Link>
-          <div className="slicknav_btn" onClick={toggleNav}>
-            <span className="slicknav_icon">
-              <span className="slicknav_icon-bar"></span>
-              <span className="slicknav_icon-bar"></span>
-              <span className="slicknav_icon-bar"></span>
-            </span>
+          <div className="d-flex align-items-center justify-content-between w-100">
+            {/* Logo */}
+            <Link href="/" className="navbar-brand m-0">
+              <Image
+                src="/images/NBC-Logo.png"
+                alt="Logo"
+                width={100}
+                height={50}
+                priority
+              />
+            </Link>
+            <div className="text-white text-center flex-grow-1 px-2" style={{ fontSize: '11px', lineHeight: '1.2' }}>
+              <div>Registration No. 2025-26/33/4/29</div>
+              <div>PAN No. AAFTN0040G</div>
+            </div>
+
+            <div className="text-white" onClick={toggleNav} style={{ cursor: "pointer" }}>
+              <span className="slicknav_icon">
+                <span className="slicknav_icon-bar"></span>
+                <span className="slicknav_icon-bar"></span>
+                <span className="slicknav_icon-bar"></span>
+              </span>
+            </div>
           </div>
           <nav className={`slicknav_nav ${isNavVisible ? "d-block" : "d-none"}`}>
             <ul>
