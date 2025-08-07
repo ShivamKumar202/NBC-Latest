@@ -6,3 +6,17 @@
 @import '../../../assets/css/mousecursor.css';
 @import '../../../assets/css/all.min.css';
 @import '../../../assets/css/bootstrap.min.css';
+
+.registration-text {
+  position: absolute;
+  top: 0.5rem;
+  right: 1rem;
+  font-size: 0.75rem;
+  color: white !important;
+  font-weight: 500;
+}
+
+.registration-text-mobile {
+  background-color: #f8f9fa;
+  font-size: 13px;
+}

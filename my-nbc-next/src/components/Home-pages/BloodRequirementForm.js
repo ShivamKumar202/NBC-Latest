@@ -91,7 +91,7 @@ const BloodRequirementForm = () => {
 
       <div
         className="volunteer-wrap"
-        style={{ backgroundImage: `url(/images/Loginbg.jpg)` }}
+        style={{ backgroundImage: `url(/images/loginbg.jpg)` }}
       >
         <div className="container">
           <div className="row pt-5">

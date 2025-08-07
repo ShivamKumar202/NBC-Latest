@@ -269,6 +269,37 @@ export const teamMembers = [
     ],
   },
   {
+    id: 'Neeraj-Kaushal',
+    name: 'Mr. Neeraj Kaushal | Director – Crown Hill IT Solutions',
+    role: 'Director',
+    image: "/images/NeerajThakur.png",
+    description:
+      `Mr. Neeraj Kaushal is a dedicated Trustee of Nangal By Cycle (NBC) and the Director at Crown Hill IT Solutions. With over 15+ years of experience in the IT industry, he brings a wealth of technical knowledge, leadership, and strategic thinking to every initiative he undertakes.
+Beyond his corporate role, Neeraj is deeply passionate about community service and environmental sustainability. His work with NBC reflects a strong commitment to eco-friendly transportation, youth engagement, and local development. A visionary and change-maker, Neeraj continues to inspire through his blend of technological innovation and grassroots activism.`,
+    sections: [
+      {
+        title: 'IT Leadership & Innovation',
+        content:
+          "With 15+ years in the IT industry, Mr. Kaushal leads Crown Hill IT Solutions with a focus on digital innovation, team development, and impactful project delivery. His strategic thinking and leadership have empowered businesses with modern digital solutions.",
+      },
+      {
+        title: 'Community Engagement & Sustainability',
+        content:
+          "As a Trustee of NBC, Mr. Kaushal champions sustainable development through eco-friendly initiatives like cycling awareness and youth mobilization. His active involvement has significantly expanded NBC’s community impact.",
+      },
+      {
+        title: 'Blending Purpose with Progress',
+        content:
+          "Mr. Kaushal’s professional success is matched by his dedication to grassroots change. He brings together the worlds of technology and social impact, embodying NBC’s mission to promote active living and environmental consciousness.",
+      },
+      {
+        title: 'Driving NBC Forward',
+        content:
+          "Under his guidance, NBC has fostered new partnerships and expanded its footprint in rural development. Mr. Kaushal’s efforts help bridge digital strategy with real-world action to build a healthier, more connected community.",
+      },
+    ],
+  },
+  {
     id: "Karan-Chaudhary",
     name: "Karan Chaudhary",
     role: "Brand Ambassador - NBC",
