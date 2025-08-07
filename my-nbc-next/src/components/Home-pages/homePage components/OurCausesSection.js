@@ -8,20 +8,20 @@ const causesData = [
         title: 'Healthcare Access',
         image: '/images/causes-img-1.jpg',
         description:
-            'Nangal By Cycle is committed to making healthcare accessible to all. We conduct medical camps, awareness drives, and provide essential services in underserved areas. Our mission is to ensure that every individual has the opportunity to lead a healthy life, regardless of their background or location.',
+            'Nangal By Cycle is dedicated to improving healthcare access in underserved regions. We organize free medical camps, health awareness drives, and offer basic services to those in need. Our goal is to empower individuals to lead healthier lives, regardless of their socio-economic status or geographic location.',
     },
     {
         title: 'Art for Awareness',
         image: '/images/program-2.png',
         description:
-            'Through creative competitions and workshops, we empower youth to express key social issues. At Nangal By Cycle, art becomes a bridge for communication, raising awareness on topics like education, sustainability, and unity—all through the inspiring lens of creativity.',
+            'Nangal By Cycle uses creative expression to raise awareness about key social issues. Through competitions, mural projects, and art workshops, we engage youth in meaningful dialogue around education, environment, and equality—turning imagination into a powerful force for community transformation and lasting social impact.',
     },
     {
         title: 'Pedaling Towards Progress',
         image: '/images/b04f5214-22ca-4853-94e2-22b80315e90c.jpg',
         description:
-            'We promote eco-friendly transport and active lifestyles by organizing cycling events that bring people together. Nangal By Cycle envisions cleaner streets, healthier communities, and a stronger sense of unity—one ride at a time.',
-    },
+            'By hosting cycling events, Nangal By Cycle promotes eco-friendly mobility, fitness, and community spirit. These rides not only encourage healthier lifestyles but also foster environmental consciousness. Our vision is to create cleaner streets, active citizens, stronger bonds-pushing forward social change, pedal stroke at a time.',
+    }
 ];
 
 
