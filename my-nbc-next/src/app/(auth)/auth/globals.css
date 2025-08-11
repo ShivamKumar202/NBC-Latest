@@ -9,14 +9,22 @@
 
 .registration-text {
   position: absolute;
-  top: 0.5rem;
+  /* top: 0.5rem; */
   right: 1rem;
   font-size: 0.75rem;
   color: white !important;
   font-weight: 500;
+  line-height: 1.2;
 }
 
-.registration-text-mobile {
-  background-color: #f8f9fa;
-  font-size: 13px;
+@media (max-width: 992px) {
+  .registration-text {
+    position: static;
+    background-color: #f8f9fa;
+    font-size: 13px;
+    color: #000 !important;
+    text-align: center;
+    padding: 0.3rem 0;
+    line-height: 1.2;
+  }
 }
