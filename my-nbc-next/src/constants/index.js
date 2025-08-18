@@ -270,8 +270,8 @@ export const teamMembers = [
   },
   {
     id: 'Neeraj-Kaushal',
-    name: 'Mr. Neeraj Kaushal | Director – Crown Hill IT Solutions',
-    role: 'Director',
+    name: 'Mr. Neeraj Kaushal',
+    role: 'Director - IT',
     image: "/images/NeerajThakur.png",
     description:
       `Mr. Neeraj Kaushal is a dedicated Trustee of Nangal By Cycle (NBC) and the Director at Crown Hill IT Solutions. With over 15+ years of experience in the IT industry, he brings a wealth of technical knowledge, leadership, and strategic thinking to every initiative he undertakes.
@@ -396,39 +396,39 @@ Beyond his corporate role, Neeraj is deeply passionate about community service a
       },
     ],
   },
-  {
-    id: 'Naresh',
-    name: 'Naresh',
-    role: "Dr. Naresh | Director - Health and Wellness",
-    image: "/images/nareshImg.jpg",
-    description: `
-    Dr. Naresh, highly respected medical professional, has dedicated his career to public healthcare. He served as the Head of the Government Hospital in Nangal, Punjab, where he played pivotal role in improving the medical infrastructure and providing exceptional healthcare services to the local community. His leadership and commitment to patient care have earned him widespread recognition.
+  // {
+  //   id: 'Naresh',
+  //   name: 'Naresh',
+  //   role: "Dr. Naresh | Director - Health and Wellness",
+  //   image: "/images/nareshImg.jpg",
+  //   description: `
+  //   Dr. Naresh, highly respected medical professional, has dedicated his career to public healthcare. He served as the Head of the Government Hospital in Nangal, Punjab, where he played pivotal role in improving the medical infrastructure and providing exceptional healthcare services to the local community. His leadership and commitment to patient care have earned him widespread recognition.
 
-    Dr. Naresh has been instrumental in modernizing the hospital's facilities, introducing advanced medical practices, and ensuring that the hospital meets the growing needs of the region. His expertise spans various aspects of healthcare management, and his hands-on approach to treating patients has made him a beloved figure in Nangal Area.
-  `,
-    sections: [
-      {
-        title: 'Veteran Healthcare Leader',
-        content:
-          "Dr. Naresh is a highly respected medical professional known for his lifelong dedication to public healthcare. As the former Head of the Government Hospital in Nangal, he was instrumental in transforming the institution into a center of modern medical excellence.",
-      },
-      {
-        title: 'Transforming Healthcare in Nangal',
-        content:
-          "Under his leadership, the hospital saw major advancements in infrastructure and service delivery. Dr. Naresh introduced advanced medical practices and played a key role in expanding the hospital’s capacity to meet the needs of the growing local population.",
-      },
-      {
-        title: 'A Trusted and Beloved Physician',
-        content:
-          "Known for his hands-on approach and compassionate care, Dr. Naresh built strong bonds with the community. His leadership and consistent commitment to patient well-being earned him immense trust and admiration from both patients and staff.",
-      },
-      {
-        title: 'Continuing Impact Post-Retirement',
-        content:
-          "Though retired, Dr. Naresh remains actively involved in community health initiatives. He mentors young doctors and contributes to health awareness campaigns, continuing to share his vast experience for the betterment of society.",
-      },
-    ],
-  },
+  //   Dr. Naresh has been instrumental in modernizing the hospital's facilities, introducing advanced medical practices, and ensuring that the hospital meets the growing needs of the region. His expertise spans various aspects of healthcare management, and his hands-on approach to treating patients has made him a beloved figure in Nangal Area.
+  // `,
+  //   sections: [
+  //     {
+  //       title: 'Veteran Healthcare Leader',
+  //       content:
+  //         "Dr. Naresh is a highly respected medical professional known for his lifelong dedication to public healthcare. As the former Head of the Government Hospital in Nangal, he was instrumental in transforming the institution into a center of modern medical excellence.",
+  //     },
+  //     {
+  //       title: 'Transforming Healthcare in Nangal',
+  //       content:
+  //         "Under his leadership, the hospital saw major advancements in infrastructure and service delivery. Dr. Naresh introduced advanced medical practices and played a key role in expanding the hospital’s capacity to meet the needs of the growing local population.",
+  //     },
+  //     {
+  //       title: 'A Trusted and Beloved Physician',
+  //       content:
+  //         "Known for his hands-on approach and compassionate care, Dr. Naresh built strong bonds with the community. His leadership and consistent commitment to patient well-being earned him immense trust and admiration from both patients and staff.",
+  //     },
+  //     {
+  //       title: 'Continuing Impact Post-Retirement',
+  //       content:
+  //         "Though retired, Dr. Naresh remains actively involved in community health initiatives. He mentors young doctors and contributes to health awareness campaigns, continuing to share his vast experience for the betterment of society.",
+  //     },
+  //   ],
+  // },
   {
     id: 'Abhishek',
     name: 'Abhishek',
