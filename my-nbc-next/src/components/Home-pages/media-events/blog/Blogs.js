@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { getPaginatedBlogs } from "@/Slice/blogs";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +8,18 @@ import moment from "moment";
 import Loader from "@/common/Loader";
 import { numberToString } from "@/constants/utils";
 import { rewriteUrl } from "@/constants";
+
+// ✅ Import next-share components
+import {
+  FacebookShareButton,
+  FacebookIcon,
+  TwitterShareButton,
+  TwitterIcon,
+  LinkedinShareButton,
+  LinkedinIcon,
+  WhatsappShareButton,
+  WhatsappIcon,
+} from "next-share";
 
 const Blogs = () => {
   const isPublished = true;
@@ -82,6 +94,7 @@ const Blogs = () => {
               <div className="row">
                 {blogsList?.length > 0 ? blogsList.map((post, index) => {
                   const blogUrl = `/mediaevents/blog/${rewriteUrl(post?.title || "")}-${numberToString(post?.blog_id || 0)}`;
+                  const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL}${blogUrl}`;
 
                   return (
                     <div className="col-lg-4 col-md-6" key={post.id || index}>
@@ -120,6 +133,25 @@ const Blogs = () => {
                           <Link href={blogUrl} className="readmore-btn">
                             read more
                           </Link>
+                        </div>
+
+                        {/* ✅ Social Share Buttons */}
+                        <div className="share-buttons flex gap-2 mt-3">
+                          <FacebookShareButton url={shareUrl} quote={post.title}>
+                            <FacebookIcon size={32} round />
+                          </FacebookShareButton>
+
+                          <TwitterShareButton url={shareUrl} title={post.title}>
+                            <TwitterIcon size={32} round />
+                          </TwitterShareButton>
+
+                          <LinkedinShareButton url={shareUrl} title={post.title}>
+                            <LinkedinIcon size={32} round />
+                          </LinkedinShareButton>
+
+                          <WhatsappShareButton url={shareUrl} title={post.title} separator=":: ">
+                            <WhatsappIcon size={32} round />
+                          </WhatsappShareButton>
                         </div>
                       </div>
                     </div>
