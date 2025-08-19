@@ -119,7 +119,7 @@ export const loginUser = (data, router, reset) => async (dispatch) => {
       toast.success(response.data.message);
 
       if (eventId) {
-        router.push(`/event/participation/${eventId}`);
+        router.push(`/auth/eventparticipationform/${eventId}`);
       } else if (user.roleName.includes(ROLES.Admin)) {
         router.push("/admin");
       } else if (user.roleName.includes(ROLES.Volunteer)) {

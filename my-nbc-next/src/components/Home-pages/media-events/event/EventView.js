@@ -111,7 +111,7 @@ export default function EventView() {
             cursor: "pointer",
           }}
           onClick={() =>
-          (window.location.href = `/auth/nbcmemberregister?event=${numberToString(
+          (window.location.href = `/auth/registermember?event=${numberToString(
             eventId
           )}`)
           }
@@ -129,7 +129,9 @@ export default function EventView() {
             cursor: "pointer",
           }}
           onClick={() =>
-            (window.location.href = `/auth/eventparticipationform/${numberToString(eventId)}`)
+          (window.location.href = `/auth/eventparticipationform/${numberToString(
+            eventId
+          )}`)
           }
         >
           Register as a Guest User
@@ -145,7 +147,7 @@ export default function EventView() {
             cursor: "pointer",
           }}
           onClick={() =>
-          (window.location.href = `/auth/login?event=${numberToString(
+          (window.location.href = `/auth/signin?event=${numberToString(
             eventId
           )}`)
           }

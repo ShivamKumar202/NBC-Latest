@@ -125,7 +125,7 @@ const Events = () => {
         <button
           style={btnStyle}
           onClick={() =>
-            (window.location.href = `/auth/skills?event=${numberToString(
+            (window.location.href = `/auth/registermember?event=${numberToString(
               eventId
             )}`)
           }
@@ -145,7 +145,7 @@ const Events = () => {
         <button
           style={btnStyle}
           onClick={() =>
-            (window.location.href = `/auth/login?event=${numberToString(
+            (window.location.href = `/auth/signin?event=${numberToString(
               eventId
             )}`)
           }
