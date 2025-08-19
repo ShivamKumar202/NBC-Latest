@@ -18,11 +18,14 @@ const Events = () => {
     pageSize: 9,
     showModal: false,
     selectedEventId: null,
+    confirmEventId: null, // for confirmation popup
   });
 
   const [localLoading, setLocalLoading] = useState(false);
 
-  const user = typeof window !== "undefined" && JSON.parse(localStorage.getItem("user"));
+  const user =
+    typeof window !== "undefined" &&
+    JSON.parse(localStorage.getItem("user"));
 
   const { clientAllEvents, hasMore, isLoading } = useSelector(
     (state) => state.event
@@ -66,9 +69,11 @@ const Events = () => {
       ...prevState,
       showModal: false,
       selectedEventId: null,
+      confirmEventId: null,
     }));
   };
 
+  // Popup for login/register choice
   const PopupModal = ({ onClose, eventId }) => (
     <div
       style={{
@@ -82,7 +87,6 @@ const Events = () => {
         justifyContent: "center",
         alignItems: "center",
         zIndex: 1000,
-        transition: "opacity 0.3s ease-in-out",
       }}
     >
       <div
@@ -95,7 +99,6 @@ const Events = () => {
           width: "400px",
           maxWidth: "80%",
           position: "relative",
-          animation: "fadeIn 0.5s",
         }}
       >
         <button
@@ -115,58 +118,36 @@ const Events = () => {
 
         <b>
           <p>
-            &quot;It looks like you&rsquo;re not logged in! Not a member yet? Sign up now
-            to join the event and be part of the experience!&quot;
+            &quot;It looks like you’re not logged in! Not a member yet? Sign up
+            now to join the event and be part of the experience!&quot;
           </p>
         </b>
         <button
-          style={{
-            backgroundColor: "#f15b43",
-            color: "white",
-            padding: "10px 20px",
-            margin: "10px",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
+          style={btnStyle}
           onClick={() =>
-          (window.location.href = `/auth/skills?event=${numberToString(
-            eventId
-          )}`)
+            (window.location.href = `/auth/skills?event=${numberToString(
+              eventId
+            )}`)
           }
         >
           Go to NBC Member Register
         </button>
         <button
-          style={{
-            backgroundColor: "#f15b43",
-            color: "white",
-            padding: "10px 20px",
-            margin: "10px",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
+          style={btnStyle}
           onClick={() =>
-            (window.location.href = `/auth/eventparticipationform/${numberToString(eventId)}`)
+            (window.location.href = `/auth/eventparticipationform/${numberToString(
+              eventId
+            )}`)
           }
         >
           Register as a Guest User
         </button>
         <button
-          style={{
-            backgroundColor: "#f15b43",
-            color: "white",
-            padding: "10px 20px",
-            margin: "10px",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
+          style={btnStyle}
           onClick={() =>
-          (window.location.href = `/auth/login?event=${numberToString(
-            eventId
-          )}`)
+            (window.location.href = `/auth/login?event=${numberToString(
+              eventId
+            )}`)
           }
         >
           Login
@@ -175,32 +156,61 @@ const Events = () => {
     </div>
   );
 
-  const currentDateIST = new Date();
+  // Confirmation modal
+  const ConfirmModal = ({ onClose, onConfirm }) => (
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100%",
+        height: "100%",
+        backgroundColor: "rgba(0,0,0,0.5)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        zIndex: 1000,
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: "#fff",
+          padding: "30px",
+          borderRadius: "8px",
+          textAlign: "center",
+          width: "350px",
+          boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
+        }}
+      >
+        <p>Are you sure you want to register for this event?</p>
+        <div style={{ display: "flex", justifyContent: "center", gap: "10px" }}>
+          <button style={btnStyle} onClick={onConfirm}>
+            Yes
+          </button>
+          <button style={btnStyle} onClick={onClose}>
+            No
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
   const handleRegisterClick = (event) => {
     const eventExpiryDateTime = new Date(event.endDateTime);
+    const currentDateIST = new Date();
     const isExpired = eventExpiryDateTime < currentDateIST;
 
     if (!isExpired && event.allowParticipants === 1) {
       if (user) {
-        confirmAlert({
-          title: "Confirm to register for this event",
-          message: "Are you sure you want to register for this event?",
-          buttons: [
-            {
-              label: "Yes",
-              onClick: () => {
-                (window.location.href = `/auth/eventparticipationform/${numberToString(event?.eventId)}`)
-              },
-            },
-            {
-              label: "No",
-            },
-          ],
-        });
+        // show confirmation popup instead of react-confirm-alert
+        setState((prev) => ({
+          ...prev,
+          confirmEventId: event.eventId,
+        }));
       } else {
-        setState((prevState) => ({
-          ...prevState,
+        // show login/register modal
+        setState((prev) => ({
+          ...prev,
           showModal: true,
           selectedEventId: event.eventId,
         }));
@@ -218,6 +228,15 @@ const Events = () => {
     }
   };
 
+  const btnStyle = {
+    backgroundColor: "#f15b43",
+    color: "white",
+    padding: "10px 20px",
+    margin: "10px",
+    border: "none",
+    borderRadius: "5px",
+    cursor: "pointer",
+  };
 
   return (
     <>
@@ -225,19 +244,23 @@ const Events = () => {
         <Loader />
       ) : (
         <>
-
           <div className="page-header parallaxie">
             <div className="container">
               <div className="row align-items-center">
                 <div className="col-lg-12">
                   <div className="page-header-box">
-                    <h1 className="text-anime-style-2" data-cursor="-opaque">Events</h1>
+                    <h1 className="text-anime-style-2" data-cursor="-opaque">
+                      Events
+                    </h1>
                     <nav className="wow fadeInUp">
                       <ol className="breadcrumb">
                         <li className="breadcrumb-item">
                           <Link href="/">home</Link>
                         </li>
-                        <li className="breadcrumb-item active" aria-current="page">
+                        <li
+                          className="breadcrumb-item active"
+                          aria-current="page"
+                        >
                           Events
                         </li>
                       </ol>
@@ -257,13 +280,22 @@ const Events = () => {
                   const isExpired = eventExpiryDateTime < currentDateIST;
 
                   return (
-                    <div className="col-lg-12 col-md-6" key={event.eventId}>
-                      <div className="team-item wow fadeInUp" data-wow-delay="0.2s">
+                    <div
+                      className="col-lg-12 col-md-6"
+                      key={event.eventId}
+                    >
+                      <div
+                        className="team-item wow fadeInUp"
+                        data-wow-delay="0.2s"
+                      >
                         <div className="service-entry-content-list m-0">
                           <div className="service-entry-content-item">
                             <div className="service-entry-image">
                               <figure className="ul-event-img image-anime reveal">
-                                <div className="position-relative" style={{ width: "100%", height: "300px" }}>
+                                <div
+                                  className="position-relative"
+                                  style={{ width: "100%", height: "300px" }}
+                                >
                                   <Image
                                     src={event.imageUrl}
                                     alt={event.title}
@@ -273,7 +305,10 @@ const Events = () => {
                                   />
                                 </div>
                                 <span className="date">
-                                  {formatDate(event.startDateTime)} <span className="mt-2">{formatMonth(event.startDateTime)}</span>
+                                  {formatDate(event.startDateTime)}{" "}
+                                  <span className="mt-2">
+                                    {formatMonth(event.startDateTime)}
+                                  </span>
                                 </span>
                               </figure>
                             </div>
@@ -283,8 +318,12 @@ const Events = () => {
                                 <h2 className="fw-bold mb-2">{event.title}</h2>
                                 {(() => {
                                   const parser = new DOMParser();
-                                  const htmlDoc = parser.parseFromString(event.description, "text/html");
-                                  const textElements = htmlDoc.querySelectorAll("p");
+                                  const htmlDoc = parser.parseFromString(
+                                    event.description,
+                                    "text/html"
+                                  );
+                                  const textElements =
+                                    htmlDoc.querySelectorAll("p");
                                   const parsedText = Array.from(textElements)
                                     .map((p) => p.innerText)
                                     .join(" ");
@@ -293,19 +332,26 @@ const Events = () => {
 
                                 <div className="d-flex flex-wrap gap-2 mt-2">
                                   <Link
-                                    href={`/mediaevents/event/${rewriteUrl(event?.title)}-${numberToString(event?.eventId)}`}
+                                    href={`/mediaevents/event/${rewriteUrl(
+                                      event?.title
+                                    )}-${numberToString(event?.eventId)}`}
                                     className="ul-btn"
                                   >
-                                    <i className="fas fa-angle-double-right"></i> Event Details
+                                    <i className="fas fa-angle-double-right"></i>{" "}
+                                    Event Details
                                   </Link>
 
                                   {!isExpired &&
-                                    (event.allowParticipants === 1 || event.categoryId === 31) && (
+                                    (event.allowParticipants === 1 ||
+                                      event.categoryId === 31) && (
                                       <button
-                                        onClick={() => handleRegisterClick(event)}
+                                        onClick={() =>
+                                          handleRegisterClick(event)
+                                        }
                                         className="ul-btn"
                                       >
-                                        <i className="fas fa-user-plus"></i>Register
+                                        <i className="fas fa-user-plus"></i>
+                                        Register
                                       </button>
                                     )}
                                 </div>
@@ -315,9 +361,8 @@ const Events = () => {
                         </div>
                       </div>
                     </div>
-                  )
-                }
-                )}
+                  );
+                })}
                 {hasMore && (
                   <div className="col-12 text-center mt-4">
                     <button
@@ -325,12 +370,12 @@ const Events = () => {
                       onClick={handleClick}
                       disabled={localLoading}
                       style={{
-                        backgroundColor: '#f15b43',
-                        color: '#fff',
-                        border: 'none',
-                        padding: '0.5rem 1rem',
-                        borderRadius: '4px',
-                        cursor: 'pointer'
+                        backgroundColor: "#f15b43",
+                        color: "#fff",
+                        border: "none",
+                        padding: "0.5rem 1rem",
+                        borderRadius: "4px",
+                        cursor: "pointer",
                       }}
                     >
                       {localLoading ? "Loading..." : "Load More"}
@@ -342,7 +387,21 @@ const Events = () => {
           </div>
 
           {state.showModal && (
-            <PopupModal onClose={closeModal} eventId={state.selectedEventId} />
+            <PopupModal
+              onClose={closeModal}
+              eventId={state.selectedEventId}
+            />
+          )}
+
+          {state.confirmEventId && (
+            <ConfirmModal
+              onClose={closeModal}
+              onConfirm={() => {
+                window.location.href = `/auth/eventparticipationform/${numberToString(
+                  state.confirmEventId
+                )}`;
+              }}
+            />
           )}
         </>
       )}

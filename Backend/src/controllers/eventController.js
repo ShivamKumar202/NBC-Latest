@@ -132,10 +132,9 @@ const eventController = {
         : null,
       };
 
-      if (isActivated) {
-       await mailServices.sendEventCreatedMail(eventDetails);
-      }
-
+      // if (isActivated) {
+      //  await mailServices.sendEventCreatedMail(eventDetails);
+      // }
 
       res.status(200).json({ message: "Event added and email sent successfully" });
     } catch (error) {
