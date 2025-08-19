@@ -15,7 +15,6 @@ module.exports = {
     addGuestUser: async (req, res) => {
         try {
             const { name, email, contact, event } = req.body;
-            console.log(req.body);
 
             let guestUserId;
 
