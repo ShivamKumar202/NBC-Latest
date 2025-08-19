@@ -49,7 +49,7 @@ const About = () => {
               <div className="section-title">
                 <h3 className="wow fadeInUp">about us</h3>
                 <h2 className="text-anime-style-2" data-cursor="-opaque">A Journey of Miles, A Movement of Minds</h2>
-                <p className="wow fadeInUp" data-wow-delay="0.2s">We are a group of citizens and changemakers who believe that real transformation begins at the grassroots. Through eco-friendly initiatives, public health campaigns, and community-driven efforts, Nangal By Cycle brings people together to create meaningful societal change.</p>
+                <p className="wow fadeInUp" data-wow-delay="0.2s">We are a group of citizens and changemakers who believe that real transformation begins at the grassroots. Through eco-friendly initiatives, public health campaigns, community empowerment and support, Nangal By Cycle brings people together to create meaningful societal change.</p>
               </div>
 
               <div className="about-us-body">
@@ -94,7 +94,7 @@ const About = () => {
                     </h3>
                     <br />
                     <p>
-                      Nangal By Cycle – Trusted since 2024, leading impactful initiatives such as blood donation camps and cycling awareness events to promote an active lifestyle and spread anti-drug awareness.
+                      Nangal By Cycle – Non Profitable organization since 2024, leading impactful initiatives such as blood donation camps and cycling awareness events to promote an active lifestyle and spread anti-drug awareness.
                     </p>
                   </div>
                 </div>
