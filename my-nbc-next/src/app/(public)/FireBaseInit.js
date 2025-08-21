@@ -1,6 +1,6 @@
 'use client';
 
-import { generateToken, initFirebase } from "firebase";
+import { generateToken, initFirebase } from "firebaseObj";
 import { useEffect } from "react";
 
 const FireBaseInit = () => {
