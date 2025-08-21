@@ -11,7 +11,6 @@ import RegisterAsBoth from "./Register-Forms/RegisterAsBoth";
 import RegisterDonor from "./Register-Forms/RegisterDonor";
 import RegisterVolunteer from "./Register-Forms/RegisterVolunteer";
 
-// ✅ Use string path for background image
 const registerimg = '/images/registerimg.jpg';
 
 const Register = ({ role }) => {
@@ -72,7 +71,6 @@ const Register = ({ role }) => {
                     </div>
                 </div>
 
-                {/* ✅ Corrected background image */}
                 <div className="volunteer-wrap" style={{ backgroundImage: `url(${registerimg})` }}>
                     <div className="container">
                         <div className="row pt-5">

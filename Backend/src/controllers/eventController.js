@@ -132,10 +132,9 @@ const eventController = {
         : null,
       };
 
-      if (isActivated) {
-       await mailServices.sendEventCreatedMail(eventDetails);
-      }
-
+      // if (isActivated) {
+      //  await mailServices.sendEventCreatedMail(eventDetails);
+      // }
 
       res.status(200).json({ message: "Event added and email sent successfully" });
     } catch (error) {
@@ -199,15 +198,12 @@ const eventController = {
   updateEventActivation: async (req, res) => {
     try {
       const eventId = req.params.id;
-
-      // Call the model function to update isActivated
       const updatedCount = await eventModel.updateIsActivatedByEventId(eventId);
 
       const eventDetails = await eventModel.getEventById(eventId);
       console.log(eventDetails)
 
       if (eventDetails) {
-        // Extract and format startDateTime and endDateTime
         const startDate = new Date(eventDetails.startDateTime);
         const endDate = new Date(eventDetails.endDateTime);
         const formattedDate = `${startDate.toDateString()} - ${endDate.toDateString()}`;
@@ -216,7 +212,6 @@ const eventController = {
         ? `${URL}/thumbnail/${eventDetails.thumbnail}`
         : null;
 
-        // Update eventDetails with formatted date
         const updatedEventDetails = {
           ...eventDetails,
           date: formattedDate,
@@ -225,7 +220,6 @@ const eventController = {
 
         console.log(updatedEventDetails)
 
-        // Send email with updated event details
         await mailServices.sendEventCreatedMail(updatedEventDetails);
       }
 
@@ -308,9 +302,8 @@ const eventController = {
       const eventId = req.params.id;
       const updatedEventData = req.body;
 
-      // Set maxParticipants to null if undefined
       if (updatedEventData.maxParticipants === undefined) {
-        updatedEventData.maxParticipants = null; // Ensure this is a JavaScript null
+        updatedEventData.maxParticipants = null; 
       }
 
       const updatedevent = await eventModel.updateEventById(
@@ -319,13 +312,11 @@ const eventController = {
         thumbnail
       );
 
-      // Update event images
       const updatedEventImages = await eventModel.updateEventImagesByEventId(eventId, uploadedImages);
       if (!updatedEventImages) {
         return res.status(404).json({ error: "Event images not updated" });
       }
 
-      // Check if updatedEventData is empty
       if (Object.keys(updatedEventData).length === 0) {
         return res.status(400).json({ error: "No data provided for update" });
       }
@@ -333,7 +324,7 @@ const eventController = {
       if (!updatedevent) {
         return res.status(404).json({ error: "event not found" });
       }
-
+      
       res.status(200).json({ message: "event updated successfully" });
     } catch (error) {
       console.error("Error updating event by ID:", error);

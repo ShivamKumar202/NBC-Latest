@@ -83,19 +83,19 @@ export const getAllGuestUsers = (search, page, pageSize) => async (dispatch) => 
   }
 };
 
-export const addGuestUser = (data, navigate, reset) => async (dispatch) => {
+export const addGuestUser = (data, router, reset) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
-    const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/add-volunteer`, data, {
+    const response = await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/addGuestUser`, data, {
       headers: {
-        "Content-Type": "multipart/form-data",
+        "Content-Type": "application/json",
       },
     });
     if (response.status === 200) {
       reset();
       dispatch(addGuestUserSuccess(data));
       toast.success(response.data.message);
-      navigate("/admin/all-GuestUsers")
+      router.push("/admin/all-GuestUsers")
     }
   } catch (error) {
     dispatch(addGuestUserFailure());

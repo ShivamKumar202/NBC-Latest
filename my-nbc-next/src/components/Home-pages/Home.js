@@ -12,12 +12,17 @@ import HowItWorks from './homePage components/HowItWorks'
 import Testimonials from './homePage components/Testimonials'
 import Gallery from './homePage components/Gallery'
 import BlogSection from './homePage components/BlogSection'
+<<<<<<< HEAD
+=======
+import OfficialPartners from './homePage components/OfficialPartners'
+>>>>>>> 8da67665cde6b6cd47630eb93f6817f61ccbb7c5
 
 const Home = () => {
     return (
         <>
             <OurHeros />
             <About />
+            <OfficialPartners/>
             <WhatWeDo />
             <OurCausesSection />
             <WhyChooseUs />

@@ -1,20 +1,36 @@
 exports.up = function(knex) {
-    return knex.schema.createTable('Blog', function(table) {
-      table.increments('id').primary();
-      table.string('title', 255).notNullable().unique();
-      table.string('author', 100).notNullable();
-      table.dateTime('publish_date').notNullable();
-      table.longtext('content');
-      table.string('authorProfile', 255);
-      table.string('authorDescription', 255);
-      table.string('thumbnail', 255);
-      table.boolean("isdeleted");
-      table.boolean("isactivated");
-      table.dateTime("deletedOn");
-      table.dateTime("activatedOn");
-    });
-  };
-  
-  exports.down = function(knex) {
-    return knex.schema.dropTable('Blog');
-  };
+  return knex.schema.createTable('blogs', function(table) {
+    table.increments('blog_id').primary(); 
+
+    table.string('title', 255).notNullable();
+    table.text('content').nullable();
+
+    table.integer('author').unsigned().nullable();
+    table.foreign('author').references('user_id').inTable('users').onDelete('SET NULL');
+
+    table.string('thumbnail_url', 255).notNullable();
+
+    table.dateTime('publish_date').nullable();
+    table.boolean('is_published').defaultTo(false);
+    table.dateTime('published_on').nullable();
+
+    table.boolean('is_approved').defaultTo(false);
+    table.dateTime('approved_on').nullable();
+
+    table.dateTime('updated_at').nullable();
+
+    table.boolean('is_deleted').defaultTo(false);
+    table.dateTime('deleted_on').nullable();
+
+    table.dateTime('created_on').defaultTo(knex.fn.now());
+
+    table.boolean('is_delete_requested').defaultTo(false);
+
+    table.string('meta_title', 255).nullable();
+    table.text('meta_description').nullable();
+  });
+};
+
+exports.down = function(knex) {
+  return knex.schema.dropTable('blogs');
+};

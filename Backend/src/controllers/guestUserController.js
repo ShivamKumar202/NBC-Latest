@@ -2,11 +2,11 @@ const constants = require("../constants/index");
 const userServices = require("../services/userServices");
 const roleServices = require("../services/rolesServices");
 const volunteerServices = require("../services/volunteerServices");
-const villageServices = require("../services/villageServices");
-const professionServices = require("../services/professionServices");
-const mailServices = require("../services/mailServices");
-const commFunctions = require("../utils/common");
-const interestsServices = require("../services/interestsServices");
+// const villageServices = require("../services/villageServices");
+// const professionServices = require("../services/professionServices");
+// const mailServices = require("../services/mailServices");
+// const commFunctions = require("../utils/common");
+// const interestsServices = require("../services/interestsServices");
 const guestUserServices = require("../services/guestUserServices");
 const guestUserEventParticipationServices = require("../services/guestUserEventParticipationServices");
 

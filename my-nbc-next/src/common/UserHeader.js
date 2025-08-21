@@ -1,232 +1,252 @@
 "use client";
 
-import React, { useEffect, useState } from 'react'
-import { Dropdown } from 'react-bootstrap';
-import { useDispatch } from 'react-redux';
-import Link from 'next/link';
-import { getUserInfoFromToken } from '@/constants';
-import { logoutUser } from '@/Slice/authLogin';
-import TranslateComponent from './TranslateComponent';
-import { usePathname } from 'next/navigation';
-import Image from 'next/image';
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { getUserInfoFromToken, ROLES } from "@/constants";
+import { logoutUser } from "@/Slice/authLogin";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
 
-const UserHeader = ({ mobiletoggleNav }) => {
-    const dispatch = useDispatch();
-    const router = useRouter();
-    const pathname = usePathname();
-    const [isNavVisible, setIsNavVisible] = useState(false);
-    const toggleNav = () => setIsNavVisible(!isNavVisible);
-    const handleLogout = () => dispatch(logoutUser(router));
+const UserHeader = () => {
+  const [user, setUser] = useState(null);
+  const [isNavVisible, setIsNavVisible] = useState(false);
+  const [showCommunity, setShowCommunity] = useState(false);
+  const [showMedia, setShowMedia] = useState(false);
+  const [showDiscover, setShowDiscover] = useState(false);
+  const [showUserWidget, setShowUserWidget] = useState(false);
 
-    const [showCommunity, setShowCommunity] = useState(false);
-    const [showMedia, setShowMedia] = useState(false);
-    const [showDiscover, setShowDiscover] = useState(false);
+  const dispatch = useDispatch();
+  const router = useRouter();
 
-    const toggleCommunity = () => setShowCommunity(!showCommunity);
-    const toggleMedia = () => setShowMedia(!showMedia);
-    const toggleDiscover = () => setShowDiscover(!showDiscover);
-
-    const [user, setUser] = useState("");
-
-    useEffect(() => {
-        const userInfo = getUserInfoFromToken();
-        if (userInfo) setUser(userInfo);
-    }, []);
-
-    console.log(user)
-    const role = user?.roleName
-
-    const hasSkilledPersonRole = Array.isArray(role) ? role.includes('skilled person') : role === 'skilled person';
-
-    const isActive = (path) => pathname === path ? 'current-menu-item' : '';
-
-    const updateProfileFromStorage = () => {
-        const user = JSON.parse(localStorage.getItem('user'));
-        setUser(user);
+  useEffect(() => {
+    const handleScroll = () => {
+      const header = document.querySelector('.header-sticky');
+      if (window.scrollY > 10) {
+        header?.classList.add('active');
+      } else {
+        header?.classList.remove('active');
+      }
     };
 
-    useEffect(() => {
-        updateProfileFromStorage();
-        window.addEventListener('storage', updateProfileFromStorage);
-        return () => window.removeEventListener('storage', updateProfileFromStorage);
-    }, []);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-    return (
-        <>
-            <header id="masthead" className="container-fluid site-header position-relative site-header-transparent" style={{ background: "#121213" }}>
-                <TranslateComponent />
-                <div className="bottom-header">
-                    <div className="container d-flex justify-content-between align-items-center">
-                        <div className="site-identity">
-                            <h1 className="site-title">
-                                <Link href="/">
-                                    <Image className="white-logo" src='/images/unbound-logo.png' alt="logo" width={200} height={52} />
-                                </Link>
-                            </h1>
-                        </div>
-                        <div className="main-navigation">
-                            <nav id="navigation" className="navigation d-none d-lg-inline-block">
-                                <ul>
-                                    <li>
-                                        <Link className="nav-link" href="/" >
-                                            Home
-                                        </Link>
-                                    </li>
+  useEffect(() => {
+    const userInfo = getUserInfoFromToken();
+    if (userInfo) setUser(userInfo);
+  }, []);
 
-                                    <li className="menu-item-has-children">
-                                        <a className="nav-link">Community Members</a>
-                                        <ul>
-                                            <li><Link href="/communitymembers/volunteers" className="nav-link">Volunteers</Link></li>
-                                            <li><Link href="/communitymembers/donors" className="nav-link">Blood Donors</Link></li>
-                                            <li><Link href="/communitymembers/nbc-members" className="nav-link">NBC Members</Link></li>
-                                            <li><Link href="/communitymembers/nangal-heros" className="nav-link">Nangal Heroes</Link></li>
-                                            <li><Link href="/communitymembers/become-volunteer" className="nav-link">Become a Volunteer</Link></li>
-                                            <li><Link href="/communitymembers/become-donor" className="nav-link">Become a Blood Donor</Link></li>
-                                            <li><Link href="/communitymembers/become-nbc-member" className="nav-link">Become an NBC Member</Link></li>
-                                        </ul>
-                                    </li>
+  const handleLogout = () => {
+    dispatch(logoutUser(router));
+    setUser(null);
+  };
 
-                                    <li className="menu-item-has-children">
-                                        <a className="nav-link">Media & Events</a>
-                                        <ul>
-                                            <li><Link href="/mediaevents/events" className="nav-link">Events</Link></li>
-                                            <li><Link href="/mediaevents/blogs" className="nav-link">Blogs</Link></li>
-                                            <li><Link href="/mediaevents/news" className="nav-link">News</Link></li>
-                                            <li><Link href="/mediaevents/gallery" className="nav-link">Gallery</Link></li>
-                                        </ul>
-                                    </li>
+  const updateProfileFromStorage = () => {
+    const user = JSON.parse(localStorage.getItem("user"));
+    setUser(user);
+  };
 
-                                    <li className="menu-item-has-children">
-                                        <a className="nav-link">Discover Us</a>
-                                        <ul>
-                                            <li><Link href="/discoverus/whoweare" className="nav-link">Who We Are</Link></li>
-                                            <li><Link href="/discoverus/team" className="nav-link">Our Team</Link></li>
-                                        </ul>
-                                    </li>
-                                </ul>
-                            </nav>
-                        </div>
+  useEffect(() => {
+    updateProfileFromStorage();
+    window.addEventListener("storage", updateProfileFromStorage);
+    return () => window.removeEventListener("storage", updateProfileFromStorage);
+  }, []);
 
-                        <div className="header-btn d-inline-block">
-                            <Link href="/contact" className="button-round">Contact Us</Link>
-                        </div>
+  const toggleNav = () => setIsNavVisible(!isNavVisible);
+  const toggleCommunity = () => setShowCommunity(!showCommunity);
+  const toggleMedia = () => setShowMedia(!showMedia);
+  const toggleDiscover = () => setShowDiscover(!showDiscover);
+  const mobiletoggleNav = () => setIsNavVisible(false);
+  const toggleUserWidget = () => setShowUserWidget(!showUserWidget);
 
-                        <Dropdown align="end">
-                            <Dropdown.Toggle id="dropdown-basic" className="btn-dark">
-                                <Image
-                                    src={user?.userProfile || '/images/Generic-img.png'}
-                                    alt="profile"
-                                    width={40}
-                                    height={40}
-                                    className="user_profile_image"
-                                />
-                            </Dropdown.Toggle>
+  return (
+    <header className="main-header">
+      <div className="header-sticky">
+        <nav className="navbar navbar-expand-lg d-none d-lg-flex">
+          <div className="container">
+            <Link href="/" className="navbar-brand">
+              <Image
+                src="/images/NBC-Logo.png"
+                alt="Logo"
+                width={180}
+                height={87.31}
+                priority
+              />
+            </Link>
 
-                            <Dropdown.Menu
-                                style={{
-                                    minWidth: '220px',
-                                    border: 'none',
-                                    borderRadius: '10px',
-                                    marginTop: '10px',
-                                    boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)',
-                                    padding: '0',
-                                    overflow: 'hidden',
-                                }}
-                            >
-                                <Dropdown.Item as="div" style={{ padding: 0 }}>
-                                    <Link
-                                        href="/user"
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '10px',
-                                            padding: '10px 15px',
-                                            textDecoration: 'none',
-                                            color: '#212529',
-                                        }}
-                                    >
-                                        <i className="fa-solid fa-user" style={{ width: '18px', textAlign: 'center' }}></i> Edit Profile
-                                    </Link>
-                                </Dropdown.Item>
+            <div className="collapse navbar-collapse main-menu">
+              <div className="nav-menu-wrapper">
+                <ul className="navbar-nav mr-auto" id="menu">
+                  <li className="nav-item">
+                    <Link href="/" className="nav-link">Home</Link>
+                  </li>
+                  <li className="nav-item submenu">
+                    <a className="nav-link">Community Members</a>
+                    <ul>
+                      <li><Link href="/communitymembers/volunteers" className="nav-link">Volunteers</Link></li>
+                      <li><Link href="/communitymembers/donors" className="nav-link">Blood Donors</Link></li>
+                      <li><Link href="/communitymembers/nbc-members" className="nav-link">NBC Members</Link></li>
+                      <li><Link href="/communitymembers/nangal-heros" className="nav-link">Nangal Heroes</Link></li>
+                      <li><Link href="/communitymembers/become-volunteer" className="nav-link">Become a Volunteer</Link></li>
+                      <li><Link href="/communitymembers/become-donor" className="nav-link">Become a Blood Donor</Link></li>
+                      <li><Link href="/communitymembers/become-nbc-member" className="nav-link">Become an NBC Member</Link></li>
+                    </ul>
+                  </li>
+                  <li className="nav-item submenu">
+                    <a className="nav-link">Media & Events</a>
+                    <ul>
+                      <li><Link href="/mediaevents/events" className="nav-link">Events</Link></li>
+                      <li><Link href="/mediaevents/blogs" className="nav-link">Blogs</Link></li>
+                      <li><Link href="/mediaevents/news" className="nav-link">News</Link></li>
+                      <li><Link href="/mediaevents/gallery" className="nav-link">Gallery</Link></li>
+                    </ul>
+                  </li>
+                  <li className="nav-item submenu">
+                    <a className="nav-link">Discover Us</a>
+                    <ul>
+                      <li><Link href="/discoverus/whoweare" className="nav-link">Who We Are</Link></li>
+                      <li><Link href="/discoverus/team" className="nav-link">Our Team</Link></li>
+                    </ul>
+                  </li>
+                  {!user ? (
+                    <li className="nav-item">
+                      <Link href="/auth/signin" className="nav-link">Sign in</Link>
+                    </li>
+                  ) : (
+                    <li className="nav-item submenu user-dropdown">
+                      <a className="nav-link d-flex align-items-center gap-2">
+                        <Image
+                          src={user?.userProfile || "/images/Generic-img.png"}
+                          alt="user"
+                          width={40}
+                          height={40}
+                          className="user_profile_image"
+                        />
+                      </a>
+                      <ul>
+                        <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} className="nav-link"><i className="fa-solid fa-user px-2"></i>Edit Profile</Link></li>
+                        {!user.roleName.includes(ROLES.Admin) && (
+                          <>
+                            <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2"></i>Social Media</Link></li>
+                            <li><Link href="/user/blogs/blogslist" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1"></i>Blogs</Link></li>
+                            <li><Link href="/user/events/userevents" className="nav-link"><i className="fa-solid fa-list px-2 pt-1"></i>Events</Link></li>
+                            <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1"></i>Gallery</Link></li>
+                          </>
+                        )}
+                        <li><Link href="/user/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
+                        <li><a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
+                      </ul>
+                    </li>
+                  )}
+                </ul>
+              </div>
+              <div className="contact-now-box d-flex align-items-center gap-3">
+                <Link href="/contact" className="cutm-con-link">Contact Us</Link>
+              </div>
+            </div>
+          </div>
+        </nav>
+        {/* Mobile Nav (SlickNav-style) */}
+        <div className="slicknav_menu d-lg-none">
+          <Link href="/" className="navbar-brand">
+            <Image
+              src="/images/NBC-Logo.png"
+              alt="Logo"
+              width={180}
+              height={87.31}
+              priority
+            />
+          </Link>
+          <div className="slicknav_btn" onClick={toggleNav}>
+            <span className="slicknav_icon">
+              <span className="slicknav_icon-bar"></span>
+              <span className="slicknav_icon-bar"></span>
+              <span className="slicknav_icon-bar"></span>
+            </span>
+          </div>
+          <nav className={`slicknav_nav ${isNavVisible ? "d-block" : "d-none"}`}>
+            <ul>
+              <li><Link href="/" onClick={mobiletoggleNav}>Home</Link></li>
 
-                                <Dropdown.Item as="div" style={{ padding: 0 }}>
-                                    <Link
-                                        href="/user/socialmedialinks"
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '10px',
-                                            padding: '10px 15px',
-                                            textDecoration: 'none',
-                                            color: '#212529',
-                                        }}
-                                    >
-                                        <i className="fa-solid fa-users" style={{ width: '18px', textAlign: 'center' }}></i> Social Media
-                                    </Link>
-                                </Dropdown.Item>
-
-                                {hasSkilledPersonRole && (
-                                    <Dropdown.Item as="div" style={{ padding: 0 }}>
-                                        <Link
-                                            href="/member/my/specializedskill"
-                                            style={{
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                gap: '10px',
-                                                padding: '10px 15px',
-                                                textDecoration: 'none',
-                                                color: '#212529',
-                                            }}
-                                        >
-                                            <i className="fa-solid fa-lightbulb" style={{ width: '18px', textAlign: 'center' }}></i> Specialized Skill
-                                        </Link>
-                                    </Dropdown.Item>
-                                )}
-
-                                <Dropdown.Item as="div" style={{ padding: 0 }}>
-                                    <Link
-                                        href="/user/password/change-password"
-                                        style={{
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            gap: '10px',
-                                            padding: '10px 15px',
-                                            textDecoration: 'none',
-                                            color: '#212529',
-                                        }}
-                                    >
-                                        <i className="fa-solid fa-key" style={{ width: '18px', textAlign: 'center' }}></i> Change Password
-                                    </Link>
-                                </Dropdown.Item>
-
-                                <div
-                                    style={{
-                                        height: '1px',
-                                        backgroundColor: '#e9ecef',
-                                        margin: '5px 0',
-                                    }}
-                                />
-
-                                <Dropdown.Item
-                                    onClick={handleLogout}
-                                    style={{
-                                        color: 'red',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        gap: '10px',
-                                        padding: '10px 15px',
-                                    }}
-                                >
-                                    <i className="fa-solid fa-arrow-right-from-bracket" style={{ width: '18px', textAlign: 'center' }}></i> Log Out
-                                </Dropdown.Item>
-                            </Dropdown.Menu>
-                        </Dropdown>
-                    </div>
+              <li className="slicknav_parent">
+                <div onClick={toggleCommunity} className="slicknav_row">
+                  Community Members <span className="slicknav_arrow">{showCommunity ? "-" : "+"}</span>
                 </div>
-            </header>
-        </>
-    )
-}
+                <ul style={{ display: showCommunity ? "block" : "none" }}>
+                  <li><Link href="/communitymembers/volunteers" onClick={mobiletoggleNav}>Volunteers</Link></li>
+                  <li><Link href="/communitymembers/donors" onClick={mobiletoggleNav}>Blood Donors</Link></li>
+                  <li><Link href="/communitymembers/nbc-members" onClick={mobiletoggleNav}>NBC Members</Link></li>
+                  <li><Link href="/communitymembers/nangal-heros" onClick={mobiletoggleNav}>Nangal Heroes</Link></li>
+                  <li><Link href="/communitymembers/become-volunteer" onClick={mobiletoggleNav}>Become a Volunteer</Link></li>
+                  <li><Link href="/communitymembers/become-donor" onClick={mobiletoggleNav}>Become a Blood Donor</Link></li>
+                  <li><Link href="/communitymembers/become-nbc-member" onClick={mobiletoggleNav}>Become an NBC Member</Link></li>
+                </ul>
+              </li>
+
+              <li className="slicknav_parent">
+                <div onClick={toggleMedia} className="slicknav_row">
+                  Media & Events <span className="slicknav_arrow">{showMedia ? "-" : "+"}</span>
+                </div>
+                <ul style={{ display: showMedia ? "block" : "none" }}>
+                  <li><Link href="/mediaevents/events" onClick={mobiletoggleNav}>Events</Link></li>
+                  <li><Link href="/mediaevents/blogs" onClick={mobiletoggleNav}>Blogs</Link></li>
+                  <li><Link href="/mediaevents/news" onClick={mobiletoggleNav}>News</Link></li>
+                  <li><Link href="/mediaevents/gallery" onClick={mobiletoggleNav}>Gallery</Link></li>
+                </ul>
+              </li>
+
+              <li className="slicknav_parent">
+                <div onClick={toggleDiscover} className="slicknav_row">
+                  Discover Us <span className="slicknav_arrow">{showDiscover ? "-" : "+"}</span>
+                </div>
+                <ul style={{ display: showDiscover ? "block" : "none" }}>
+                  <li><Link href="/discoverus/whoweare" onClick={mobiletoggleNav}>Who We Are</Link></li>
+                  <li><Link href="/discoverus/team" onClick={mobiletoggleNav}>Our Team</Link></li>
+                </ul>
+              </li>
+
+              <li><Link href="/contact" onClick={mobiletoggleNav}>Contact Us</Link></li>
+
+              {!user ? (
+                <li className="nav-item">
+                  <Link href="/auth/signin" className="nav-link">Sign in</Link>
+                </li>
+              ) : (
+                <li className="slicknav_parent">
+                  <div onClick={toggleUserWidget} className="slicknav_row">
+                    <li className="nav-item">
+                      <Image
+                        src={user?.userProfile || "/images/Generic-img.png"}
+                        alt="user"
+                        width={40}
+                        height={40}
+                        className="user_profile_image"
+                      />
+                    </li>
+                  </div>
+                  <ul style={{ display: showUserWidget ? "block" : "none" }}>
+                    <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} className="nav-link"><i className="fa-solid fa-user px-2"></i>Edit Profile</Link></li>
+                    {!user.roleName.includes(ROLES.Admin) && (
+                      <>
+                        <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2" onClick={mobiletoggleNav}></i>Social Media</Link></li>
+                        <li><Link href="/user/blogs/blogslist" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1" onClick={mobiletoggleNav}></i>Blogs</Link></li>
+                        <li><Link href="/user/events/userevents" className="nav-link"><i className="fa-solid fa-list px-2 pt-1" onClick={mobiletoggleNav}></i>Events</Link></li>
+                        <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1" onClick={mobiletoggleNav}></i>Gallery</Link></li>
+                      </>
+                    )}
+                    <li><Link href="/user/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
+                    <li><a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
+                  </ul>
+                </li>
+              )}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header >
+  );
+};
 
 export default UserHeader;

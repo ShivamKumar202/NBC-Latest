@@ -14,6 +14,7 @@ const Header = () => {
   const [showCommunity, setShowCommunity] = useState(false);
   const [showMedia, setShowMedia] = useState(false);
   const [showDiscover, setShowDiscover] = useState(false);
+  const [showUserWidget, setShowUserWidget] = useState(false);
 
   const dispatch = useDispatch();
   const router = useRouter();
@@ -58,6 +59,7 @@ const Header = () => {
   const toggleMedia = () => setShowMedia(!showMedia);
   const toggleDiscover = () => setShowDiscover(!showDiscover);
   const mobiletoggleNav = () => setIsNavVisible(false);
+  const toggleUserWidget = () => setShowUserWidget(!showUserWidget);
 
   return (
     <header className="main-header">
@@ -145,24 +147,35 @@ const Header = () => {
               </div>
             </div>
           </div>
+          <div className="registration-text">
+            Registration No. 2025-26/33/4/29<br />
+            PAN No. AAFTN0040G
+          </div>
         </nav>
-        {/* Mobile Nav (SlickNav-style) */}
         <div className="slicknav_menu d-lg-none">
-          <Link href="/" className="navbar-brand">
-            <Image
-              src="/images/NBC-Logo.png"
-              alt="Logo"
-              width={180}
-              height={87.31}
-              priority
-            />
-          </Link>
-          <div className="slicknav_btn" onClick={toggleNav}>
-            <span className="slicknav_icon">
-              <span className="slicknav_icon-bar"></span>
-              <span className="slicknav_icon-bar"></span>
-              <span className="slicknav_icon-bar"></span>
-            </span>
+          <div className="d-flex align-items-center justify-content-between w-100">
+            {/* Logo */}
+            <Link href="/" className="navbar-brand m-0">
+              <Image
+                src="/images/NBC-Logo.png"
+                alt="Logo"
+                width={100}
+                height={50}
+                priority
+              />
+            </Link>
+            <div className="text-white text-center flex-grow-1 px-2" style={{ fontSize: '11px', lineHeight: '1.2' }}>
+              <div>Registration No. 2025-26/33/4/29</div>
+              <div>PAN No. AAFTN0040G</div>
+            </div>
+
+            <div className="text-white" onClick={toggleNav} style={{ cursor: "pointer" }}>
+              <span className="slicknav_icon">
+                <span className="slicknav_icon-bar"></span>
+                <span className="slicknav_icon-bar"></span>
+                <span className="slicknav_icon-bar"></span>
+              </span>
+            </div>
           </div>
           <nav className={`slicknav_nav ${isNavVisible ? "d-block" : "d-none"}`}>
             <ul>
@@ -205,28 +218,45 @@ const Header = () => {
                 </ul>
               </li>
 
+              <li><Link href="/contact" onClick={mobiletoggleNav}>Contact Us</Link></li>
+
               {!user ? (
-                <li><Link href="/auth/signin" onClick={mobiletoggleNav}>Sign in</Link></li>
+                <li className="nav-item">
+                  <Link href="/auth/signin" className="nav-link">Sign in</Link>
+                </li>
               ) : (
-                <>
-                  <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} onClick={mobiletoggleNav}>Edit Profile</Link></li>
-                  {!user.roleName.includes(ROLES.Admin) && (
-                    <>
-                      <li><Link href="/user/socialmedialinks" onClick={mobiletoggleNav}>Social Media</Link></li>
-                      <li><Link href="/user/blogs" onClick={mobiletoggleNav}>Blogs</Link></li>
-                      <li><Link href="/user/events" onClick={mobiletoggleNav}>Events</Link></li>
-                      <li><Link href="/user/gallery" onClick={mobiletoggleNav}>Gallery</Link></li>
-                    </>
-                  )}
-                  <li><Link href="/admin/password/change-password" onClick={mobiletoggleNav}>Change Password</Link></li>
-                  <li><a onClick={handleLogout} style={{ cursor: "pointer", color: "red" }}>Logout</a></li>
-                </>
+                <li className="slicknav_parent">
+                  <div onClick={toggleUserWidget} className="slicknav_row">
+                    <li className="nav-item">
+                      <Image
+                        src={user?.userProfile || "/images/Generic-img.png"}
+                        alt="user"
+                        width={40}
+                        height={40}
+                        className="user_profile_image"
+                      />
+                    </li>
+                  </div>
+                  <ul style={{ display: showUserWidget ? "block" : "none" }}>
+                    <li><Link href={user.roleName.includes(ROLES.Admin) ? "/admin" : "/user"} className="nav-link"><i className="fa-solid fa-user px-2"></i>Edit Profile</Link></li>
+                    {!user.roleName.includes(ROLES.Admin) && (
+                      <>
+                        <li><Link href="/user/socialmedialinks" className="nav-link"><i className="fa-solid fa-users px-2" onClick={mobiletoggleNav}></i>Social Media</Link></li>
+                        <li><Link href="/user/blogs" className="nav-link"><i className="fa-solid fa-pen px-2 pt-1" onClick={mobiletoggleNav}></i>Blogs</Link></li>
+                        <li><Link href="/user/events" className="nav-link"><i className="fa-solid fa-list px-2 pt-1" onClick={mobiletoggleNav}></i>Events</Link></li>
+                        <li><Link href="/user/gallery" className="nav-link"><i className="fa-solid fa-image px-2 pt-1" onClick={mobiletoggleNav}></i>Gallery</Link></li>
+                      </>
+                    )}
+                    <li><Link href="/admin/password/change-password" className="nav-link"><i className="fa-solid fa-key px-2"></i>Change Password</Link></li>
+                    <li><a onClick={handleLogout} className="nav-link" style={{ color: "red", cursor: "pointer" }}><i className="fa-solid fa-arrow-right-from-bracket px-2"></i>Log Out</a></li>
+                  </ul>
+                </li>
               )}
             </ul>
           </nav>
         </div>
       </div>
-    </header>
+    </header >
   );
 };
 

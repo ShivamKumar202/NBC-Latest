@@ -1,26 +1,20 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.up = async function(knex) {
-    await knex.schema.createTable('PasswordOtp', function (table) {
-        table.increments('Id').primary().notNullable();
-        table.integer('userId').unsigned().notNullable();
-        table.integer('otp').notNullable();
-        table.dateTime('otpExpiryDate').notNullable();
-        table.boolean('isOtpUsed');
-        table.boolean('isdeleted');
-        table.boolean('isactivated');
-        table.dateTime('ActivatedAt');
-        
-        table.foreign('userId').references('userId').inTable('users').onDelete('CASCADE');
-    });
+exports.up = function(knex) {
+  return knex.schema.createTable('password_otp', function(table) {
+    table.increments('otp_id').unsigned().primary(); 
+
+    table.integer('otp').notNullable(); 
+    table.dateTime('expiry_date').notNullable();
+    table.boolean('is_otp_used').notNullable().defaultTo(false);
+
+    table.integer('user_id').unsigned().notNullable();
+    table.timestamp('created_at').notNullable().defaultTo(knex.fn.now());
+
+    table.foreign('user_id').references('user_id').inTable('users').onDelete('CASCADE');
+
+    table.index('user_id');
+  });
 };
 
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.down = async function(knex) {
-    await knex.schema.dropTableIfExists('PasswordOtp');
+exports.down = function(knex) {
+  return knex.schema.dropTable('password_otp');
 };

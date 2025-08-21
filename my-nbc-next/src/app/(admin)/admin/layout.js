@@ -18,7 +18,10 @@ export const metadata = {
 };
 
 export default function AdminLayout({ children }) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8da67665cde6b6cd47630eb93f6817f61ccbb7c5
   return (
     <html lang="en">
       <body>

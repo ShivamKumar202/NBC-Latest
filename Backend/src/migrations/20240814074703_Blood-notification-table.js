@@ -1,29 +1,24 @@
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.up = function (knex) {
-  return knex.schema.createTable("blood_requirement", function (table) {
-    table.increments("req_id").primary();
-    table.string("name").notNullable();
-    table.string("email").notNullable();
-    table.string("contact").notNullable();
-    table.string("blood_type").notNullable();
-    table.string("location").nullable();
-    table.string("status").nullable();
-    table.longtext("description").nullable();
+exports.up = function(knex) {
+  return knex.schema.createTable('blood_requirement', function(table) {
+    table.increments('req_id').unsigned().primary();
+    table.string('name', 255).notNullable();
+    table.string('email', 255).notNullable();
+    table.string('contact', 255).notNullable();
+    table.string('blood_type', 255).notNullable();
+    table.string('location', 255).nullable();
+    table.text('description', 'longtext');
     table.date('req_date').notNullable();
-    table.boolean("isdeleted").defaultTo(false); // Default value for isdeleted
-    table.boolean("isactivated").defaultTo(false); // Default value for isactivated
-    table.dateTime("deletedOn").nullable();
-    table.dateTime("activatedOn").defaultTo(knex.fn.now()); // Default value for activatedOn
+
+    table.boolean('isDeleted').defaultTo(false);
+    table.boolean('isActivated').defaultTo(false);
+    table.dateTime('deletedOn').nullable();
+    table.dateTime('activatedOn').defaultTo(knex.fn.now());
+
+    table.boolean('isApproved').defaultTo(false);
+    table.date('approvedOn').nullable();
   });
 };
 
-/**
- * @param { import("knex").Knex } knex
- * @returns { Promise<void> }
- */
-exports.down = function (knex) {
-  return knex.schema.dropTableIfExists("blood_requirement");
+exports.down = function(knex) {
+  return knex.schema.dropTableIfExists('blood_requirement');
 };

@@ -1,9 +1,8 @@
-"use client";
+'use client';
 
 import React from "react";
 import { useDispatch } from "react-redux";
-// import innerBannerImg1 from "@/Assets/Images/Event-bg-01-01.jpg";
-// import Loginbg from "@/Assets/Images/Loginbg.jpg";
+import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Controller, useForm } from "react-hook-form";
 import PhoneInput from "react-phone-input-2";
@@ -11,9 +10,27 @@ import DatePicker from "react-datepicker";
 import moment from "moment";
 import { format, parseISO } from "date-fns";
 import ReactSelect from "react-select";
-import { bloodRequirementSchema } from "@/lib/utils/UtilsSchemas";
+import "react-datepicker/dist/react-datepicker.css";
+import "react-phone-input-2/lib/style.css";
+import '../../assets/css/old.css'
+
+import { BloodGroupOptions, emailrgx } from "@/constants";
 import { addRequirement } from "@/Slice/bloodRequirement";
-import { BloodGroupOptions } from "@/constants";
+import Link from "next/link";
+
+const schema = yup.object({
+  name: yup.string().required("Name is required").trim(),
+  email: yup
+    .string()
+    .required("Email is required")
+    .matches(emailrgx, "Invalid Email")
+    .trim(),
+  requirementDate: yup.date().typeError("Mandatory*"),
+  bloodType: yup.string().required("Blood Type is required"),
+  description: yup.string().trim(),
+  location: yup.string().required("Field is required").trim(),
+  contact: yup.string().required("Phone Number is required").max(12).min(10),
+}).required();
 
 const BloodRequirementForm = () => {
   const dispatch = useDispatch();
@@ -25,7 +42,7 @@ const BloodRequirementForm = () => {
     reset,
     formState: { errors },
   } = useForm({
-    resolver: yupResolver(bloodRequirementSchema),
+    resolver: yupResolver(schema),
     defaultValues: {
       agreeToTerms: false,
     },
@@ -48,180 +65,296 @@ const BloodRequirementForm = () => {
 
   return (
     <main id="content" className="site-main">
-      <section className="inner-banner-wrap pb-0">
-        <div
-          className="inner-baner-container"
-          // style={{ backgroundImage: `url(${innerBannerImg1.src})` }}
-        >
-          <div className="container">
-            <div className="inner-banner-content">
-              <h1 className="inner-title">Blood Request Portal</h1>
+      <div className="page-header parallaxie">
+        <div className="container">
+          <div className="row align-items-center">
+            <div className="col-lg-12">
+              <div className="page-header-box">
+                <h1 className="text-anime-style-2" data-cursor="-opaque">
+                  <span>Blood</span> Request Portal
+                </h1>
+                <nav className="wow fadeInUp">
+                  <ol className="breadcrumb">
+                    <li className="breadcrumb-item">
+                      <Link href="/">home</Link>
+                    </li>
+                    <li className="breadcrumb-item active" aria-current="page">
+                      Request Portal
+                    </li>
+                  </ol>
+                </nav>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <div className="volunteer-wrap" 
-      // style={{ backgroundImage: `url(${Loginbg.src})` }}
+      <div
+        className="volunteer-wrap"
+        style={{ backgroundImage: `url(/images/loginbg.jpg)` }}
       >
         <div className="container">
           <div className="row pt-5">
             <div className="col-lg-8 offset-lg-2">
-              <div className="volunteer-contact-form">
-                <form onSubmit={handleSubmit(onSubmit)} className="volunteer-form">
+              <div className="volunteer-contact-form"> 
+                <form
+                  onSubmit={handleSubmit(onSubmit)}
+                  className="volunteer-form"
+                >
                   <div className="row">
-
-                    {/* Name */}
-                    <div className="col-lg-6 form-group">
-                      <label>Name<span style={{ color: "red" }}> *</span></label>
+                    <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                      <label className="text-left">
+                        Name<span style={{ color: "red" }}> *</span>
+                      </label>
                       <Controller
                         name="name"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <input
-                            {...field}
-                            type="text"
-                            className={`input_fixed_width ${errors?.name ? "valid_error" : ""}`}
+                            className={`input_fixed_width ${errors?.name ? "valid_error" : ""
+                              }`}
                             placeholder="Full Name"
+                            type="text"
+                            value={value}
+                            onChange={onChange}
+                            autoComplete="false"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="right"
+                            title="As per Aadhar card or passport"
                           />
                         )}
+                        defaultValue=""
                       />
-                      {errors?.name && <div className="text-left text-danger">{errors.name.message}</div>}
+                      {errors?.name && (
+                        <div style={{ color: "red" }} className="text-left">
+                          {errors?.name?.message}
+                        </div>
+                      )}
                     </div>
-
-                    {/* Email */}
-                    <div className="col-lg-6 form-group">
-                      <label>Email <span style={{ color: "#F15B43" }}>*</span></label>
+                    <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                      <label className="text-left">
+                        Email <span style={{ color: "#F15B43" }}>*</span>
+                      </label>
                       <Controller
                         name="email"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <input
-                            {...field}
-                            type="text"
-                            className={`input_fixed_width ${errors?.email ? "valid_error" : ""}`}
                             placeholder="Email Address"
+                            type="text"
+                            value={value}
+                            onChange={onChange}
+                            className={`input_fixed_width ${errors?.email ? "valid_error" : ""
+                              }`}
                           />
                         )}
+                        defaultValue=""
                       />
-                      {errors?.email && <div className="text-left text-danger">{errors.email.message}</div>}
+                      {errors?.email && (
+                        <div style={{ color: "red" }} className="text-left">
+                          {" "}
+                          {errors?.email.message}
+                        </div>
+                      )}
                     </div>
-
-                    {/* Phone */}
-                    <div className="col-lg-6 form-group">
-                      <label>Phone Number<span style={{ color: "#F15B43" }}>*</span></label>
+                    <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                      <label className="text-left">
+                        Phone Number{" "}
+                        <span style={{ color: "#F15B43" }}>*</span>
+                      </label>
                       <Controller
                         name="contact"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <PhoneInput
-                            {...field}
-                            country="in"
-                            value={field.value}
-                            onChange={field.onChange}
-                            inputClass={errors?.contact ? "valid_error" : ""}
+                            className={`${errors?.contact ? "valid_error" : ""
+                              }`}
+                            country={"in"}
+                            value={value}
+                            onChange={(phone) => onChange(phone)}
+                            style={{
+                              border: errors?.contact
+                                ? "1px solid red"
+                                : "",
+                            }}
                           />
                         )}
+                        defaultValue=""
                       />
-                      {errors?.contact && <div className="text-left text-danger">{errors.contact.message}</div>}
+                      {errors?.contact && (
+                        <div style={{ color: "red" }} className="text-left">
+                          {" "}
+                          {errors?.contact?.message}
+                        </div>
+                      )}
                     </div>
-
-                    {/* Blood Type */}
-                    <div className="col-lg-6 form-group">
-                      <label>Blood Group Type <span style={{ color: '#F15B43' }}>*</span></label>
+                    <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                      <label className="text-left">Blood Group Type <span style={{ color: '#F15B43' }}>*</span></label>
                       <Controller
                         name="bloodType"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <ReactSelect
-                            {...field}
-                            options={BloodGroupOptions}
-                            value={BloodGroupOptions.find(opt => opt.value === field.value)}
-                            onChange={(selected) => field.onChange(selected?.value)}
                             placeholder="Blood Group"
+                            options={BloodGroupOptions}
+                            value={BloodGroupOptions.find(
+                              (option) => option.value === value
+                            )}
+                            onChange={(selected) => onChange(selected?.value)}
                             isClearable
+                            isSearchable
+                            isFocused={false}
                             styles={{
-                              control: (base) => ({
-                                ...base,
-                                border: errors?.bloodType ? "1px solid red" : base.border,
-                                minHeight: 45
-                              })
+                              control: (provided, state) => ({
+                                ...provided,
+                                border: errors?.bloodType ? "1px solid red" : "1px solid #B8BDC9",
+                                backgroundColor: 'white',
+                                minHeight: 45,
+                                height: 45,
+                                boxShadow: state.isFocused ? '0 0 0 2px transparent' : provided.boxShadow,
+                                '&:hover': {
+                                  border: errors?.bloodType ? "1px solid red" : "1px solid #B8BDC9",
+                                },
+                                display: 'flex',
+                              }),
+                              valueContainer: (provided) => ({
+                                ...provided,
+                                height: 45,
+                                display: 'flex',
+                                alignItems: 'center',
+                                padding: '0 15px',
+                              }),
+                              input: (provided) => ({
+                                ...provided,
+                                margin: 0,
+                                padding: 0,
+                              }),
+                              indicatorsContainer: (provided) => ({
+                                ...provided,
+                                height: 45,
+                                display: 'flex',
+                                alignItems: 'center',
+                              }),
+                              placeholder: (provided) => ({
+                                ...provided,
+                                display: 'flex',
+                                alignItems: 'center',
+                              }),
                             }}
                           />
                         )}
+                        defaultValue=""
                       />
-                      {errors?.bloodType && <div className="text-left text-danger">{errors.bloodType.message}</div>}
+                      {errors?.bloodType && (
+                        <div style={{ color: "red" }} className="text-left">{errors?.bloodType?.message}</div>
+                      )}
                     </div>
-
-                    {/* Requirement Date */}
-                    <div className="col-lg-6 form-group">
-                      <label>Required on <span className="text-muted">(YYYY-MM-DD)</span><span style={{ color: "#F15B43" }}> *</span></label>
+                    <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                      <label htmlFor="" className="text-left">
+                        Required on{" "}
+                        <span style={{ fontSize: 12, color: "#9d9d9d" }}>
+                          (YYYY-MM-DD)
+                        </span>
+                        <span style={{ color: "#F15B43" }}> *</span>
+                      </label>
                       <Controller
                         name="requirementDate"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <DatePicker
-                            selected={field.value ? parseISO(field.value) : null}
+                            showIcon
+                            placeholderText="Required On"
+                            className={`w-100 input_fixed_width ${errors?.dob ? "valid_error" : ""
+                              }`}
+                            selected={value ? parseISO(value) : null}
+                            style={{
+                              height: 45,
+                              border: "1px solid #B8BDC9",
+                              borderRadius: "6px",
+                              overflow: "hidden",
+                              lineHeight: "4px",
+                            }}
                             onChange={(date) => {
                               if (date && moment(date).isValid()) {
-                                field.onChange(format(date, dateFormat));
+                                onChange(format(date, dateFormat));
                               } else {
-                                field.onChange(null);
+                                onChange(null);
                               }
                             }}
-                            placeholderText="Required On"
-                            className={`w-100 input_fixed_width ${errors?.requirementDate ? "valid_error" : ""}`}
+                            icon="fa fa-calendar"
+                            isClearable
                             dateFormat={dateFormat}
-                            minDate={new Date()}
                             showYearDropdown
                             showMonthDropdown
                             dropdownMode="select"
+                            openToDate={new Date()}
+                            minDate={new Date()}
                           />
                         )}
+                        defaultValue=""
                       />
-                      {errors?.requirementDate && <div className="text-left text-danger">{errors.requirementDate.message}</div>}
+                      {errors?.requirementDate && (
+                        <div style={{ color: "red" }} className="text-left">
+                          {errors?.requirementDate.message}
+                        </div>
+                      )}
                     </div>
-
-                    {/* Location */}
-                    <div className="col-lg-6 form-group">
-                      <label>Location<span style={{ color: "red" }}> *</span></label>
+                    <div className="col-lg-6 col-md-6 col-sm-6 col-12 form-group">
+                      <label className="text-left">
+                        Location<span style={{ color: "red" }}> *</span>
+                      </label>
                       <Controller
                         name="location"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <input
-                            {...field}
-                            type="text"
-                            className={`input_fixed_width ${errors?.location ? "valid_error" : ""}`}
+                            className={`input_fixed_width ${errors?.name ? "valid_error" : ""
+                              }`}
                             placeholder="Location"
+                            type="text"
+                            value={value}
+                            onChange={onChange}
+                            autoComplete="false"
                           />
                         )}
+                        defaultValue=""
                       />
-                      {errors?.location && <div className="text-left text-danger">{errors.location.message}</div>}
+                      {errors?.location && (
+                        <div style={{ color: "red" }} className="text-left">
+                          {errors?.location?.message}
+                        </div>
+                      )}
                     </div>
-
-                    {/* Description */}
-                    <div className="col-lg-12 form-group mt-2">
-                      <label>Any Description</label>
+                    <div className="col-lg-12 col-md-12 col-sm-12 col-12 form-group mt-2">
+                      <label className="text-left">Any Description</label>
                       <Controller
                         name="description"
                         control={control}
-                        render={({ field }) => (
+                        render={({ field: { value, onChange } }) => (
                           <textarea
-                            {...field}
-                            className="input_fixed_width line_height_textarea"
+                            type="text"
+                            value={value}
+                            className={`input_fixed_width line_height_textarea ${errors?.addressLine1 ? 'valid_error' : ''}`}
+                            onChange={onChange}
                           />
                         )}
+                        defaultValue=""
                       />
+                      {errors?.description && (
+                        <div style={{ color: "red" }} className="text-left">
+                          {errors?.description?.message}
+                        </div>
+                      )}
                     </div>
-
-                    {/* Submit */}
-                    <div className="submit-area col-lg-12">
-                      <button type="submit" className="button-round" style={{ borderRadius: 6 }}>
+                    <div className="submit-area col-lg-12 col-12">
+                      <button
+                        style={{ borderRadius: 6 }}
+                        className="button-round"
+                        type="submit"
+                      >
                         Add Requirement
                       </button>
                     </div>
-
                   </div>
                 </form>
               </div>

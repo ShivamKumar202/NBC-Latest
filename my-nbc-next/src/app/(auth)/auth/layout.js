@@ -19,9 +19,13 @@ const onest = Onest({
 });
 
 export const metadata = {
+<<<<<<< HEAD
   manifest: "/manifest.json",
   title: "Authentication | My NBC App",
   description: "Login, Register, Reset Password and more.",
+=======
+  title: "Nangal By Cycle | Way of Life"
+>>>>>>> 8da67665cde6b6cd47630eb93f6817f61ccbb7c5
 };
 
 

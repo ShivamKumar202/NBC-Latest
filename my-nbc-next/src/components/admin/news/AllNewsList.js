@@ -184,7 +184,7 @@ const AllNewsList = () => {
                 <div className="col-auto">
                     <button
                         onClick={() =>
-                            router.push(user.roleName.includes(ROLES.Admin) ? '/admin/addnews' : '/user/news/addnews')
+                            router.push(user.roleName.includes(ROLES.Admin) ? '/admin/news/addnews' : '/user/news/addnews')
                         }
                         className="button-round border_radius"
                     >

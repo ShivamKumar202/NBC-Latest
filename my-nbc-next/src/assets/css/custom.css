@@ -155,6 +155,7 @@ ul li b {
 	transition: all 0.5s ease-in-out;
 	overflow: hidden;
 	z-index: 0;
+	margin-right: 150px;
 }
 
 .main-contact-info-item {
@@ -620,13 +621,20 @@ header.main-header .header-sticky.hide {
 }
 
 .main-menu ul li a {
-	font-size: 16px;
+	font-size: 15px;
 	font-weight: 500;
 	line-height: 1.4em;
 	padding: 14px 20px !important;
 	color: var(--white-color);
 	text-transform: capitalize;
 	transition: all 0.3s ease-in-out;
+}
+
+@media (max-width: 768px) {
+    .main-menu ul li a {
+        font-size: 13px !important; 
+        padding: 12px 15px !important; 
+    }
 }
 
 .main-menu ul li.submenu>a:after {
@@ -7219,10 +7227,6 @@ header.main-header .header-sticky.active .slicknav_menu {
 	overflow: hidden;
 	padding: 0;
 	margin: 0;
-}
-
-.slicknav_nav ul {
-	margin-left: 20px;
 }
 
 .slicknav_nav .slicknav_row,
