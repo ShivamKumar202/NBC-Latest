@@ -189,10 +189,6 @@ html {
   z-index: 1000;
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 8da67665cde6b6cd47630eb93f6817f61ccbb7c5
 /* Floating wrapper for translate button */
 .translate-floating-wrapper {
   position: fixed;
@@ -243,9 +239,6 @@ html {
   font-size: 13px !important;
   color: #333 !important;
   font-weight: 500;
-<<<<<<< HEAD
-}
-=======
 }
 
 .partner-logos {
@@ -310,4 +303,3 @@ html {
     line-height: 1.2;
   }
 }
->>>>>>> 8da67665cde6b6cd47630eb93f6817f61ccbb7c5

@@ -15,7 +15,7 @@
   });
 
   // const allowedOrigins = ["http://localhost:3000", "https://staging.nangalbycycle.com"];
-  const allowedOrigins = ["http://localhost:3000", "https://nangalbycycle.com"];
+  const allowedOrigins = ["http://localhost:3000", "https://nangalbycycle.com" ,"https://nbc-latest.vercel.app"];
 
   app.use(cors({
   origin: function (origin, callback) {

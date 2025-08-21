@@ -15,6 +15,7 @@ import StickySocialLinks from "@/common/StickySocialLinks";
 import GoogleTranslate from "@/common/GoogleTranslate";
 import "react-phone-input-2/lib/style.css";
 import 'react-datepicker/dist/react-datepicker.css';
+import FireBaseInit from "./FireBaseInit";
 
 const onest = Onest({
   subsets: ['latin'],
@@ -32,6 +33,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={onest.className}>
+
+        <FireBaseInit />
         <Wow />
         <CustomCursor />
         <Providers>
