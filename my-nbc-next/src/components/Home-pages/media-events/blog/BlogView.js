@@ -189,17 +189,17 @@ export default function BlogView() {
                                 </a>
                               </li>
 
-                              <li>
+                              {/* <li>
                                 <a
                                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                                    blog?.title || ''
-                                  )}%20${encodeURIComponent(shareUrl)}`}
+                                    `📝 ${blog?.title || ''}\n${shareUrl}`
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-whatsapp"></i>
                                 </a>
-                              </li>
+                              </li> */}
 
                               <li>
                                 <a
@@ -215,20 +215,20 @@ export default function BlogView() {
                                 </a>
                               </li>
 
-                              <li>
+                              {/* <li>
                                 <button
                                   onClick={handleWebShare}
                                   className="bg-gray-200 rounded-full px-2 py-1 text-sm"
                                 >
                                   <i className="fa-solid fa-share-nodes"></i>
                                 </button>
-                              </li>
+                              </li> */}
                             </ul>
                           </div>
                         </div>
                       </div>
                     </div>
-   
+
                     <div className="mt-6 wow fadeInUp">
                       <p className="text-sm text-gray-500">
                         Posted by{' '}

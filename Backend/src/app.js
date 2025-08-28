@@ -14,8 +14,8 @@
     next();
   });
 
-  // const allowedOrigins = ["http://localhost:3000", "https://staging.nangalbycycle.com"];
-  const allowedOrigins = ["http://localhost:3000", "https://nangalbycycle.com"];
+  const allowedOrigins = ["http://localhost:3000", "https://nbc.tracktick.in"];
+  // const allowedOrigins = ["http://localhost:3000", "https://nangalbycycle.com"];
 
   app.use(cors({
   origin: function (origin, callback) {
