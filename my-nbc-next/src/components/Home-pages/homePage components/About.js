@@ -94,7 +94,7 @@ const About = () => {
                     </h3>
                     <br />
                     <p>
-                      Nangal By Cycle – Non Profitable organization since 2024, leading impactful initiatives such as blood donation camps and cycling awareness events to promote an active lifestyle and spread anti-drug awareness.
+                      Nangal By Cycle – Non Profitable Organization since 2024, leading impactful initiatives such as blood donation camps and cycling awareness events to promote an active lifestyle and spread anti-drug awareness.
                     </p>
                   </div>
                 </div>
