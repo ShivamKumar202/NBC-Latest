@@ -1,4 +1,4 @@
-'use client';
+"use client";
 import { getPaginatedBlogs } from "@/Slice/blogs";
 import Image from "next/image";
 import Link from "next/link";
@@ -82,6 +82,7 @@ const Blogs = () => {
               <div className="row">
                 {blogsList?.length > 0 ? blogsList.map((post, index) => {
                   const blogUrl = `/mediaevents/blog/${rewriteUrl(post?.title || "")}-${numberToString(post?.blog_id || 0)}`;
+                  const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL}${blogUrl}`;
 
                   return (
                     <div className="col-lg-4 col-md-6" key={post.id || index}>

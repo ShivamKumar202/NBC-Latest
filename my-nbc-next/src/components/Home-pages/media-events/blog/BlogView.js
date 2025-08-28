@@ -26,9 +26,11 @@ export default function BlogView() {
   useEffect(() => {
     setLocalLoading(true);
     const delayDebounce = setTimeout(() => {
-      if (intID) dispatch(getBlogById(intID)).finally(() => {
-        setLocalLoading(false);
-      });
+      if (intID) {
+        dispatch(getBlogById(intID)).finally(() => {
+          setLocalLoading(false);
+        });
+      }
     }, 500);
 
     return () => {
@@ -52,12 +54,30 @@ export default function BlogView() {
       const htmlDoc = parser.parseFromString(blog.content, 'text/html');
       const imgElements = htmlDoc.querySelectorAll('img');
       const imgUrls = Array.from(imgElements).map((img) => img.src);
-      const finalImageUrls = blog.thumbnail_url ? [blog.thumbnail_url, ...imgUrls] : imgUrls;
+      const finalImageUrls = blog.thumbnail_url
+        ? [blog.thumbnail_url, ...imgUrls]
+        : imgUrls;
       setImageUrls(finalImageUrls);
     }
   }, [blog]);
 
   const formatDate = (date) => moment(date).format('MMMM DD, YYYY');
+
+  const handleWebShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: blog?.title,
+          text: blog?.excerpt || 'Check this blog!',
+          url: shareUrl,
+        });
+      } catch (err) {
+        console.error('Error sharing:', err);
+      }
+    } else {
+      alert('Sharing not supported in this browser.');
+    }
+  };
 
   return (
     <>
@@ -78,7 +98,10 @@ export default function BlogView() {
                         <li className="breadcrumb-item">
                           <Link href="/">home</Link>
                         </li>
-                        <li className="breadcrumb-item active" aria-current="page">
+                        <li
+                          className="breadcrumb-item active"
+                          aria-current="page"
+                        >
                           <Link href="/blog">blog</Link>
                         </li>
                       </ol>
@@ -89,12 +112,10 @@ export default function BlogView() {
             </div>
           </div>
 
-          {/* Blog Post Section */}
           <div className="page-single-post py-12">
             <div className="container">
               <div className="row">
                 <div className="col-lg-12">
-                  {/* Featured Image */}
                   {imageUrls.length > 0 && (
                     <div className="post-image mb-6">
                       <figure className="image-anime reveal">
@@ -109,7 +130,6 @@ export default function BlogView() {
                     </div>
                   )}
 
-                  {/* Post Content */}
                   <div className="post-content space-y-6">
                     <div className="post-entry">
                       <div
@@ -117,17 +137,20 @@ export default function BlogView() {
                         dangerouslySetInnerHTML={{ __html: textContent }}
                       />
                     </div>
-
-                    {/* Tags and Social Sharing */}
                     <div className="post-tag-links">
                       <div className="row items-center">
                         <div className="col-lg-8">
                           {blog?.tags?.length > 0 && (
-                            <div className="post-tags wow fadeInUp" data-wow-delay="0.5s">
+                            <div
+                              className="post-tags wow fadeInUp"
+                              data-wow-delay="0.5s"
+                            >
                               <span className="tag-links">
                                 Tags:
                                 {blog.tags.map((tag, idx) => (
-                                  <Link href="#" className="ml-2" key={idx}>{tag}</Link>
+                                  <Link href="#" className="ml-2" key={idx}>
+                                    {tag}
+                                  </Link>
                                 ))}
                               </span>
                             </div>
@@ -135,61 +158,82 @@ export default function BlogView() {
                         </div>
 
                         <div className="col-lg-4">
-                          <div className="post-social-sharing wow fadeInUp" data-wow-delay="0.5s">
-                            <ul className="flex space-x-4">
-                              {/* Facebook */}
+                          <div
+                            className="post-social-sharing wow fadeInUp"
+                            data-wow-delay="0.5s"
+                          >
+                            <ul className="flex space-x-4 text-lg">
                               <li>
-                                <Link
-                                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                                <a
+                                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                                    shareUrl
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-facebook-f"></i>
-                                </Link>
+                                </a>
                               </li>
 
-                              {/* LinkedIn */}
                               <li>
-                                <Link
-                                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(blog?.title || '')}`}
+                                <a
+                                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
+                                    shareUrl
+                                  )}&title=${encodeURIComponent(
+                                    blog?.title || ''
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-linkedin-in"></i>
-                                </Link>
+                                </a>
                               </li>
 
-                              {/* Instagram (redirect to profile - no direct share URL) */}
-                              <li>
-                                <Link
-                                  href="https://www.instagram.com/"
+                              {/* <li>
+                                <a
+                                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                                    `📝 ${blog?.title || ''}\n${shareUrl}`
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
-                                  <i className="fa-brands fa-instagram"></i>
-                                </Link>
-                              </li>
+                                  <i className="fa-brands fa-whatsapp"></i>
+                                </a>
+                              </li> */}
 
-                              {/* Twitter (X) */}
                               <li>
-                                <Link
-                                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(blog?.title || '')}`}
+                                <a
+                                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
+                                    shareUrl
+                                  )}&text=${encodeURIComponent(
+                                    blog?.title || ''
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-x-twitter"></i>
-                                </Link>
+                                </a>
                               </li>
+
+                              {/* <li>
+                                <button
+                                  onClick={handleWebShare}
+                                  className="bg-gray-200 rounded-full px-2 py-1 text-sm"
+                                >
+                                  <i className="fa-solid fa-share-nodes"></i>
+                                </button>
+                              </li> */}
                             </ul>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* Author & Date */}
                     <div className="mt-6 wow fadeInUp">
                       <p className="text-sm text-gray-500">
-                        Posted by <strong>{blog?.author_name || 'Admin'}</strong> on {formatDate(blog?.created_at)}
+                        Posted by{' '}
+                        <strong>{blog?.author_name || 'Admin'}</strong> on{' '}
+                        {formatDate(blog?.created_at)}
                       </p>
                     </div>
                   </div>
@@ -201,4 +245,4 @@ export default function BlogView() {
       )}
     </>
   );
-};
+}
