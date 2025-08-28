@@ -1,37 +1,60 @@
-import BlogView from '@/components/Home-pages/media-events/blog/BlogView'
-import { getBlogById } from '@/Slice/blogs'; // adjust if this is only client-side
+import BlogView from '@/components/Home-pages/media-events/blog/BlogView';
+import { stringToNumber } from '@/constants/utils';
 
-// 👇 this function runs on the server before rendering
 export async function generateMetadata({ params }) {
   const slug = params.title;
   const blogId = slug?.substring(slug.lastIndexOf('-') + 1);
+  const intID = stringToNumber(blogId);
 
-  // ⚠️ if getBlogById is Redux-only, you may need a direct fetch here instead
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/blogs/${blogId}`);
-  const blog = await res.json();
+  let blog = null;
+
+  try {
+    const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/getBlogById/${intID}`;
+    const res = await fetch(apiUrl, { cache: "no-store" });
+
+    if (!res.ok) {
+      throw new Error(`Failed to fetch blog metadata: ${res.status}`);
+    }
+
+    const data = await res.json();
+    blog = data?.data; 
+  } catch (err) {
+    console.error("Metadata fetch failed:", err);
+  }
+  
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+  if (!blog) {
+    return {
+      title: "Blog not found",
+      description: "This blog does not exist",
+    };
+  }
 
   return {
     title: blog.title,
-    description: blog.excerpt || blog.title,
+    description: blog.desctiption || blog.content?.slice(0, 150) || "Read this blog",
     openGraph: {
       title: blog.title,
-      description: blog.excerpt || blog.title,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/blog/${slug}`,
-      type: 'article',
-      images: [
-        {
-          url: blog.thumbnail_url,
-          width: 1200,
-          height: 630,
-          alt: blog.title,
-        },
-      ],
+      description: blog.excerpt || blog.content?.slice(0, 150),
+      url: blog.thumbnail_url,
+      type: "article",
+      images: blog.thumbnail_url
+        ? [
+            {
+              url: blog.thumbnail_url,
+              width: 1200,
+              height: 630,
+              alt: blog.title,
+            },
+          ]
+        : [],
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: blog.title,
-      description: blog.excerpt || blog.title,
-      images: [blog.thumbnail_url],
+      description: blog.excerpt || blog.content?.slice(0, 150),
+      images: blog.thumbnail_url ? [blog.thumbnail_url] : [],
     },
   };
 }
