@@ -1,7 +1,5 @@
-
-import EventView from '@/components/Home-pages/media-events/event/EventView'
+import EventView from '@/components/Home-pages/media-events/event/EventView';
 import { stringToNumber } from '@/constants/utils';
-import { data } from 'jquery';
 
 export async function generateMetadata({ params }) {
   const slug = params?.title;
@@ -17,6 +15,8 @@ export async function generateMetadata({ params }) {
 
   try {
     const apiUrl = `${process.env.NEXT_PUBLIC_API_URL}/event/${intID}`;
+    console.log("Fetching metadata from:", apiUrl);
+
     const res = await fetch(apiUrl, { cache: "no-store" });
 
     if (!res.ok) {
@@ -24,8 +24,7 @@ export async function generateMetadata({ params }) {
     }
 
     const data = await res.json();
-    console.log(data)
-
+    event = data; 
   } catch (err) {
     console.error("Metadata fetch failed:", err);
   }
@@ -33,39 +32,39 @@ export async function generateMetadata({ params }) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   const currentUrl = `${siteUrl}/mediaevents/event/${slug}`;
 
-  const plainDescription = stripHtml(data?.description || "").slice(0, 160);
+  const plainDescription = stripHtml(event?.description || "").slice(0, 160);
 
-  if (!data) {
+  if (!event) {
     return {
-      title: "event not found",
+      title: "Event not found",
       description: "This event does not exist",
     };
   }
 
   return {
-    title: data?.title,
+    title: event?.title,
     description: plainDescription || "Read this event",
     openGraph: {
-      title: data?.title,
+      title: event?.title,
       description: plainDescription,
       url: currentUrl,
       type: "article",
-      images: data?.imageUrl
+      images: event?.imageUrl
         ? [
-          {
-            url: data.imageUrl,
-            width: 1200,
-            height: 630,
-            alt: event.title,
-          },
-        ]
+            {
+              url: event.imageUrl,
+              width: 1200,
+              height: 630,
+              alt: event.title,
+            },
+          ]
         : [],
     },
     twitter: {
       card: "summary_large_image",
-      title: data?.title,
+      title: event?.title,
       description: plainDescription,
-      images: data?.imageUrl
+      images: event?.imageUrl,
     },
   };
 }
