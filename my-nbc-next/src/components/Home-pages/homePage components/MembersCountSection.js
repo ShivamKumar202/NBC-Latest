@@ -39,21 +39,20 @@ const MembersCountSection = () => {
                                     {galleryImages?.slice(0, 5).map((image, index) => (
                                         <Carousel.Item key={index}>
                                             <Image
-                                                src={image?.image_url} // Assuming each image object has an image_url property
+                                                src={image?.image_url} 
                                                 alt={`Gallery Image ${index + 1}`}
                                                 style={{
-                                                    width: '1100px',  // Set your desired width
-                                                    height: '500px', // Set your desired height
-                                                    objectFit: 'cover', // Ensures the image covers the area without distortion
+                                                    width: '1100px',  
+                                                    height: '500px', 
+                                                    objectFit: 'cover', 
                                                 }}
-                                                className="d-block" // Keep Bootstrap's d-block class for display
+                                                className="d-block" 
                                             />
                                         </Carousel.Item>
                                     ))}
                                 </Carousel>
                             </div>
                             <div className="counter-wrap">
-                                {/* Your existing counter code */}
                                 {homeAllVolunteersCount > 0 && (
                                     <div className="counter-item" style={{ width: `${widthPercentage}%` }}>
                                         <span className="counter-no">
