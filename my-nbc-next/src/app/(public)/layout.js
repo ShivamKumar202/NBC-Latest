@@ -1,4 +1,3 @@
-// No "use client" needed
 import "./globals.css";
 import Header from "../../common/Header";
 import Footer from "../../common/Footer";
