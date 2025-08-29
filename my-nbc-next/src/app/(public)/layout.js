@@ -15,6 +15,7 @@ import StickySocialLinks from "@/common/StickySocialLinks";
 import GoogleTranslate from "@/common/GoogleTranslate";
 import "react-phone-input-2/lib/style.css";
 import 'react-datepicker/dist/react-datepicker.css';
+import TawkToScript from "@/lib/utils/TawkToScript";
 
 const onest = Onest({
   subsets: ['latin'],
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
           <StickySocialLinks />
           <GoogleTranslate />
           {children}
+          <TawkToScript/>
           <Toaster position="top-right" reverseOrder={false} />
         </Providers>
         <Footer />

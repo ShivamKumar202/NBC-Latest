@@ -63,21 +63,7 @@ export default function BlogView() {
 
   const formatDate = (date) => moment(date).format('MMMM DD, YYYY');
 
-  const handleWebShare = async () => {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: blog?.title,
-          text: blog?.excerpt || 'Check this blog!',
-          url: shareUrl,
-        });
-      } catch (err) {
-        console.error('Error sharing:', err);
-      }
-    } else {
-      alert('Sharing not supported in this browser.');
-    }
-  };
+  
 
   return (
     <>

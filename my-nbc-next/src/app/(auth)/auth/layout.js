@@ -11,6 +11,7 @@ import "react-phone-input-2/lib/style.css";
 import 'react-datepicker/dist/react-datepicker.css';
 import { Providers } from "@/app/providers";
 import { Toaster } from "react-hot-toast";
+import TawkToScript from "@/lib/utils/TawkToScript";
 
 const onest = Onest({
   subsets: ['latin'],
@@ -31,6 +32,7 @@ export default function AuthLayout({ children }) {
         <Providers>
           <Header />
           {children}
+          <TawkToScript />
           <Toaster position="top-right" reverseOrder={false} />
           <Footer />
         </Providers>
