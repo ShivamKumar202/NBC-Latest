@@ -15,6 +15,8 @@ export default function EventView() {
   const eventId = title.substring(lastIndex + 1);
   const intID = stringToNumber(eventId);
 
+  const [shareUrl, setShareUrl] = useState('');
+
   const dispatch = useDispatch();
   const { event, isLoading } = useSelector((state) => state.event);
 
@@ -34,6 +36,12 @@ export default function EventView() {
       setLocalLoading(false);
     };
   }, [dispatch, intID]);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setShareUrl(window.location.href);
+    }
+  }, []);
 
   const user = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem("user")) : null;
 
@@ -327,12 +335,71 @@ export default function EventView() {
                         </div>
 
                         <div className="col-lg-4">
-                          <div className="post-social-sharing wow fadeInUp" data-wow-delay="0.5s">
-                            <ul className="flex space-x-4">
-                              <li><Link href="#"><i className="fa-brands fa-facebook-f"></i></Link></li>
-                              <li><Link href="#"><i className="fa-brands fa-linkedin-in"></i></Link></li>
-                              <li><Link href="#"><i className="fa-brands fa-instagram"></i></Link></li>
-                              <li><Link href="#"><i className="fa-brands fa-x-twitter"></i></Link></li>
+                          <div
+                            className="post-social-sharing wow fadeInUp"
+                            data-wow-delay="0.5s"
+                          >
+                            <ul className="flex space-x-4 text-lg">
+                              <li>
+                                <a
+                                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                                    shareUrl
+                                  )}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <i className="fa-brands fa-facebook-f"></i>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a
+                                  href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
+                                    shareUrl
+                                  )}&title=${encodeURIComponent(
+                                    event?.title || ''
+                                  )}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <i className="fa-brands fa-linkedin-in"></i>
+                                </a>
+                              </li>
+
+                              {/* <li>
+                                <a
+                                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                                    `📝 ${event?.title || ''}\n${shareUrl}`
+                                  )}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <i className="fa-brands fa-whatsapp"></i>
+                                </a>
+                              </li> */}
+
+                              <li>
+                                <a
+                                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
+                                    shareUrl
+                                  )}&text=${encodeURIComponent(
+                                    event?.title || ''
+                                  )}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  <i className="fa-brands fa-x-twitter"></i>
+                                </a>
+                              </li>
+
+                              {/* <li>
+                                <button
+                                  onClick={handleWebShare}
+                                  className="bg-gray-200 rounded-full px-2 py-1 text-sm"
+                                >
+                                  <i className="fa-solid fa-share-nodes"></i>
+                                </button>
+                              </li> */}
                             </ul>
                           </div>
                         </div>
@@ -341,14 +408,16 @@ export default function EventView() {
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </div >
+          </div >
         </>
       )
       }
-      {state.showModal && (
-        <PopupModal onClose={closeModal} eventId={state.selectedEventId} />
-      )}
+      {
+        state.showModal && (
+          <PopupModal onClose={closeModal} eventId={state.selectedEventId} />
+        )
+      }
     </>
   );
 }
