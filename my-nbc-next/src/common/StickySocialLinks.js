@@ -7,7 +7,8 @@ import {
   FaInstagram,
   FaYoutube,
   FaPlay,
-  FaPause
+  FaPause,
+  FaLinkedinIn
 } from 'react-icons/fa6';
 
 const baseIconStyle = {
@@ -116,6 +117,15 @@ const StickySocialLinks = () => {
         title="YouTube"
       >
         <FaYoutube />
+      </a>
+      <a
+        href="https://www.linkedin.com/in/nangal-by-cycle-62715737a/"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={baseIconStyle}
+        title="LinkedIn"
+      >
+        <FaLinkedinIn />
       </a>
 
       <div onClick={toggleAudio} style={playPauseButtonStyle} title={isPlaying ? 'Pause Music' : 'Play Music'}>
