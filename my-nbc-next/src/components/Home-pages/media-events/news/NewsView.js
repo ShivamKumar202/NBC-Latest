@@ -17,7 +17,7 @@ const NewsView = () => {
   const lastIndex = title.lastIndexOf('-');
   const newsId = title.substring(lastIndex + 1);
   const intID = stringToNumber(newsId);
-  const [imageUrls, setImageUrls] = useState([]); // ✅ fixed from [0] to []
+  const [imageUrls, setImageUrls] = useState([]); 
   const [textContent, setTextContent] = useState('');
   const { news, isLoading } = useSelector((state) => state.news);
   const [shareUrl, setShareUrl] = useState('');
