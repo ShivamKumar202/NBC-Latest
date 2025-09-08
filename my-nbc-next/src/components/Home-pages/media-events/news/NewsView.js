@@ -17,7 +17,7 @@ const NewsView = () => {
   const lastIndex = title.lastIndexOf('-');
   const newsId = title.substring(lastIndex + 1);
   const intID = stringToNumber(newsId);
-  const [imageUrls, setImageUrls] = useState([]); 
+  const [imageUrls, setImageUrls] = useState([]);
   const [textContent, setTextContent] = useState('');
   const { news, isLoading } = useSelector((state) => state.news);
   const [shareUrl, setShareUrl] = useState('');
@@ -156,10 +156,13 @@ const NewsView = () => {
                         </div>
 
                         <div className="col-lg-4">
-                          <div className="post-social-sharing wow fadeInUp" data-wow-delay="0.5s">
-                            <ul className="flex space-x-4">
+                          <div
+                            className="post-social-sharing wow fadeInUp"
+                            data-wow-delay="0.5s"
+                          >
+                            <ul className="flex space-x-4 text-lg">
                               <li>
-                                <Link
+                                <a
                                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
                                     shareUrl
                                   )}`}
@@ -167,39 +170,57 @@ const NewsView = () => {
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-facebook-f"></i>
-                                </Link>
+                                </a>
                               </li>
+
                               <li>
-                                <Link
+                                <a
                                   href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(
                                     shareUrl
-                                  )}&title=${encodeURIComponent(news?.title || '')}`}
+                                  )}&title=${encodeURIComponent(
+                                    news?.title || ''
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-linkedin-in"></i>
-                                </Link>
+                                </a>
                               </li>
-                              <li>
-                                <Link
-                                  href="https://www.instagram.com/"
+
+                              {/* <li>
+                                <a
+                                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
+                                    `📝 ${news?.title || ''}\n${shareUrl}`
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
-                                  <i className="fa-brands fa-instagram"></i>
-                                </Link>
-                              </li>
+                                  <i className="fa-brands fa-whatsapp"></i>
+                                </a>
+                              </li> */}
+
                               <li>
-                                <Link
+                                <a
                                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(
                                     shareUrl
-                                  )}&text=${encodeURIComponent(news?.title || '')}`}
+                                  )}&text=${encodeURIComponent(
+                                    news?.title || ''
+                                  )}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >
                                   <i className="fa-brands fa-x-twitter"></i>
-                                </Link>
+                                </a>
                               </li>
+
+                              {/* <li>
+                                <button
+                                  onClick={handleWebShare}
+                                  className="bg-gray-200 rounded-full px-2 py-1 text-sm"
+                                >
+                                  <i className="fa-solid fa-share-nodes"></i>
+                                </button>
+                              </li> */}
                             </ul>
                           </div>
                         </div>

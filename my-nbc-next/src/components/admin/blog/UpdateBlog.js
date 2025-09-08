@@ -20,7 +20,6 @@ function UpdateBlog() {
     const router = useRouter();
 
     const { title } = useParams();
-    console.log(title)
 
     const [user, setUser] = useState(null);
 

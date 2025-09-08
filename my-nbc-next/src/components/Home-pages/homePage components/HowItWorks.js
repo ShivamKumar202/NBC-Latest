@@ -16,7 +16,7 @@ const HowItWorks = () => {
                                 By the Community and for the Community.
                             </h2>
                             <p className="wow fadeInUp" data-wow-delay="0.2s">
-                                Our mission is to foster a supportive and connected environment for the residents of our Beautiful Nangal and the surrounding 100+ villages. We believe in the power of collective effort and aim to make a positive impact on the lives of our community members through various initiatives.
+                                Our mission is to foster a supportive and connected environment for the residents of our beautiful Nangal and the surrounding 100+ villages. We believe in the power of collective effort and aim to make a positive impact on the lives of our community members through various initiatives.
                             </p>
                         </div>
                     </div>
@@ -75,7 +75,7 @@ const HowItWorks = () => {
                                     </div>
                                     <div className="how-it-work-body">
                                         <h3>Blood Donation</h3>
-                                        <p>Blood donation is a critical need that can save lives. We organize regular blood drives and provide information on where and how you can donate. Join us in this lifesaving effort and become a hero to those in need.</p>
+                                        <p>Blood donation is a critical need that can save lives. We organize regular Blood Donation Drives and provide information on where and how you can donate. Join us in this lifesaving effort and become a hero to those in need.</p>
                                     </div>
                                 </div>
                             </div>
