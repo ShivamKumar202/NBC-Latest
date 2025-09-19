@@ -63,7 +63,7 @@ const BecomeDonor = () => {
                 </ul>
 
                 <p className="wow fadeInUp" data-wow-delay="1.4s">
-                  So why wait? Take the first step towards becoming a Nangal hero today by registering as a blood donor. Your generosity has the power to transform lives and inspire others to join this noble cause. Together, we can make a difference, one donation at a time. Join us in our mission to save lives and create a healthier, happier world for all.
+                  So why wait? Take the first step towards becoming a Nangal hero today by Blood Donor Registration. Your generosity has the power to transform lives and inspire others to join this noble cause. Together, we can make a difference, one donation at a time. Join us in our mission to save lives and create a healthier, happier world for all.
                 </p>
               </div>
             </div>

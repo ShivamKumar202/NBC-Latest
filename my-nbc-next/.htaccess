@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Redirect non-www to www
+RewriteCond %{HTTPS} on
+RewriteCond %{HTTP_HOST} ^nangalbycycle\.com [NC]
+RewriteRule ^(.*)$ https://www.nangalbycycle.com/$1 [L,R=301]
