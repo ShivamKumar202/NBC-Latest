@@ -26,7 +26,7 @@ const NbcMembers = () => {
     const [state, setState] = useState({
         search: '',
         selectedVillage: '',
-        pageSize: 6,
+        pageSize: 9,
         page: 1,
     });
 
@@ -61,11 +61,40 @@ const NbcMembers = () => {
         }));
     };
 
-    const handleViewMore = () => {
-        setState((prev) => ({
-            ...prev,
-            pageSize: prev.pageSize + 6,
-        }));
+    const totalPages = Math.ceil(totalCount / state.pageSize);
+
+    const handlePageChange = (newPage) => {
+        if (newPage >= 1 && newPage <= totalPages) {
+            setState((prev) => ({
+                ...prev,
+                page: newPage,
+            }));
+        }
+    };
+
+    const getPaginationNumbers = (totalPages, currentPage) => {
+        const pages = [];
+        const delta = 2;
+
+        pages.push(1);
+
+        if (currentPage - delta > 2) {
+            pages.push('...');
+        }
+
+        for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
+            pages.push(i);
+        }
+
+        if (currentPage + delta < totalPages - 1) {
+            pages.push('...');
+        }
+
+        if (totalPages > 1) {
+            pages.push(totalPages);
+        }
+
+        return pages;
     };
 
     return (
@@ -183,19 +212,45 @@ const NbcMembers = () => {
                                     </div>
                                 )}
 
-                                {skilledPersons?.length > 0 && skilledPersons.length < totalCount && (
+                                {totalPages > 1 && (
                                     <div className="col-12 text-center mt-4">
-                                        <button className="btn btn-primary" onClick={handleViewMore}
-                                            style={{
-                                                backgroundColor: '#f15b43',
-                                                color: '#fff',
-                                                border: 'none',
-                                                padding: '0.5rem 1rem',
-                                                borderRadius: '4px',
-                                                cursor: 'pointer'
-                                            }}>
-                                            View More
-                                        </button>
+                                        <nav>
+                                            <ul className="pagination justify-content-center">
+                                                <li className={`page-item ${state.page === 1 ? 'disabled' : ''}`}>
+                                                    <button
+                                                        className="page-link"
+                                                        onClick={() => handlePageChange(state.page - 1)}
+                                                    >
+                                                        Previous
+                                                    </button>
+                                                </li>
+
+                                                {getPaginationNumbers(totalPages, state.page).map((page, index) => (
+                                                    <li
+                                                        key={index}
+                                                        className={`page-item ${page === state.page ? 'active' : ''
+                                                            } ${page === '...' ? 'disabled' : ''}`}
+                                                    >
+                                                        {page === '...' ? (
+                                                            <span className="page-link">...</span>
+                                                        ) : (
+                                                            <button className="page-link" onClick={() => handlePageChange(page)}>
+                                                                {page}
+                                                            </button>
+                                                        )}
+                                                    </li>
+                                                ))}
+
+                                                <li className={`page-item ${state.page === totalPages ? 'disabled' : ''}`}>
+                                                    <button
+                                                        className="page-link"
+                                                        onClick={() => handlePageChange(state.page + 1)}
+                                                    >
+                                                        Next
+                                                    </button>
+                                                </li>
+                                            </ul>
+                                        </nav>
                                     </div>
                                 )}
                             </div>
@@ -204,7 +259,8 @@ const NbcMembers = () => {
                 </>
             )}
         </>
-    )
-}
+    );
+};
+
 
 export default NbcMembers

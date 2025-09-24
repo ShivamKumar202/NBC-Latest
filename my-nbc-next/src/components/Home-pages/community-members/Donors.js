@@ -17,7 +17,7 @@ const Donors = () => {
   const [state, setState] = useState({
     search: '',
     selectedBloodGroup: '',
-    pageSize: 6,
+    pageSize: 9,
     page: 1,
   });
 
@@ -30,35 +30,54 @@ const Donors = () => {
       ).finally(() => {
         setLocalLoading(false);
       });
-    }, 1000);
+    }, 500); 
 
-    return () => {
-      clearTimeout(delayDebounce);
-      setLocalLoading(false);
-    };
+    return () => clearTimeout(delayDebounce);
   }, [dispatch, state.search, state.page, state.pageSize, state.selectedBloodGroup]);
-
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setState((prev) => ({
       ...prev,
       [name]: value,
+      page: 1, 
     }));
   };
 
-  const handleSearch = () => {
-    setState((prev) => ({
-      ...prev,
-      page: 1,
-    }));
+  const totalPages = Math.ceil(totalCount / state.pageSize);
+
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setState((prev) => ({
+        ...prev,
+        page: newPage,
+      }));
+    }
   };
 
-  const handleViewMore = () => {
-    setState((prev) => ({
-      ...prev,
-      pageSize: prev.pageSize + 6,
-    }));
+  const getPaginationNumbers = (totalPages, currentPage) => {
+    const pages = [];
+    const delta = 2;
+
+    pages.push(1);
+
+    if (currentPage - delta > 2) {
+      pages.push('...');
+    }
+
+    for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
+      pages.push(i);
+    }
+
+    if (currentPage + delta < totalPages - 1) {
+      pages.push('...');
+    }
+
+    if (totalPages > 1) {
+      pages.push(totalPages);
+    }
+
+    return pages;
   };
 
   return (
@@ -119,26 +138,18 @@ const Donors = () => {
                     onChange={handleInputChange}
                   />
                 </div>
-
-                <div className="col-lg-4 col-sm-4 my-2">
-                  <button
-                    type="button"
-                    className="btn text-white w-100 form-control btn-lg btn-block"
-                    style={{ background: 'rgb(241, 91, 68)' }}
-                    onClick={handleSearch}
-                  >
-                    Search Donor
-                  </button>
-                </div>
               </form>
 
-              <div className="row">
+              <div className="row mt-4">
                 {donors?.length > 0 ? (
                   donors.map((donor) => (
                     <div key={donor?.donorId} className="col-lg-4 col-md-6">
                       <div className="team-item wow fadeInUp">
                         <div className="team-image">
-                          <Link href={`/communitymembers/donors/detail-page/${rewriteUrl(donor?.name)}-${numberToString(donor?.volunteerId)}`} data-cursor-text="View">
+                          <Link
+                            href={`/communitymembers/donors/detail-page/${rewriteUrl(donor?.name)}-${numberToString(donor?.donorId)}`}
+                            data-cursor-text="View"
+                          >
                             <figure className="image-anime">
                               <Image
                                 src={donor?.userProfile || '/default-user.png'}
@@ -151,7 +162,9 @@ const Donors = () => {
                         </div>
                         <div className="team-content text-start">
                           <h3>
-                            <Link href={`/communitymembers/donors/detail-page/${rewriteUrl(donor?.name)}-${numberToString(donor?.volunteerId)}`}>{donor.name}</Link>
+                            <Link href={`/communitymembers/donors/detail-page/${rewriteUrl(donor?.name)}-${numberToString(donor?.donorId)}`}>
+                              {donor.name}
+                            </Link>
                           </h3>
                           <p className="mb-2">
                             <i className="fas fa-tint"></i> Blood Group:{' '}
@@ -166,7 +179,10 @@ const Donors = () => {
                             </a>
                           </strong>
                           <div className="social-links">
-                            <Link className="cutm-con-link mt-4" href={`/communitymembers/donors/detail-page/${rewriteUrl(donor?.name)}-${numberToString(donor?.donorId)}`}>
+                            <Link
+                              className="cutm-con-link mt-4"
+                              href={`/communitymembers/donors/detail-page/${rewriteUrl(donor?.name)}-${numberToString(donor?.donorId)}`}
+                            >
                               View Details
                             </Link>
                           </div>
@@ -180,19 +196,46 @@ const Donors = () => {
                   </div>
                 )}
 
-                {donors?.length > 0 && donors.length < totalCount && (
+                {totalPages > 1 && (
                   <div className="col-12 text-center mt-4">
-                    <button className="btn btn-primary" onClick={handleViewMore}
-                      style={{
-                        backgroundColor: '#f15b43',
-                        color: '#fff',
-                        border: 'none',
-                        padding: '0.5rem 1rem',
-                        borderRadius: '4px',
-                        cursor: 'pointer'
-                      }}>
-                      View More
-                    </button>
+                    <nav>
+                      <ul className="pagination justify-content-center">
+                        <li className={`page-item ${state.page === 1 ? 'disabled' : ''}`}>
+                          <button
+                            className="page-link"
+                            onClick={() => handlePageChange(state.page - 1)}
+                          >
+                            Previous
+                          </button>
+                        </li>
+
+                        {getPaginationNumbers(totalPages, state.page).map((page, index) => (
+                          <li
+                            key={index}
+                            className={`page-item ${
+                              page === state.page ? 'active' : ''
+                            } ${page === '...' ? 'disabled' : ''}`}
+                          >
+                            {page === '...' ? (
+                              <span className="page-link">...</span>
+                            ) : (
+                              <button className="page-link" onClick={() => handlePageChange(page)}>
+                                {page}
+                              </button>
+                            )}
+                          </li>
+                        ))}
+
+                        <li className={`page-item ${state.page === totalPages ? 'disabled' : ''}`}>
+                          <button
+                            className="page-link"
+                            onClick={() => handlePageChange(state.page + 1)}
+                          >
+                            Next
+                          </button>
+                        </li>
+                      </ul>
+                    </nav>
                   </div>
                 )}
               </div>

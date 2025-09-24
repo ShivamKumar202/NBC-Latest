@@ -42,21 +42,6 @@ const NangalHeros = () => {
         };
     }, [dispatch, state.search, state.page, state.pageSize]);
 
-    const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setState((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
-
-    const handleSearch = () => {
-        setState((prev) => ({
-            ...prev,
-            page: 1,
-        }));
-    };
-
     const handleViewMore = () => {
         setState((prev) => ({
             ...prev,

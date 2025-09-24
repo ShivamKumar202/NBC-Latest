@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import { getPaginatedBlogs } from "@/Slice/blogs";
 import Image from "next/image";
 import Link from "next/link";
@@ -26,23 +26,36 @@ const Blogs = () => {
   useEffect(() => {
     setLocalLoading(true);
     const delayDebounce = setTimeout(() => {
-      dispatch(getPaginatedBlogs(state.search, state.page, state.pageSize, null, isPublished, isApproved)).finally(() => {
-        setLocalLoading(false);
-      });
+      dispatch(getPaginatedBlogs(state.search, state.page, state.pageSize, null, isPublished, isApproved))
+        .finally(() => setLocalLoading(false));
     }, 500);
 
-    return () => {
-      clearTimeout(delayDebounce);
-      setLocalLoading(false);
-    };
-  }, [dispatch, state.search, state.page, state.pageSize, isPublished, isApproved]);
+    return () => clearTimeout(delayDebounce);
+  }, [dispatch, state.search, state.page, state.pageSize]);
 
+  const totalPages = Math.ceil(blogsCount / state.pageSize);
 
-  const handleViewMore = () => {
-    setState((prevState) => ({
-      ...prevState,
-      pageSize: prevState.pageSize + 6,
-    }));
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setState((prev) => ({ ...prev, page: newPage }));
+    }
+  };
+
+  const getPaginationNumbers = (totalPages, currentPage) => {
+    const pages = [];
+    const delta = 2;
+
+    pages.push(1);
+    if (currentPage - delta > 2) pages.push('...');
+
+    for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
+      pages.push(i);
+    }
+
+    if (currentPage + delta < totalPages - 1) pages.push('...');
+    if (totalPages > 1) pages.push(totalPages);
+
+    return pages;
   };
 
   const formatDate = (dateStr) => moment(dateStr).format("DD MMM, YYYY");
@@ -63,12 +76,8 @@ const Blogs = () => {
                     </h1>
                     <nav className="wow fadeInUp">
                       <ol className="breadcrumb">
-                        <li className="breadcrumb-item">
-                          <Link href="/">Home</Link>
-                        </li>
-                        <li className="breadcrumb-item active" aria-current="page">
-                          blog
-                        </li>
+                        <li className="breadcrumb-item"><Link href="/">Home</Link></li>
+                        <li className="breadcrumb-item active" aria-current="page">blog</li>
                       </ol>
                     </nav>
                   </div>
@@ -82,23 +91,17 @@ const Blogs = () => {
               <div className="row">
                 {blogsList?.length > 0 ? blogsList.map((post, index) => {
                   const blogUrl = `/mediaevents/blog/${rewriteUrl(post?.title || "")}-${numberToString(post?.blog_id || 0)}`;
-                  const shareUrl = `${process.env.NEXT_PUBLIC_SITE_URL}${blogUrl}`;
-
                   return (
-                    <div className="col-lg-4 col-md-6" key={post.id || index}>
+                    <div className="col-lg-4 col-md-6" key={post.blog_id || index}>
                       <div className="post-item wow fadeInUp" data-wow-delay={`${index * 0.2}s`}>
-                        <div className="post-featured-image">
+                        <div className="post-featured-image" style={{ position: 'relative', width: '100%', height: '250px' }}>
                           <Link href={blogUrl}>
-                            <figure className="image-anime">
-                              <Image
-                                src={post.thumbnail_url}
-                                alt={post.title}
-                                width={400}
-                                height={250}
-                                layout="responsive"
-                                objectFit="cover"
-                              />
-                            </figure>
+                            <Image
+                              src={post.thumbnail_url || '/default-image.png'}
+                              alt={post.title}
+                              fill
+                              style={{ objectFit: 'cover' }}
+                            />
                           </Link>
                         </div>
 
@@ -110,42 +113,63 @@ const Blogs = () => {
                           </div>
                           <div className="post-item-content">
                             <h2>
-                              <Link href={blogUrl}>
-                                {post.title}
-                              </Link>
+                              <Link href={blogUrl}>{post.title}</Link>
                             </h2>
                           </div>
                         </div>
 
                         <div className="blog-item-btn">
-                          <Link href={blogUrl} className="readmore-btn">
-                            read more
-                          </Link>
+                          <Link href={blogUrl} className="readmore-btn">read more</Link>
                         </div>
                       </div>
                     </div>
                   );
                 }) : (
-                  <div className="col-12 text-center">
-                    <p>No blogs found.</p>
-                  </div>
+                  <div className="col-12 text-center"><p>No blogs found.</p></div>
                 )}
               </div>
 
-              {blogsList.length < blogsCount && (
-                <div className="row">
-                  <div className="col-12 text-center mt-4">
-                    <button className="btn btn-primary" onClick={handleViewMore} style={{
-                      backgroundColor: '#f15b43',
-                      color: '#fff',
-                      border: 'none',
-                      padding: '0.5rem 1rem',
-                      borderRadius: '4px',
-                      cursor: 'pointer'
-                    }}>
-                      {localLoading ? 'Loading...' : 'View More'}
-                    </button>
-                  </div>
+              {totalPages > 1 && (
+                <div className="col-12 text-center mt-4">
+                  <nav>
+                    <ul className="pagination justify-content-center">
+                      <li className={`page-item ${state.page === 1 ? 'disabled' : ''}`}>
+                        <button
+                          className="page-link"
+                          onClick={() => handlePageChange(state.page - 1)}
+                        >
+                          Previous
+                        </button>
+                      </li>
+
+                      {getPaginationNumbers(totalPages, state.page).map((page, index) => (
+                        <li
+                          key={index}
+                          className={`page-item ${page === state.page ? 'active' : ''} ${page === '...' ? 'disabled' : ''}`}
+                        >
+                          {page === '...' ? (
+                            <span className="page-link" style={{ backgroundColor: '#2c466e', color: 'white', border: 'none' }}>...</span>
+                          ) : (
+                            <button
+                              className="page-link"
+                              onClick={() => handlePageChange(page)}
+                            >
+                              {page}
+                            </button>
+                          )}
+                        </li>
+                      ))}
+
+                      <li className={`page-item ${state.page === totalPages ? 'disabled' : ''}`}>
+                        <button
+                          className="page-link"
+                          onClick={() => handlePageChange(state.page + 1)}
+                        >
+                          Next
+                        </button>
+                      </li>
+                    </ul>
+                  </nav>
                 </div>
               )}
             </div>
