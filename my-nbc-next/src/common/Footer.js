@@ -57,6 +57,11 @@ const Footer = () => {
                           <i className="fab fa-instagram"></i>
                         </a>
                       </li>
+                      <li>
+                        <a href="https://www.linkedin.com/in/nangal-by-cycle-62715737a/" target="_blank" rel="noopener noreferrer">
+                          <i className="fab fa-linkedin-in"></i>
+                        </a>
+                      </li>
                     </ul>
                   </div>
                 </div>
