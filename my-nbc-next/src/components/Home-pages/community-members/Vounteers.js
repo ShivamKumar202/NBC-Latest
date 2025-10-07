@@ -16,35 +16,39 @@ const Volunteers = () => {
   const { volunteers, isLoading, totalCount } = useSelector((state) => state.user);
   const { villages } = useSelector((state) => state.masterSlice);
 
-  const villageOptions = villages?.map((village) => ({
-    value: village.villageId,
-    label: village.villageName,
-  }));
-  villageOptions.unshift({ value: "null", label: "Select Village" });
+  // Prepare dropdown options
+  const villageOptions = [
+    { value: 'null', label: 'Select Village' },
+    ...(villages?.map((village) => ({
+      value: village.villageId,
+      label: village.villageName,
+    })) || []),
+  ];
 
   const [state, setState] = useState({
     search: '',
     selectedVillage: '',
     pageSize: 9,
-    page: 1, 
+    page: 1,
   });
 
+  // 🔹 Fetch villages only once on mount
+  useEffect(() => {
+    dispatch(getAllVillages());
+  }, [dispatch]);
+
+  // 🔹 Fetch data only when page or pageSize changes
   useEffect(() => {
     setLocalLoading(true);
-
-    const delayDebounce = setTimeout(() => {
-      dispatch(getAllVolunteers(state.search, state.page, state.pageSize, state.selectedVillage))
-        .finally(() => setLocalLoading(false));
-
-      dispatch(getAllVillages());
-    }, 500);
-
-    return () => {
-      clearTimeout(delayDebounce);
+    dispatch(
+      getAllVolunteers(state.search, state.page, state.pageSize, state.selectedVillage)
+    ).finally(() => {
       setLocalLoading(false);
-    };
-  }, [dispatch, state.search, state.page, state.pageSize, state.selectedVillage]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }, [dispatch, state.page, state.pageSize]);
 
+  // 🔹 Handle input change (search or dropdown)
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setState((prev) => ({
@@ -53,11 +57,20 @@ const Volunteers = () => {
     }));
   };
 
+  // 🔹 Triggered when search button or Enter is pressed
   const handleSearch = () => {
-    setState((prev) => ({
-      ...prev,
-      page: 1, 
-    }));
+    setLocalLoading(true);
+    dispatch(
+      getAllVolunteers(state.search, 1, state.pageSize, state.selectedVillage)
+    ).finally(() => setLocalLoading(false));
+  };
+
+  // 🔹 Enter key triggers search
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSearch();
+    }
   };
 
   const totalPages = Math.ceil(totalCount / state.pageSize);
@@ -71,16 +84,13 @@ const Volunteers = () => {
     }
   };
 
+  // 🔹 Pagination display
   const getPaginationNumbers = (totalPages, currentPage) => {
     const pages = [];
-    const delta = 2; 
-
+    const delta = 2;
     pages.push(1);
 
-    if (currentPage - delta > 2) {
-      pages.push("...");
-    }
-
+    if (currentPage - delta > 2) pages.push('...');
     for (
       let i = Math.max(2, currentPage - delta);
       i <= Math.min(totalPages - 1, currentPage + delta);
@@ -88,15 +98,8 @@ const Volunteers = () => {
     ) {
       pages.push(i);
     }
-
-    if (currentPage + delta < totalPages - 1) {
-      pages.push("...");
-    }
-
-    if (totalPages > 1) {
-      pages.push(totalPages);
-    }
-
+    if (currentPage + delta < totalPages - 1) pages.push('...');
+    if (totalPages > 1) pages.push(totalPages);
     return pages;
   };
 
@@ -106,6 +109,7 @@ const Volunteers = () => {
         <Loader />
       ) : (
         <>
+          {/* 🔹 Header Section */}
           <div className="page-header parallaxie">
             <div className="container">
               <div className="row align-items-center">
@@ -119,7 +123,10 @@ const Volunteers = () => {
                         <li className="breadcrumb-item">
                           <Link href="/">home</Link>
                         </li>
-                        <li className="breadcrumb-item active" aria-current="page">
+                        <li
+                          className="breadcrumb-item active"
+                          aria-current="page"
+                        >
                           Volunteers
                         </li>
                       </ol>
@@ -130,9 +137,13 @@ const Volunteers = () => {
             </div>
           </div>
 
+          {/* 🔹 Volunteers List Section */}
           <div className="page-team">
             <div className="container">
-              <form className="row main-contact-info-item" onSubmit={(e) => e.preventDefault()}>
+              <form
+                className="row main-contact-info-item"
+                onSubmit={(e) => e.preventDefault()}
+              >
                 <div className="col-lg-4 col-sm-4 my-2">
                   <select
                     className="form-control form-control-lg"
@@ -156,6 +167,7 @@ const Volunteers = () => {
                     placeholder="Search Name"
                     value={state.search}
                     onChange={handleInputChange}
+                    onKeyDown={handleKeyPress}
                   />
                 </div>
 
@@ -174,7 +186,10 @@ const Volunteers = () => {
               <div className="row">
                 {volunteers?.length > 0 ? (
                   volunteers.map((volunteer) => (
-                    <div key={volunteer.id || volunteer.email} className="col-lg-4 col-md-6">
+                    <div
+                      key={volunteer.id || volunteer.email}
+                      className="col-lg-4 col-md-6"
+                    >
                       <div className="team-item wow fadeInUp">
                         <div className="team-image">
                           <Link
@@ -185,7 +200,9 @@ const Volunteers = () => {
                           >
                             <figure className="image-anime">
                               <Image
-                                src={volunteer.userProfile || '/default-user.png'}
+                                src={
+                                  volunteer.userProfile || '/default-user.png'
+                                }
                                 alt={volunteer.name}
                                 width={300}
                                 height={300}
@@ -204,11 +221,13 @@ const Volunteers = () => {
                             </Link>
                           </h3>
                           <p className="mb-2">
-                            <i className="fas fa-map-marker-alt"></i> {volunteer.village || 'N/A'}
+                            <i className="fas fa-map-marker-alt"></i>{' '}
+                            {volunteer.village || 'N/A'}
                           </p>
                           <strong>
                             <a href={`mailto:${volunteer.email}`}>
-                              <i className="fas fa-envelope"></i> {volunteer.email}
+                              <i className="fas fa-envelope"></i>{' '}
+                              {volunteer.email}
                             </a>
                           </strong>
                           <div className="social-links mt-3">
@@ -236,7 +255,11 @@ const Volunteers = () => {
                 <div className="col-12 text-center mt-4">
                   <nav>
                     <ul className="pagination justify-content-center">
-                      <li className={`page-item ${state.page === 1 ? 'disabled' : ''}`}>
+                      <li
+                        className={`page-item ${
+                          state.page === 1 ? 'disabled' : ''
+                        }`}
+                      >
                         <button
                           className="page-link"
                           onClick={() => handlePageChange(state.page - 1)}
@@ -245,27 +268,33 @@ const Volunteers = () => {
                         </button>
                       </li>
 
-                      {getPaginationNumbers(totalPages, state.page).map((page, index) => (
-                        <li
-                          key={index}
-                          className={`page-item ${page === state.page ? 'active' : ''} ${
-                            page === '...' ? 'disabled' : ''
-                          }`}
-                        >
-                          {page === '...' ? (
-                            <span className="page-link">...</span>
-                          ) : (
-                            <button
-                              className="page-link"
-                              onClick={() => handlePageChange(page)}
-                            >
-                              {page}
-                            </button>
-                          )}
-                        </li>
-                      ))}
+                      {getPaginationNumbers(totalPages, state.page).map(
+                        (page, index) => (
+                          <li
+                            key={index}
+                            className={`page-item ${
+                              page === state.page ? 'active' : ''
+                            } ${page === '...' ? 'disabled' : ''}`}
+                          >
+                            {page === '...' ? (
+                              <span className="page-link">...</span>
+                            ) : (
+                              <button
+                                className="page-link"
+                                onClick={() => handlePageChange(page)}
+                              >
+                                {page}
+                              </button>
+                            )}
+                          </li>
+                        )
+                      )}
 
-                      <li className={`page-item ${state.page === totalPages ? 'disabled' : ''}`}>
+                      <li
+                        className={`page-item ${
+                          state.page === totalPages ? 'disabled' : ''
+                        }`}
+                      >
                         <button
                           className="page-link"
                           onClick={() => handlePageChange(state.page + 1)}

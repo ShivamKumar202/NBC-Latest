@@ -11,256 +11,278 @@ import { numberToString } from '@/constants/utils';
 import { rewriteUrl } from '@/constants';
 
 const NbcMembers = () => {
+  const [localLoading, setLocalLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { skilledPersons, isLoading, totalCount } = useSelector((state) => state.person);
+  const { villages } = useSelector((state) => state.masterSlice);
 
-    const [localLoading, setLocalLoading] = useState(false);
-    const dispatch = useDispatch();
-    const { skilledPersons, isLoading, totalCount } = useSelector((state) => state.person);
-    const { villages } = useSelector((state) => state.masterSlice);
+  const villageOptions = villages?.map((village) => ({
+    value: village.villageId,
+    label: village.villageName,
+  }));
+  villageOptions.unshift({ value: 'null', label: 'Select Village' });
+ 
+  const [state, setState] = useState({
+    search: '',
+    selectedVillage: '',
+    pageSize: 9,
+    page: 1,
+  });
 
-    const villageOptions = villages?.map((village) => ({
-        value: village.villageId,
-        label: village.villageName,
+  useEffect(() => {
+    setLocalLoading(true);
+
+    dispatch(getAllSkilledPersons(state.search, state.page, state.pageSize, state.selectedVillage))
+      .finally(() => {
+        setLocalLoading(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+    dispatch(getAllVillages());
+  }, [dispatch, state.page, state.pageSize]);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setState((prev) => ({
+      ...prev,
+      [name]: value,
     }));
-    villageOptions.unshift({ value: "null", label: "Select Village" });
+  };
 
-    const [state, setState] = useState({
-        search: '',
-        selectedVillage: '',
-        pageSize: 9,
-        page: 1,
-    });
+  const handleSearch = () => {
+    setLocalLoading(true);
+    setState((prev) => ({
+      ...prev,
+      page: 1,
+    }));
 
-    useEffect(() => {
-        setLocalLoading(true);
+    dispatch(getAllSkilledPersons(state.search, 1, state.pageSize, state.selectedVillage))
+      .finally(() => setLocalLoading(false));
+  };
 
-        const delayDebounce = setTimeout(() => {
-            dispatch(getAllSkilledPersons(state.search, state.page, state.pageSize, state.selectedVillage))
-                .finally(() => setLocalLoading(false));
+  const totalPages = Math.ceil(totalCount / state.pageSize);
 
-            dispatch(getAllVillages());
-        }, 1000);
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setState((prev) => ({
+        ...prev,
+        page: newPage,
+      }));
+    }
+  };
 
-        return () => {
-            clearTimeout(delayDebounce);
-            setLocalLoading(false);
-        };
-    }, [dispatch, state.search, state.page, state.pageSize, state.selectedVillage]);
+  const getPaginationNumbers = (totalPages, currentPage) => {
+    const pages = [];
+    const delta = 2;
 
-    const handleInputChange = (e) => {
-        const { name, value } = e.target;
-        setState((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-    };
+    pages.push(1);
 
-    const handleSearch = () => {
-        setState((prev) => ({
-            ...prev,
-            page: 1,
-        }));
-    };
+    if (currentPage - delta > 2) {
+      pages.push('...');
+    }
 
-    const totalPages = Math.ceil(totalCount / state.pageSize);
+    for (
+      let i = Math.max(2, currentPage - delta);
+      i <= Math.min(totalPages - 1, currentPage + delta);
+      i++
+    ) {
+      pages.push(i);
+    }
 
-    const handlePageChange = (newPage) => {
-        if (newPage >= 1 && newPage <= totalPages) {
-            setState((prev) => ({
-                ...prev,
-                page: newPage,
-            }));
-        }
-    };
+    if (currentPage + delta < totalPages - 1) {
+      pages.push('...');
+    }
 
-    const getPaginationNumbers = (totalPages, currentPage) => {
-        const pages = [];
-        const delta = 2;
+    if (totalPages > 1) {
+      pages.push(totalPages);
+    }
 
-        pages.push(1);
+    return pages;
+  };
 
-        if (currentPage - delta > 2) {
-            pages.push('...');
-        }
-
-        for (let i = Math.max(2, currentPage - delta); i <= Math.min(totalPages - 1, currentPage + delta); i++) {
-            pages.push(i);
-        }
-
-        if (currentPage + delta < totalPages - 1) {
-            pages.push('...');
-        }
-
-        if (totalPages > 1) {
-            pages.push(totalPages);
-        }
-
-        return pages;
-    };
-
-    return (
+  return (
+    <>
+      {localLoading || isLoading ? (
+        <Loader />
+      ) : (
         <>
-            {localLoading || isLoading ? (
-                <Loader />
-            ) : (
-                <>
-                    <div className="page-header parallaxie">
-                        <div className="container">
-                            <div className="row align-items-center">
-                                <div className="col-lg-12">
-                                    <div className="page-header-box">
-                                        <h1 className="text-anime-style-2" data-cursor="-opaque">
-                                            <span>Our</span> Members
-                                        </h1>
-                                        <nav className="wow fadeInUp">
-                                            <ol className="breadcrumb">
-                                                <li className="breadcrumb-item">
-                                                    <Link href="/">home</Link>
-                                                </li>
-                                                <li className="breadcrumb-item active" aria-current="page">
-                                                    Members
-                                                </li>
-                                            </ol>
-                                        </nav>
-                                    </div>
-                                </div>
-                            </div>
+          <div className="page-header parallaxie">
+            <div className="container">
+              <div className="row align-items-center">
+                <div className="col-lg-12">
+                  <div className="page-header-box">
+                    <h1 className="text-anime-style-2" data-cursor="-opaque">
+                      <span>Our</span> Members
+                    </h1>
+                    <nav className="wow fadeInUp">
+                      <ol className="breadcrumb">
+                        <li className="breadcrumb-item">
+                          <Link href="/">home</Link>
+                        </li>
+                        <li className="breadcrumb-item active" aria-current="page">
+                          Members
+                        </li>
+                      </ol>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="page-team">
+            <div className="container">
+              <form className="row main-contact-info-item" onSubmit={(e) => e.preventDefault()}>
+                <div className="col-lg-4 col-sm-4 my-2">
+                  <select
+                    className="form-control form-control-lg"
+                    name="selectedVillage"
+                    value={state.selectedVillage}
+                    onChange={handleInputChange}
+                  >
+                    {villageOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="col-lg-4 col-sm-4 my-2">
+                  <input
+                    type="text"
+                    name="search"
+                    className="form-control form-control-lg bg-white"
+                    placeholder="Search Name"
+                    value={state.search}
+                    onChange={handleInputChange}
+                  />
+                </div>
+
+                <div className="col-lg-4 col-sm-4 my-2">
+                  <button
+                    type="button"
+                    className="btn text-white w-100 form-control btn-lg btn-block"
+                    style={{ background: 'rgb(241, 91, 68)' }}
+                    onClick={handleSearch}
+                  >
+                    Search Member
+                  </button>
+                </div>
+              </form>
+
+              <div className="row">
+                {skilledPersons?.length > 0 ? (
+                  skilledPersons.map((member) => (
+                    <div key={member.id || member.email} className="col-lg-4 col-md-6">
+                      <div className="team-item wow fadeInUp">
+                        <div className="team-image">
+                          <Link
+                            href={`/communitymembers/nbc-members/detail-page/${rewriteUrl(
+                              member?.name
+                            )}-${numberToString(member?.skilledPersonId)}`}
+                            data-cursor-text="View"
+                          >
+                            <figure className="image-anime">
+                              <Image
+                                src={member.userProfile || '/default-user.png'}
+                                alt={member.name}
+                                width={300}
+                                height={300}
+                              />
+                            </figure>
+                          </Link>
                         </div>
-                    </div>
-
-                    <div className="page-team">
-                        <div className="container">
-                            <form className="row main-contact-info-item" onSubmit={(e) => e.preventDefault()}>
-                                <div className="col-lg-4 col-sm-4 my-2">
-                                    <select
-                                        className="form-control form-control-lg"
-                                        name="selectedVillage"
-                                        value={state.selectedVillage}
-                                        onChange={handleInputChange}
-                                    >
-                                        {villageOptions.map((option) => (
-                                            <option key={option.value} value={option.value}>
-                                                {option.label}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-
-                                <div className="col-lg-4 col-sm-4 my-2">
-                                    <input
-                                        type="text"
-                                        name="search"
-                                        className="form-control form-control-lg bg-white"
-                                        placeholder="Search Name"
-                                        value={state.search}
-                                        onChange={handleInputChange}
-                                    />
-                                </div>
-
-                                <div className="col-lg-4 col-sm-4 my-2">
-                                    <button
-                                        type="button"
-                                        className="btn text-white w-100 form-control btn-lg btn-block"
-                                        style={{ background: 'rgb(241, 91, 68)' }}
-                                        onClick={handleSearch}
-                                    >
-                                        Search Member
-                                    </button>
-                                </div>
-                            </form>
-
-                            <div className="row">
-                                {skilledPersons?.length > 0 ? (
-                                    skilledPersons.map((member) => (
-                                        <div key={member.id || member.email} className="col-lg-4 col-md-6">
-                                            <div className="team-item wow fadeInUp">
-                                                <div className="team-image">
-                                                    <Link href="/team-single.html" data-cursor-text="View">
-                                                        <figure className="image-anime">
-                                                            <Image
-                                                                src={member.userProfile || '/default-user.png'}
-                                                                alt={member.name}
-                                                                width={300}
-                                                                height={300}
-                                                            />
-                                                        </figure>
-                                                    </Link>
-                                                </div>
-                                                <div className="team-content text-start">
-                                                    <h3>
-                                                        <Link href={`/communitymembers/volunteers/detail-page/${rewriteUrl(member?.name)}-${numberToString(member?.skilledPersonId)}`}>{member.name}</Link>
-                                                    </h3>
-                                                    <p className="mb-2">
-                                                        <i className="fas fa-map-marker-alt"></i> {member.village || 'N/A'}
-                                                    </p>
-                                                    <strong>
-                                                        <a href={`mailto:${member.email}`}>
-                                                            <i className="fas fa-envelope"></i> {member.email}
-                                                        </a>
-                                                    </strong>
-                                                    <div className="social-links">
-                                                        <Link className="cutm-con-link mt-4" href={`/communitymembers/nbc-members/detail-page/${rewriteUrl(member?.name)}-${numberToString(member?.skilledPersonId)}`}>
-                                                            View Details
-                                                        </Link>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    ))
-                                ) : (
-                                    <div className="col-12 text-center mt-4">
-                                        <p>No Members found.</p>
-                                    </div>
-                                )}
-
-                                {totalPages > 1 && (
-                                    <div className="col-12 text-center mt-4">
-                                        <nav>
-                                            <ul className="pagination justify-content-center">
-                                                <li className={`page-item ${state.page === 1 ? 'disabled' : ''}`}>
-                                                    <button
-                                                        className="page-link"
-                                                        onClick={() => handlePageChange(state.page - 1)}
-                                                    >
-                                                        Previous
-                                                    </button>
-                                                </li>
-
-                                                {getPaginationNumbers(totalPages, state.page).map((page, index) => (
-                                                    <li
-                                                        key={index}
-                                                        className={`page-item ${page === state.page ? 'active' : ''
-                                                            } ${page === '...' ? 'disabled' : ''}`}
-                                                    >
-                                                        {page === '...' ? (
-                                                            <span className="page-link">...</span>
-                                                        ) : (
-                                                            <button className="page-link" onClick={() => handlePageChange(page)}>
-                                                                {page}
-                                                            </button>
-                                                        )}
-                                                    </li>
-                                                ))}
-
-                                                <li className={`page-item ${state.page === totalPages ? 'disabled' : ''}`}>
-                                                    <button
-                                                        className="page-link"
-                                                        onClick={() => handlePageChange(state.page + 1)}
-                                                    >
-                                                        Next
-                                                    </button>
-                                                </li>
-                                            </ul>
-                                        </nav>
-                                    </div>
-                                )}
-                            </div>
+                        <div className="team-content text-start">
+                          <h3>
+                            <Link
+                              href={`/communitymembers/nbc-members/detail-page/${rewriteUrl(
+                                member?.name
+                              )}-${numberToString(member?.skilledPersonId)}`}
+                            >
+                              {member.name}
+                            </Link>
+                          </h3>
+                          <p className="mb-2">
+                            <i className="fas fa-map-marker-alt"></i> {member.village || 'N/A'}
+                          </p>
+                          <strong>
+                            <a href={`mailto:${member.email}`}>
+                              <i className="fas fa-envelope"></i> {member.email}
+                            </a>
+                          </strong>
+                          <div className="social-links">
+                            <Link
+                              className="cutm-con-link mt-4"
+                              href={`/communitymembers/nbc-members/detail-page/${rewriteUrl(
+                                member?.name
+                              )}-${numberToString(member?.skilledPersonId)}`}
+                            >
+                              View Details
+                            </Link>
+                          </div>
                         </div>
+                      </div>
                     </div>
-                </>
-            )}
+                  ))
+                ) : (
+                  <div className="col-12 text-center mt-4">
+                    <p>No Members found.</p>
+                  </div>
+                )}
+
+                {totalPages > 1 && (
+                  <div className="col-12 text-center mt-4">
+                    <nav>
+                      <ul className="pagination justify-content-center">
+                        <li className={`page-item ${state.page === 1 ? 'disabled' : ''}`}>
+                          <button
+                            className="page-link"
+                            onClick={() => handlePageChange(state.page - 1)}
+                          >
+                            Previous
+                          </button>
+                        </li>
+
+                        {getPaginationNumbers(totalPages, state.page).map((page, index) => (
+                          <li
+                            key={index}
+                            className={`page-item ${page === state.page ? 'active' : ''} ${
+                              page === '...' ? 'disabled' : ''
+                            }`}
+                          >
+                            {page === '...' ? (
+                              <span className="page-link">...</span>
+                            ) : (
+                              <button
+                                className="page-link"
+                                onClick={() => handlePageChange(page)}
+                              >
+                                {page}
+                              </button>
+                            )}
+                          </li>
+                        ))}
+
+                        <li className={`page-item ${state.page === totalPages ? 'disabled' : ''}`}>
+                          <button
+                            className="page-link"
+                            onClick={() => handlePageChange(state.page + 1)}
+                          >
+                            Next
+                          </button>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
         </>
-    );
+      )}
+    </>
+  );
 };
 
-
-export default NbcMembers
+export default NbcMembers;
