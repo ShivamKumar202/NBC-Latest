@@ -20,8 +20,8 @@ HTML_PATH = "helpers/html";
 
 //Production     
 // IMAGE_PATH = "src/public/uploads";
-// STATIC_FILES_PATH = "src/public";
-// IMAGE_URL = "https://api.nangalbycycle.com/src/public/uploads";
+// STATIC_FILES_PATH = "public";
+// IMAGE_URL = "https://api.nangalbycycle.com/public/uploads";
 // WEBAPP_PATH = "https://nangalbycycle.com";
 // HTML_PATH= "src/helpers/html";
 

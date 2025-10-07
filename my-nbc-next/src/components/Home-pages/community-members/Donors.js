@@ -30,7 +30,7 @@ const Donors = () => {
       ).finally(() => {
         setLocalLoading(false);
       });
-    }, 500); 
+    }, 500);
 
     return () => clearTimeout(delayDebounce);
   }, [dispatch, state.search, state.page, state.pageSize, state.selectedBloodGroup]);
@@ -40,7 +40,7 @@ const Donors = () => {
     setState((prev) => ({
       ...prev,
       [name]: value,
-      page: 1, 
+      page: 1,
     }));
   };
 
@@ -53,6 +53,13 @@ const Donors = () => {
         page: newPage,
       }));
     }
+  };
+
+  const handleSearch = () => {
+    setState((prev) => ({
+      ...prev,
+      page: 1, 
+    }));
   };
 
   const getPaginationNumbers = (totalPages, currentPage) => {
@@ -138,6 +145,17 @@ const Donors = () => {
                     onChange={handleInputChange}
                   />
                 </div>
+
+                <div className="col-lg-4 col-sm-4 my-2">
+                  <button
+                    type="button"
+                    className="btn text-white w-100 form-control btn-lg btn-block"
+                    style={{ background: 'rgb(241, 91, 68)' }}
+                    onClick={handleSearch}
+                  >
+                    Search Donor
+                  </button>
+                </div>
               </form>
 
               <div className="row mt-4">
@@ -212,9 +230,8 @@ const Donors = () => {
                         {getPaginationNumbers(totalPages, state.page).map((page, index) => (
                           <li
                             key={index}
-                            className={`page-item ${
-                              page === state.page ? 'active' : ''
-                            } ${page === '...' ? 'disabled' : ''}`}
+                            className={`page-item ${page === state.page ? 'active' : ''
+                              } ${page === '...' ? 'disabled' : ''}`}
                           >
                             {page === '...' ? (
                               <span className="page-link">...</span>
