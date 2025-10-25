@@ -303,7 +303,7 @@ Beyond his corporate role, Neeraj is deeply passionate about community service a
     id: "Karan-Chaudhary",
     name: "Karan Chaudhary",
     role: "Brand Ambassador - NBC",
-    image: "/images/karanImg.jpg",
+    image: "/images/karan1.jpg",
     description: "Meet Karan Chaudhary, dedicated pharmacist born on February 22, 1991, who has been running his family-owned pharmacy since 1984 alongside his father. However, Karan's impact extends far beyond his professional life. Karan's commitment to community service has earned him recognition as the District Organising Secretary of RDCA. He has also been awarded by the Government of Punjab as a Covid Warrior for his selfless service during the pandemic.",
     sections: [
       {
