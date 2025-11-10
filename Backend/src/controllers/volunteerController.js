@@ -68,15 +68,19 @@ module.exports = {
             professionId = addProfessionResult.data;
           }
 
+          console.log(existingUserResult)
+
           const addVolunteerResult = await volunteerServices.addVolunteerAsync(
             userId,
-            { professionId, volUserId: existingUserResult.data.id }
+            { professionId, volUserId: existingUserResult.data.user_id }
           );
+          console.log(addVolunteerResult)
+
           if (!addVolunteerResult.success)
             return res.status(500).json({ message: addVolunteerResult.message, success: false });
 
           const sentVerifyMailResult = await mailServices.sendVerifyOtpMail(
-            existingUserResult.data.id,
+            existingUserResult.data.user_id,
             email,
           );
 
@@ -233,7 +237,7 @@ module.exports = {
       }
 
       const sentVerifyMailResult = await mailServices.sendVerifyOtpMail(
-        existingUserResult.data.id,
+        existingUserResult.data.user_id,
         email
       );
       if (!sentVerifyMailResult.success)

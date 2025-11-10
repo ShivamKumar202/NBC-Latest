@@ -262,7 +262,7 @@ export const registerAsGuestUser = (data) => async (dispatch) => {
 };
 
 export const registerAsBoth =
-  (data, navigate, reset, setPreviewUrl) => async (dispatch) => {
+  (data, router, reset, setPreviewUrl) => async (dispatch) => {
     try {
       dispatch(setLoading(true));
       const response = await axios.post(
@@ -279,7 +279,7 @@ export const registerAsBoth =
         setPreviewUrl("");
         toast.success(response.data.message);
         dispatch(registerAsBothSuccess());
-        navigate("/auth/login");
+        router.push("/auth/signin");
       } else {
         toast.error(response.data.message);
         dispatch(registerAsBothFailure());
