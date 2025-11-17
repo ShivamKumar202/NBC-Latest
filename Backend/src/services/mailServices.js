@@ -96,13 +96,15 @@ class MailServices {
         expiry_date: otpExpiryDate,
         user_id: userId,
       });
+
+      console.log(otpResult)
   
       if (!otpResult.success) {
         throw new Error(otpResult.message);
       }
   
       const encryptedUserId = commonFunc.encrypt(userId);
-      const resetPasswordLink = `${constants.WEBAPP_PATH}/auth/reset-password/${encryptedUserId}`;
+      const resetPasswordLink = `${constants.WEBAPP_PATH}/auth/resetpassword/${encryptedUserId}`;
       const templatePath = path.join(constants.HTML_PATH, "forgot-password.html");
       const data = await fs.promises.readFile(templatePath, "utf8");
       const htmlContent = ejs.render(data, { otpCode, resetPasswordLink });

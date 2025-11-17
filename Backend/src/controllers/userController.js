@@ -144,7 +144,7 @@ const UserController = {
   verifyOtp: async (req, res) => {
     try {
       const { otp, userId } = req.body;
-      const decodedUserId = decodeURIComponent(userId); 
+      const decodedUserId = decodeURIComponent(userId);
       const decryptedUserId = commonFunc.decrypt(decodedUserId);
 
       const otpRecordRes = await otpServices.getOtpByUserIdAsync(decryptedUserId);
@@ -213,7 +213,6 @@ const UserController = {
     }
   },
 
-
   getUserDetailsByid: async (req, res) => {
     try {
       const id = req.params.id;
@@ -229,7 +228,6 @@ const UserController = {
       res.status(500).json({ error: error.message, success: false });
     }
   },
-
 
   updateUserById: async (req, res) => {
     try {
@@ -337,24 +335,26 @@ const UserController = {
     try {
       const { email } = req.body;
       const userExistRes = await userServices.getUserByEmailAsync(email);
+
       if (!userExistRes.success)
         return res.status(404).json(userExistRes);
 
-      const userRes = await userServices.getUserByIdAsync(userExistRes.data.id);
+      const userRes = await userServices.getUserByIdAsync(userExistRes.data.user_id);
       if (!userRes.success)
         return res.status(404).json(userExistRes);
 
       if (!userRes.data.isActive)
         return res.status(400).json({ error: "Account is not verified", success: false });
 
-      const userRolesRes = await roleServices.getUserRolesByIdAsync(userExistRes.data.id);
+      const userRolesRes = await roleServices.getUserRolesByIdAsync(userExistRes.data.user_id);
       if (!userRolesRes.success)
         return res.status(400).json(userRolesRes);
 
       if (userRolesRes.data.length === 1 && userRolesRes.data.includes(constants.ROLES.Donor))
         return res.status(404).json({ error: "User not found", success: false });
 
-      const forgotMailRes = await mailServices.sendForgotPasswordMail(userExistRes.data.id, email);
+      const forgotMailRes = await mailServices.sendForgotPasswordMail(userExistRes.data.user_id, email);
+
       return res.status(200).json(forgotMailRes);
     } catch (error) {
       return res.status(500).json({ error: error.message, success: false });
@@ -365,7 +365,7 @@ const UserController = {
     try {
       const { userId, otp, password } = req.body;
 
-      var decryptedUserId = commonFunc.decrypt(userId);
+      var decryptedUserId = commonFunc.decrypt(decodeURIComponent(userId));
       const otpRecordRes = await otpServices.getOtpByUserIdAsync(decryptedUserId);
 
       if (!otpRecordRes.success)
@@ -394,7 +394,7 @@ const UserController = {
 
   changePassword: async (req, res) => {
     try {
-      
+
       const { userId, oldPassword, password } = req.body;
 
       const decryptedUserId = commonFunc.decrypt(userId);

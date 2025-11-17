@@ -132,7 +132,6 @@ const UpdateEvent = () => {
         for (let i = 0; i < cloneAdditionalThumbnail.length; i++) {
             formData.append('additionalThumbnail', cloneAdditionalThumbnail[i]);
         }
-        console.log(data)
         dispatch(updateEvent(id, formData, router ));
     };
 

@@ -166,7 +166,7 @@ export const autologoutUser = (navigate) => async (dispatch) => {
   }
 };
 
-export const forgotPassword = (data, reset, navigate) => async (dispatch) => {
+export const forgotPassword = (data, reset, router) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.post(
@@ -181,7 +181,7 @@ export const forgotPassword = (data, reset, navigate) => async (dispatch) => {
     if (response.data.success) {
       reset();
       dispatch(forgotPasswordSuccess(response.data));
-      navigate('/auth/login');
+      router.push('/auth/signin');
       toast.success(response.data.message);
     } else {
       toast.error(response.data.message);
@@ -317,7 +317,7 @@ export const updatePassword = (data, id, reset) => async (dispatch) => {
   }
 };
 
-export const resetPassword = (data, reset, navigate) => async (dispatch) => {
+export const resetPassword = (data, reset, router) => async (dispatch) => {
   try {
     dispatch(setLoading(true));
     const response = await axios.post(
@@ -332,13 +332,13 @@ export const resetPassword = (data, reset, navigate) => async (dispatch) => {
     if (response.status === 200) {
       dispatch(resetPasswordSuccess());
       reset();
-      navigate('/auth/login');
-      toast.success(response.data.message);
+      router.push('/auth/signin');
+      // toast.success(response.data.message);
     }
   } catch (error) {
     dispatch(resetPasswordFailure());
-    const errorMessage = error?.response?.data?.error || 'Internal Server Error';
-    toast.error(errorMessage);
+    // const errorMessage = error?.response?.data?.error || 'Internal Server Error';
+    // toast.error(errorMessage);
   }
 };
 
