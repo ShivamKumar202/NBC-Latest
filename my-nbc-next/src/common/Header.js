@@ -108,6 +108,7 @@ const Header = () => {
                     <ul>
                       <li><Link href="/discoverus/whoweare" className="nav-link">Who We Are</Link></li>
                       <li><Link href="/discoverus/team" className="nav-link">Our Team</Link></li>
+                      <li><Link href="/contact" className="nav-link">Contact Us</Link></li>
                     </ul>
                   </li>
                   {!user ? (
@@ -143,7 +144,7 @@ const Header = () => {
                 </ul>
               </div>
               <div className="contact-now-box d-flex align-items-center gap-3">
-                <Link href="/contact" className="cutm-con-link">Contact Us</Link>
+                <Link href="/donatenow" className="cutm-con-link">Donate Now</Link>
               </div>
             </div>
           </div>
