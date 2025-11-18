@@ -35,195 +35,668 @@ const guestUserController = require("../controllers/guestUserController");
 const verifyFrontendToken = require("../../middelware/authGuard");
 const router = express.Router();
 
-// User login 
-router.post("/loginUser", UserController.loginUser);
-router.post("/forget-password", UserController.forgotPassword);
-router.post("/reset-password", UserController.resetPassword);
-router.post("/verify-account", UserController.verifyOtp);
-router.post("/resendVerifyOtp", UserController.resendVerifyOtp);
-router.get("/userbyemail/:email", UserController.getUserDetailsByEmail);
+router.post("/loginUser", (req, res) => {
+  /* #swagger.tags = ['Auth'] 
+  */
+  UserController.loginUser(req, res);
+});
 
-// Get user by email
-router.get("/userbyid/:email", UserController.getUserDetailsByEmail);
-router.put('/update-user/:id', userMulter.single("userProfile"), UserController.updateUserById);
-router.put("/update-Password/:id", UserController.changePassword);
-router.put("/update-userProfile/:id", userMulter.single("userProfile"), UserController.updateUserProfileById);
-router.put("/update-admindetails/:id", UserController.updateAdminDetails);
-router.post("/verifyDonor", UserController.VerifyEmailForVolunteer);
+router.post("/forget-password", (req, res) => {
+  /* #swagger.tags = ['Auth'] */
+  UserController.forgotPassword(req, res);
+});
 
-//Add category
-router.post("/add-category", SpecializedCategoryController.createCategory);
+router.post("/reset-password", (req, res) => {
+  /* #swagger.tags = ['Auth'] */
+  UserController.resetPassword(req, res);
+});
 
-// Add village
-router.post("/add-village", MasterController.AddVillage);
+router.post("/verify-account", (req, res) => {
+  /* #swagger.tags = ['Auth'] */
+  UserController.verifyOtp(req, res);
+});
 
-// Add profession
-router.post("/add-profession", MasterController.AddProfession);
+router.post("/resendVerifyOtp", (req, res) => {
+  /* #swagger.tags = ['Auth'] */
+  UserController.resendVerifyOtp(req, res);
+});
 
-// Add interest
-router.post("/add-intrest", MasterController.AddIntrest);
+router.get("/userbyemail/:email", (req, res) => {
+  /* #swagger.tags = ['Auth'] */
+  UserController.getUserDetailsByEmail(req, res);
+});
 
-// Get all categories
-router.get("/all-categories", SpecializedCategoryController.getAllCategories);
+router.get("/userbyid/:email", (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.getUserDetailsByEmail(req, res);
+});
 
-// Get all villages
-router.get("/all-villages", MasterController.getAllVillages);
+router.put("/update-user/:id", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.updateUserById(req, res);
+});
 
-// Get all interests
-router.get("/all-intrests", MasterController.getAllIntrests);
+router.put("/update-Password/:id", (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.changePassword(req, res);
+});
 
-// Get all professions
-router.get("/all-professions", MasterController.getAllProfession);
+router.put("/update-userProfile/:id", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.updateUserProfileById(req, res);
+});
 
-// Volunteer CRUD
-router.post("/add-volunteer", userMulter.single("userProfile"), volunteerController.addVolunteer);
-router.get("/all-volunteers", verifyFrontendToken, volunteerController.getAllVolunteers);
-router.get("/volunteer/:id", volunteerController.getVolunteer);
-router.put("/update-volunteer/:id", userMulter.single("userProfile"), volunteerController.updateVolunteer);
-router.delete("/delete-volunteer/:id", volunteerController.deleteVolunteer);
-router.post("/upgradeTovolunteer", volunteerController.UpgradeToVolunteer);
+router.put("/update-admindetails/:id", (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.updateAdminDetails(req, res);
+});
 
-//Skilled Person CRUD
-router.post("/add-skilledperson", userMulter.single("userProfile"), skilledPersonController.addSkilledPerson);
-router.get("/all-skilledPersons", verifyFrontendToken, skilledPersonController.getAllSkilledPersons);
-router.get("/skilledPerson/:id", skilledPersonController.getSkilledPerson);
-router.put("/update-skilledPerson/:id", skilledPersonController.updateSkilledPerson);
-router.delete("/delete-skilledPerson/:id", skilledPersonController.deleteSkilledPerson);
-router.post("/upgradeToMember", skilledPersonController.UpgradeToMember);
+router.post("/verifyDonor", (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.VerifyEmailForVolunteer(req, res);
+});
 
-// Blood Donor CRUD
-router.post("/add-donor", userMulter.single("userProfile"), DonorController.createdonor);
-router.get("/all-donors", verifyFrontendToken, DonorController.getAllDonors);
-router.get("/donor/:id", verifyFrontendToken, DonorController.getDonor);
-router.put("/update-donor/:id", userMulter.single("userProfile"), DonorController.updateDonor);
-router.delete("/delete-donor/:id", DonorController.deleteDonor);
-router.post("/upgradeTodonor", DonorController.upgradeTodonor);
+router.post("/add-Both", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Users'] */
+  UserController.registerAsBoth(req, res);
+});
 
-// Contact CRUD
-router.post("/add-contact", contactController.createContact);
-router.get("/all-contactRequests", contactController.getAllContactRequests);
-router.get("/request/:id", contactController.getContactById);
-router.put("/update-request/:id", contactController.updateContactById);
-router.delete("/delete-request/:id", contactController.deleteContactById);
+router.post("/add-category", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  SpecializedCategoryController.createCategory(req, res);
+});
 
-// Event CRUD       
-router.post("/add-event", Eventupload.fields([{ name: 'thumbnail', maxCount: 1 }, { name: 'additionalThumbnail', maxCount: 10 }]), evenController.createEvent);
-router.get("/all-events",  verifyFrontendToken, eventController.getAllevents);
-router.get("/all-RequestEvents", eventController.getAllrequestevents);
-router.put("/approveEvent/:id", evenController.updateEventActivation);
-router.get("/event/:id", eventController.geteventById);
-router.get("/User-event/:id", eventController.getAllEventsByOrganiserId);
-router.delete("/delete-event/:id", evenController.deleteEventById);
-router.put("/update-event/:id", Eventupload.fields([
-  { name: 'thumbnail', maxCount: 1 },
-  { name: 'additionalThumbnail', maxCount: 10 }]), evenController.updateEventById);
-router.get("/get-paginated-events", eventController.getPaginatedEvents);
-router.get("/get-Allevents", eventController.getAllForEvents);
-router.post("/get-event", eventController.getEventByTitle);
-router.get("/get/allEventCategories", EventCategoryController.getAllEventCategories)
+router.post("/add-village", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.AddVillage(req, res);
+});
 
-//event participants
-router.post("/add-eventParticipant", competetionMulter.single("upload"), ParticipantController.createParticipant);
-router.get("/get-all/Eventparticipants", ParticipantController.getAllParticipants);
-router.get("/get-all/Eventparticipantswithoutpagination", ParticipantController.getAllParticipantswithoutpagination);
-router.get("/get-all/Eventparticipantswithoutpaginationartgallery", ParticipantController.getAllArtGalleryParticipantswithoutpagination);
-router.get("/get/Eventparticipant/:id", ParticipantController.getEventParticipant);
-router.post("/update/Eventparticipant/:id", ParticipantController.updateEventParticipant);
-router.post("/delete-eventParticipant/:id", ParticipantController.deleteEventParticipantById);
-router.post("/get/e-certificates", ParticipantController.getAllIssuedCertificates);
-router.post("/attendedEvent", ParticipantController.attendedEvent);
-router.post("/attendedEvent", ParticipantController.attendedEvent);
+router.post("/add-profession", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.AddProfession(req, res);
+});
 
-// Blog CRUD
-router.post("/add-news", newsUpload.fields([{ name: 'thumbnail', maxCount: 1 }]), NewsController.addNews);
-router.get("/paginated-news", verifyFrontendToken, NewsController.getPaginatedNews);
-router.get("/get-news/:title", NewsController.getNewsByTitle);
-router.get("/getNewsById/:id", NewsController.getNewsById);
-router.post("/update-news/:id", newsUpload.fields([{ name: 'thumbnail', maxCount: 1 }]), NewsController.updateNews);
-router.delete("/delete-news/:id", NewsController.deleteNews);
-router.post('/approve-news', NewsController.approveNews);
-router.post('/disapprove-news', NewsController.disapproveNews);
-router.post('/publish-news', NewsController.publishNews);
-router.post('/Unpublish-news', NewsController.UnpublishNews);
-router.post('/add-newscomment', NewsController.addNewsComment);
-router.get('/news-allcomments', NewsController.getAllNewsComments);
+router.post("/add-intrest", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.AddIntrest(req, res);
+});
 
-// Blog CRUD
-router.post("/add-blog", upload.fields([{ name: 'thumbnail', maxCount: 1 }]), BlogController.addBlog);
-router.get("/paginated-blogs", verifyFrontendToken,  BlogController.getPaginatedBlogs);
-router.get("/get-blog/:title", BlogController.getBlogByTitle);
-router.get("/getBlogById/:id", BlogController.getBlogById);
-router.post("/update-blog/:id", upload.fields([{ name: 'thumbnail', maxCount: 1 }]), BlogController.updateBlog);
-router.delete("/delete-blog/:id", BlogController.deleteBlog);
-router.post('/approve-blog', BlogController.approveBlog);
-router.post('/disapprove-blog', BlogController.disApproveBlog);
-router.post('/publish-blog', BlogController.publishBlog);
-router.post('/Unpublish-blog', BlogController.UnpublishBlog);
-router.post('/add-blogcomment', BlogController.addBlogComment);
-router.get('/blog-allcomments', BlogController.getAllBlogComments);
+router.get("/all-categories", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  SpecializedCategoryController.getAllCategories(req, res);
+});
 
-// Comment CRUD
-router.post('/add-comment', CommentController.addComment);
-router.get("/comments", CommentController.getAllComments);
-router.get("/blog-comment/:id", CommentController.getCommentBlogById);
-router.get("/comment/:id", CommentController.getCommentById)
+router.get("/all-villages", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.getAllVillages(req, res);
+});
 
-// FAQ CRUD
-router.post("/add-question", FaqController.createFaq);
-router.get("/all-faqs", FaqController.getAllFaqs);
-router.get("/faq/:id", FaqController.getFaqById);
-router.put("/answer-faq/:id", FaqController.updateFaqById);
-router.delete("/delete-faq/:id", FaqController.deleteFaqById);
+router.get("/all-intrests", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.getAllIntrests(req, res);
+});
 
-//GALLERY CRUD
-router.post("/add-image", galleryMulter.single("image"), galleryController.createImage);
-router.get("/images", verifyFrontendToken, galleryController.getPaginatedImages);
-router.get("/all-images", verifyFrontendToken, galleryController.getAllImages);
-router.delete('/delete-image/:id', galleryController.deleteImageById);
-router.post('/approve-image', galleryController.approveImage);
-router.post('/disapprove-image', galleryController.disApproveImage);
+router.get("/all-professions", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.getAllProfession(req, res);
+});
 
-//adding both donor and volunteer
-router.post("/add-Both", userMulter.single("userProfile"), UserController.registerAsBoth);
+router.get("/get-community-stats", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.getCommunityStats(req, res);
+});
 
-//SOCIAL MEDIA CRUD
-router.get("/links", mediaController.getAllLinks);
-router.get("/user-links/:id", mediaController.getLinksByUserId);
-router.post("/userlink/:id", mediaController.AddOrUpdateUrl);
 
-//Audit Logs
-router.get("/all-auditlogs", MasterController.getAllAuditLogs);
+router.post("/add-volunteer", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Volunteers'] */
+  volunteerController.addVolunteer(req, res);
+});
 
-//Nangal Heroes
-router.post("/add-hero", heroMulter.single("photo_url"), heroController.addHero);
-router.get("/heroes", verifyFrontendToken, heroController.getPaginatedHeroes);
-router.get("/hero-detail/:id", heroController.getHero);
-router.post("/update-hero/:id", heroMulter.single("photo_url"), heroController.updateHero);
-router.delete("/delete-hero/:id", heroController.deleteHero);
+router.get("/all-volunteers", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Volunteers'] */
+  volunteerController.getAllVolunteers(req, res);
+});
 
-//Master
-router.get("/get-community-stats", MasterController.getCommunityStats);
+router.get("/volunteer/:id", (req, res) => {
+  /* #swagger.tags = ['Volunteers'] */
+  volunteerController.getVolunteer(req, res);
+});
 
-//Blood Requirement Crud
-router.post("/add-requirement", verifyFrontendToken, BloodRequirementController.createRequest);
-router.get("/all-requirements", verifyFrontendToken, BloodRequirementController.getAllBloodRequirementRequests);
-router.get("/get-requirement/:id", BloodRequirementController.getBloodRequirement);
-router.post("/update-requirement/:id", BloodRequirementController.updateBloodRequirement);
-router.delete("/delete-requirement/:id", BloodRequirementController.deleteBloodRequirementRequestById);
-router.post('/approve-requirement', BloodRequirementController.approveBloodRequirementRequest);
-router.post('/disapprove-requirement', BloodRequirementController.disApproveBloodRequirementRequest);
+router.put("/update-volunteer/:id", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Volunteers'] */
+  volunteerController.updateVolunteer(req, res);
+});
 
-//feedback Crud
-router.post("/add-feedback", FeedbackController.addFeedback);
-router.get("/all-feedbacks", FeedbackController.getPaginatedFeedbacks);
+router.delete("/delete-volunteer/:id", (req, res) => {
+  /* #swagger.tags = ['Volunteers'] */
+  volunteerController.deleteVolunteer(req, res);
+});
 
-// person specialized skills crud
-router.post("/addSkills", PersonSpecializedSkillController.addPersonSpecializedSkill);
-router.post("/getskillsofperson", PersonSpecializedSkillController.getSkillsForPerson);
-router.post("/deleteskillofperson", PersonSpecializedSkillController.deletePersonSpecializedSkill);
-router.get("/getallpersonhavingskill", PersonSpecializedSkillController.getAllPersonhavingSpecializedSkill);
+router.post("/upgradeTovolunteer", (req, res) => {
+  /* #swagger.tags = ['Volunteers'] */
+  volunteerController.UpgradeToVolunteer(req, res);
+});
 
-// guest users crud
-router.post("/addGuestUser", guestUserController.addGuestUser);
+router.post("/add-skilledperson", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Members'] */
+  skilledPersonController.addSkilledPerson(req, res);
+});
+
+router.get("/all-skilledPersons", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Members'] */
+  skilledPersonController.getAllSkilledPersons(req, res);
+});
+
+router.get("/skilledPerson/:id", (req, res) => {
+  /* #swagger.tags = ['Members'] */
+  skilledPersonController.getSkilledPerson(req, res);
+});
+
+router.put("/update-skilledPerson/:id", (req, res) => {
+  /* #swagger.tags = ['Members'] */
+  skilledPersonController.updateSkilledPerson(req, res);
+});
+
+router.delete("/delete-skilledPerson/:id", (req, res) => {
+  /* #swagger.tags = ['Members'] */
+  skilledPersonController.deleteSkilledPerson(req, res);
+});
+
+router.post("/upgradeToMember", (req, res) => {
+  /* #swagger.tags = ['Members'] */
+  skilledPersonController.UpgradeToMember(req, res);
+});
+
+router.post("/add-donor", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Blood Donors'] */
+  DonorController.createdonor(req, res);
+});
+
+router.get("/all-donors", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Blood Donors'] */
+  DonorController.getAllDonors(req, res);
+});
+
+router.get("/donor/:id", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Blood Donors'] */
+  DonorController.getDonor(req, res);
+});
+
+router.put("/update-donor/:id", userMulter.single("userProfile"), (req, res) => {
+  /* #swagger.tags = ['Blood Donors'] */
+  DonorController.updateDonor(req, res);
+});
+
+router.delete("/delete-donor/:id", (req, res) => {
+  /* #swagger.tags = ['Blood Donors'] */
+  DonorController.deleteDonor(req, res);
+});
+
+router.post("/upgradeTodonor", (req, res) => {
+  /* #swagger.tags = ['Blood Donors'] */
+  DonorController.upgradeTodonor(req, res);
+});
+
+
+router.post("/add-contact", (req, res) => {
+  /* #swagger.tags = ['Contact'] */
+  contactController.createContact(req, res);
+});
+
+router.get("/all-contactRequests", (req, res) => {
+  /* #swagger.tags = ['Contact'] */
+  contactController.getAllContactRequests(req, res);
+});
+
+router.get("/request/:id", (req, res) => {
+  /* #swagger.tags = ['Contact'] */
+  contactController.getContactById(req, res);
+});
+
+router.put("/update-request/:id", (req, res) => {
+  /* #swagger.tags = ['Contact'] */
+  contactController.updateContactById(req, res);
+});
+
+router.delete("/delete-request/:id", (req, res) => {
+  /* #swagger.tags = ['Contact'] */
+  contactController.deleteContactById(req, res);
+});
+
+router.post(
+  "/add-event",
+  Eventupload.fields([
+    { name: "thumbnail", maxCount: 1 },
+    { name: "additionalThumbnail", maxCount: 10 },
+  ]),
+  (req, res) => {
+    /* #swagger.tags = ['Events'] */
+    evenController.createEvent(req, res);
+  }
+);
+
+router.get("/all-events", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.getAllevents(req, res);
+});
+
+router.get("/all-RequestEvents", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.getAllrequestevents(req, res);
+});
+
+router.put("/approveEvent/:id", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  evenController.updateEventActivation(req, res);
+});
+
+router.get("/event/:id", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.geteventById(req, res);
+});
+
+router.get("/User-event/:id", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.getAllEventsByOrganiserId(req, res);
+});
+
+router.delete("/delete-event/:id", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  evenController.deleteEventById(req, res);
+});
+
+router.put(
+  "/update-event/:id",
+  Eventupload.fields([
+    { name: "thumbnail", maxCount: 1 },
+    { name: "additionalThumbnail", maxCount: 10 },
+  ]),
+  (req, res) => {
+    /* #swagger.tags = ['Events'] */
+    evenController.updateEventById(req, res);
+  }
+);
+
+router.get("/get-paginated-events", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.getPaginatedEvents(req, res);
+});
+
+router.get("/get-Allevents", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.getAllForEvents(req, res);
+});
+
+router.post("/get-event", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  eventController.getEventByTitle(req, res);
+});
+
+router.get("/get/allEventCategories", (req, res) => {
+  /* #swagger.tags = ['Events'] */
+  EventCategoryController.getAllEventCategories(req, res);
+});
+
+
+router.post("/add-eventParticipant", competetionMulter.single("upload"), (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.createParticipant(req, res);
+});
+
+router.get("/get-all/Eventparticipants", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.getAllParticipants(req, res);
+});
+
+router.get("/get-all/Eventparticipantswithoutpagination", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.getAllParticipantswithoutpagination(req, res);
+});
+
+router.get("/get-all/Eventparticipantswithoutpaginationartgallery", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.getAllArtGalleryParticipantswithoutpagination(req, res);
+});
+
+router.get("/get/Eventparticipant/:id", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.getEventParticipant(req, res);
+});
+
+router.post("/update/Eventparticipant/:id", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.updateEventParticipant(req, res);
+});
+
+router.post("/delete-eventParticipant/:id", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.deleteEventParticipantById(req, res);
+});
+
+router.post("/get/e-certificates", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.getAllIssuedCertificates(req, res);
+});
+
+router.post("/attendedEvent", (req, res) => {
+  /* #swagger.tags = ['Event Participants'] */
+  ParticipantController.attendedEvent(req, res);
+});
+
+router.post("/add-news", newsUpload.fields([{ name: "thumbnail", maxCount: 1 }]), (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.addNews(req, res);
+});
+
+router.get("/paginated-news", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.getPaginatedNews(req, res);
+});
+
+router.get("/get-news/:title", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.getNewsByTitle(req, res);
+});
+
+router.get("/getNewsById/:id", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.getNewsById(req, res);
+});
+
+router.post("/update-news/:id", newsUpload.fields([{ name: "thumbnail", maxCount: 1 }]), (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.updateNews(req, res);
+});
+
+router.delete("/delete-news/:id", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.deleteNews(req, res);
+});
+
+router.post("/approve-news", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.approveNews(req, res);
+});
+
+router.post("/disapprove-news", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.disapproveNews(req, res);
+});
+
+router.post("/publish-news", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.publishNews(req, res);
+});
+
+router.post("/Unpublish-news", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.UnpublishNews(req, res);
+});
+
+router.post("/add-newscomment", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.addNewsComment(req, res);
+});
+
+router.get("/news-allcomments", (req, res) => {
+  /* #swagger.tags = ['News'] */
+  NewsController.getAllNewsComments(req, res);
+});
+
+router.post("/add-blog", upload.fields([{ name: "thumbnail", maxCount: 1 }]), (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.addBlog(req, res);
+});
+
+router.get("/paginated-blogs", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.getPaginatedBlogs(req, res);
+});
+
+router.get("/get-blog/:title", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.getBlogByTitle(req, res);
+});
+
+router.get("/getBlogById/:id", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.getBlogById(req, res);
+});
+
+router.post("/update-blog/:id", upload.fields([{ name: "thumbnail", maxCount: 1 }]), (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.updateBlog(req, res);
+});
+
+router.delete("/delete-blog/:id", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.deleteBlog(req, res);
+});
+
+router.post("/approve-blog", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.approveBlog(req, res);
+});
+
+router.post("/disapprove-blog", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.disApproveBlog(req, res);
+});
+
+router.post("/publish-blog", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.publishBlog(req, res);
+});
+
+router.post("/Unpublish-blog", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.UnpublishBlog(req, res);
+});
+
+router.post("/add-blogcomment", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.addBlogComment(req, res);
+});
+
+router.get("/blog-allcomments", (req, res) => {
+  /* #swagger.tags = ['Blogs'] */
+  BlogController.getAllBlogComments(req, res);
+});
+
+router.post("/add-comment", (req, res) => {
+  /* #swagger.tags = ['Comments'] */
+  CommentController.addComment(req, res);
+});
+
+router.get("/comments", (req, res) => {
+  /* #swagger.tags = ['Comments'] */
+  CommentController.getAllComments(req, res);
+});
+
+router.get("/blog-comment/:id", (req, res) => {
+  /* #swagger.tags = ['Comments'] */
+  CommentController.getCommentBlogById(req, res);
+});
+
+router.get("/comment/:id", (req, res) => {
+  /* #swagger.tags = ['Comments'] */
+  CommentController.getCommentById(req, res);
+});
+
+router.post("/add-question", (req, res) => {
+  /* #swagger.tags = ['FAQ'] */
+  FaqController.createFaq(req, res);
+});
+
+router.get("/all-faqs", (req, res) => {
+  /* #swagger.tags = ['FAQ'] */
+  FaqController.getAllFaqs(req, res);
+});
+
+router.get("/faq/:id", (req, res) => {
+  /* #swagger.tags = ['FAQ'] */
+  FaqController.getFaqById(req, res);
+});
+
+router.put("/answer-faq/:id", (req, res) => {
+  /* #swagger.tags = ['FAQ'] */
+  FaqController.updateFaqById(req, res);
+});
+
+router.delete("/delete-faq/:id", (req, res) => {
+  /* #swagger.tags = ['FAQ'] */
+  FaqController.deleteFaqById(req, res);
+});
+
+
+router.post("/add-image", galleryMulter.single("image"), (req, res) => {
+  /* #swagger.tags = ['Gallery'] */
+  galleryController.createImage(req, res);
+});
+
+router.get("/images", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Gallery'] */
+  galleryController.getPaginatedImages(req, res);
+});
+
+router.get("/all-images", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Gallery'] */
+  galleryController.getAllImages(req, res);
+});
+
+router.delete("/delete-image/:id", (req, res) => {
+  /* #swagger.tags = ['Gallery'] */
+  galleryController.deleteImageById(req, res);
+});
+
+router.post("/approve-image", (req, res) => {
+  /* #swagger.tags = ['Gallery'] */
+  galleryController.approveImage(req, res);
+});
+
+router.post("/disapprove-image", (req, res) => {
+  /* #swagger.tags = ['Gallery'] */
+  galleryController.disApproveImage(req, res);
+});
+
+router.get("/links", (req, res) => {
+  /* #swagger.tags = ['Social Media'] */
+  mediaController.getAllLinks(req, res);
+});
+
+router.get("/user-links/:id", (req, res) => {
+  /* #swagger.tags = ['Social Media'] */
+  mediaController.getLinksByUserId(req, res);
+});
+
+router.post("/userlink/:id", (req, res) => {
+  /* #swagger.tags = ['Social Media'] */
+  mediaController.AddOrUpdateUrl(req, res);
+});
+
+router.get("/all-auditlogs", (req, res) => {
+  /* #swagger.tags = ['Audit Logs'] */
+  MasterController.getAllAuditLogs(req, res);
+});
+
+router.post("/add-hero", heroMulter.single("photo_url"), (req, res) => {
+  /* #swagger.tags = ['Heroes'] */
+  heroController.addHero(req, res);
+});
+
+router.get("/heroes", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Heroes'] */
+  heroController.getPaginatedHeroes(req, res);
+});
+
+router.get("/hero-detail/:id", (req, res) => {
+  /* #swagger.tags = ['Heroes'] */
+  heroController.getHero(req, res);
+});
+
+router.post("/update-hero/:id", heroMulter.single("photo_url"), (req, res) => {
+  /* #swagger.tags = ['Heroes'] */
+  heroController.updateHero(req, res);
+});
+
+router.delete("/delete-hero/:id", (req, res) => {
+  /* #swagger.tags = ['Heroes'] */
+  heroController.deleteHero(req, res);
+});
+
+router.get("/get-community-stats", (req, res) => {
+  /* #swagger.tags = ['Master Data'] */
+  MasterController.getCommunityStats(req, res);
+});
+
+router.post("/add-requirement", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.createRequest(req, res);
+});
+
+router.get("/all-requirements", verifyFrontendToken, (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.getAllBloodRequirementRequests(req, res);
+});
+
+router.get("/get-requirement/:id", (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.getBloodRequirement(req, res);
+});
+
+router.post("/update-requirement/:id", (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.updateBloodRequirement(req, res);
+});
+
+router.delete("/delete-requirement/:id", (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.deleteBloodRequirementRequestById(req, res);
+});
+
+router.post("/approve-requirement", (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.approveBloodRequirementRequest(req, res);
+});
+
+router.post("/disapprove-requirement", (req, res) => {
+  /* #swagger.tags = ['Blood Requirement'] */
+  BloodRequirementController.disApproveBloodRequirementRequest(req, res);
+});
+
+router.post("/add-feedback", (req, res) => {
+  /* #swagger.tags = ['Feedback'] */
+  FeedbackController.addFeedback(req, res);
+});
+
+router.get("/all-feedbacks", (req, res) => {
+  /* #swagger.tags = ['Feedback'] */
+  FeedbackController.getPaginatedFeedbacks(req, res);
+});
+
+router.post("/addSkills", (req, res) => {
+  /* #swagger.tags = ['Specialized Skills'] */
+  PersonSpecializedSkillController.addPersonSpecializedSkill(req, res);
+});
+
+router.post("/getskillsofperson", (req, res) => {
+  /* #swagger.tags = ['Specialized Skills'] */
+  PersonSpecializedSkillController.getSkillsForPerson(req, res);
+});
+
+router.post("/deleteskillofperson", (req, res) => {
+  /* #swagger.tags = ['Specialized Skills'] */
+  PersonSpecializedSkillController.deletePersonSpecializedSkill(req, res);
+});
+
+router.get("/getallpersonhavingskill", (req, res) => {
+  /* #swagger.tags = ['Specialized Skills'] */
+  PersonSpecializedSkillController.getAllPersonhavingSpecializedSkill(req, res);
+});
+
+router.post("/addGuestUser", (req, res) => {
+  /* #swagger.tags = ['Guest Users'] */
+  guestUserController.addGuestUser(req, res);
+});
 
 module.exports = router;
