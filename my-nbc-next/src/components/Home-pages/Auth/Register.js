@@ -47,30 +47,7 @@ const Register = ({ role }) => {
             </Head>
 
             <main id="content" className="site-main">
-                <div className="page-header parallaxie">
-                    <div className="container">
-                        <div className="row align-items-center">
-                            <div className="col-lg-12">
-                                <div className="page-header-box">
-                                    <h1 className="text-anime-style-2" data-cursor="-opaque">
-                                        <span>Member</span> Register
-                                    </h1>
-                                    <nav className="wow fadeInUp">
-                                        <ol className="breadcrumb">
-                                            <li className="breadcrumb-item">
-                                                <Link href="/">Home</Link>
-                                            </li>
-                                            <li className="breadcrumb-item active" aria-current="page">
-                                                Register
-                                            </li>
-                                        </ol>
-                                    </nav>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                
                 <div className="volunteer-wrap" style={{ backgroundImage: `url(${registerimg})` }}>
                     <div className="container">
                         <div className="row pt-5">
@@ -148,7 +125,7 @@ const Register = ({ role }) => {
                                         <RegisterAsBoth />
                                     ) : null}
 
-                                    <p className="py-4">
+                                    <p className="mx_volunteer_form pb-4">
                                         Already have an account?{' '}
                                         <Link href="/auth/signin" style={{ color: '#F15B43' }}>
                                             Sign in

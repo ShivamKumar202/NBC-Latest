@@ -691,7 +691,7 @@ const DonorRegisterForm = () => {
             Register
           </button>
         </div>
-        <p className="py-4">
+        <p className="p-0 mt-2 mb-0">
           Already a Blood Donor. Want to become Volunteer/Member?
           <Link href={"#"} style={{ color: '#F15B43' }} onClick={toggleModal}>Click here</Link>
         </p>

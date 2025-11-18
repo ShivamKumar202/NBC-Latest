@@ -242,6 +242,72 @@ html {
   font-weight: 500;
 }
 
+.gtraslate {
+  position: absolute;
+  overflow: hidden;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 25px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+  background: url(https://lh3.googleusercontent.com/COxitqgJr1sJnIDe8-jiKhxDx1FrYbtRHKJ9z_hELisAlapwE9LUPh6fcXIfb5vwpbMl4xl9H9TRFPc5NOO8Sb3VSgIBrfRYvW6cUA) rgb(255 255 255) no-repeat center center;
+  background-size: 30px 30px;
+  -webkit-transition: all 0.4s ease;
+  -moz-transition: all 0.4s ease;
+  -o-transition: all 0.4s ease;
+  -ms-transition: all 0.4s ease;
+  transition: all 0.4s ease;
+}
+
+.gtraslate #google_translate_element {
+  display: none;
+  opacity: 0;
+  width:1px;
+  height:1px;
+}
+.gtraslate:hover #google_translate_element {
+  display: block;
+  opacity: 1;
+  width: auto;
+  height:auto;
+}
+.gtraslate:hover {
+  background: rgba(182, 194, 197, 0.8);
+  width: 50px;
+  height: 50px;
+  background: url(https://lh3.googleusercontent.com/COxitqgJr1sJnIDe8-jiKhxDx1FrYbtRHKJ9z_hELisAlapwE9LUPh6fcXIfb5vwpbMl4xl9H9TRFPc5NOO8Sb3VSgIBrfRYvW6cUA) rgb(255 255 255) no-repeat center center;
+  background-size: 30px 30px;
+}
+
+
+.goog-te-gadget-icon {
+    margin-left: 2px;
+    margin-right: 2px;
+    width: 19px;
+    height: 19px;
+    border: none;
+    vertical-align: middle;
+    opacity: 0;
+}
+
+.goog-te-gadget-simple
+{
+    width: 50px;
+    height: 50px;
+    background: url(https://lh3.googleusercontent.com/COxitqgJr1sJnIDe8-jiKhxDx1FrYbtRHKJ9z_hELisAlapwE9LUPh6fcXIfb5vwpbMl4xl9H9TRFPc5NOO8Sb3VSgIBrfRYvW6cUA) rgb(255 255 255) no-repeat center center;
+    background-size: 30px 30px;
+    border-radius: 50%;
+}
+
+.gtraslate:hover ~ .skiptranslate {
+    display: block !important;
+}
+
+
 .partner-logos {
   display: flex;
   justify-content: center;
@@ -251,9 +317,34 @@ html {
   text-align: center;
 }
 
+@media (max-width: 1025px) {
+  .registration-text {
+    display: none;
+  }
+  .cutm-con-link{
+    margin-right: 0;
+  }
+  .main-menu ul li a {
+    font-size: 12px;
+    padding: 10px 12px !important;
+  }
+  .gtraslate {
+    width: 40px;
+    height: 40px;
+  }
+  .cutm-con-link{
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+  .partner-logos {
+    gap: 40px;
+  }
+
+}
+
 @media (max-width: 767px) {
   .partner-logos {
-    gap: 0;
+    gap: 0px;
   }
 }
 

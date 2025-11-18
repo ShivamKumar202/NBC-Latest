@@ -7969,12 +7969,12 @@ product checkout css
   background: #FCFCFC;
   box-shadow: 0px 0px 13px -4px rgba(0, 0, 0, 0.2);
   position: relative;
-  text-align: center;
+  /* text-align: center; */
   -webkit-border-radius: 25px;
   -moz-border-radius: 25px;
   -ms-border-radius: 25px;
   border-radius: 25px;
-  padding: 50px;
+  padding: 30px;
 }
 
 .volunteer-contact-form h2 {
@@ -7982,7 +7982,7 @@ product checkout css
 }
 
 .volunteer-contact-form form .form-group {
-  margin-bottom: 30px;
+  margin-bottom: 15px;
 }
 
 .volunteer-contact-form form .form-group input,
@@ -9238,6 +9238,12 @@ a.nav-link.text-light.active {
   font-weight: 500;
 }
 
+#content .volunteer-form .input_fixed_widths {
+  border-radius: 6px;
+  border: 1px solid #B8BDC9;
+  background-color: transparent;
+}
+
 #content .volunteer-form .input_fixed_width {
   height: 45px;
   border-radius: 6px;
@@ -9675,7 +9681,7 @@ a.nav-link.text-light.active {
 }
 
 .mx_volunteer_form {
-  padding: 0 3rem;
+  padding: 0 1.5rem;
 }
 
 .member_label {

@@ -529,8 +529,9 @@ const RegisterAsBoth = () => {
                 control={control}
                 render={({ field: { value, onChange } }) => (
                   <textarea
+                  rows="1"
                     placeholder="Address"
-                    className={`input_fixed_width line_height_textarea ${errors?.addressLine1 ? 'valid_error' : ''}`}
+                    className={`input_fixed_widths line_height_textarea ${errors?.addressLine1 ? 'valid_error' : ''}`}
                     type="text"
                     value={value}
                     onChange={onChange}
@@ -549,8 +550,9 @@ const RegisterAsBoth = () => {
                 control={control}
                 render={({ field: { value, onChange } }) => (
                   <textarea
+                  rows="1"
                     placeholder="Address"
-                    className={`input_fixed_width line_height_textarea ${errors?.addressLine2 ? 'valid_error' : ''}`}
+                    className={`input_fixed_widths line_height_textarea ${errors?.addressLine2 ? 'valid_error' : ''}`}
                     type="text"
                     value={value}
                     onChange={onChange}
@@ -816,7 +818,8 @@ const RegisterAsBoth = () => {
                   <textarea
                     placeholder="Medical History"
                     type="text"
-                    className="input_fixed_width line_height_textarea"
+                    rows="1"
+                    className="input_fixed_widths line_height_textarea"
                     value={value}
                     onChange={onChange}
                   />

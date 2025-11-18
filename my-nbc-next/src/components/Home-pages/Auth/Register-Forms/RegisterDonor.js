@@ -296,9 +296,10 @@ function RegisterDonor() {
                 control={control}
                 render={({ field: { value, onChange } }) => (
                   <textarea
+                  rows="1"
                     type="text"
                     value={value}
-                    className={`input_fixed_width line_height_textarea ${errors?.medicalHistory ? 'valid_error' : ''}`}
+                    className={`input_fixed_widths line_height_textarea ${errors?.medicalHistory ? 'valid_error' : ''}`}
                     onChange={onChange}
                   />
                 )}
@@ -359,7 +360,8 @@ function RegisterDonor() {
                 render={({ field: { value, onChange } }) => (
                   <textarea
                     type="text"
-                    className={`input_fixed_width line_height_textarea ${errors?.addressLine1 ? 'valid_error' : ''}`}
+                    rows="1"
+                    className={`input_fixed_widths line_height_textarea ${errors?.addressLine1 ? 'valid_error' : ''}`}
                     value={value}
                     onChange={onChange}
                   />
@@ -377,7 +379,8 @@ function RegisterDonor() {
                 control={control}
                 render={({ field: { value, onChange } }) => (
                   <textarea
-                    className={`input_fixed_width line_height_textarea ${errors?.addressLine2 ? 'valid_error' : ''}`}
+                  rows="1"
+                    className={`input_fixed_widths line_height_textarea ${errors?.addressLine2 ? 'valid_error' : ''}`}
                     type="text"
                     value={value}
                     onChange={onChange}
@@ -698,7 +701,7 @@ function RegisterDonor() {
                 Register
               </button>
             </div>
-            <p className="py-4">
+            <p className="p-0 mt-2 mb-0">
               Already a Blood Donor. Want to become Volunteer/Member?
               <Link href="#" style={{ color: '#F15B43' }} onClick={toggleModal}>Click here</Link>
             </p>

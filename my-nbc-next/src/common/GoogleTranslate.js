@@ -26,7 +26,8 @@ const GoogleTranslate = () => {
     addScript();
   }, []);
 
-  return <div id="google_translate_element" className="google_translate_element" />;
+  return <div class="gtraslate">
+    <div class="show-t"><div id="google_translate_element" className="google_translate_element" /></div></div>;
 };
 
 export default GoogleTranslate;

@@ -158,6 +158,17 @@ ul li b {
 	margin-right: 150px;
 }
 
+.volunteer-wrap{
+	padding: 150px 0 135px;
+}
+.volunteer-wrap:before {
+    content: "";
+    z-index: 0;
+    background: linear-gradient(270deg, #020d1900 100%, #020d19cc 92.29%), linear-gradient(360deg, #020d1900 70.82%, #020d19 101.14%);
+	position: absolute;
+    inset: 0;
+}
+
 .main-contact-info-item {
 	border: 1px solid #ebeef5;
 	border-radius: 15px;
@@ -496,7 +507,7 @@ body {
 }
 
 .section-title {
-	margin-bottom: 40px;
+	margin-bottom: 20px;
 }
 
 .section-title h3 {
@@ -2096,7 +2107,7 @@ header.main-header .header-sticky.hide {
 	position: relative;
 	background-color: var(--white-color);
 	border-radius: 30px;
-	padding: 40px;
+	padding: 30px;
 	z-index: 1;
 }
 
@@ -5054,7 +5065,7 @@ header.main-header .header-sticky.hide {
 	}
 
 	.section-title {
-		margin-bottom: 30px;
+		margin-bottom: 40px;
 	}
 
 	.section-title h1 {
