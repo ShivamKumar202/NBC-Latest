@@ -19,10 +19,10 @@ WEBAPP_PATH = "http://localhost:3000";
 HTML_PATH = "helpers/html";
 
 //Production     
-// IMAGE_PATH = "src/public/uploads";
+// IMAGE_PATH = "https://api.nangalbycycle.com/src/public/uploads";
 // STATIC_FILES_PATH = "public";
 // IMAGE_URL = "https://api.nangalbycycle.com/public/uploads";
-// WEBAPP_PATH = "https://nangalbycycle.com";
+// WEBAPP_PATH = "www.nangalbycycle.com";
 // HTML_PATH= "src/helpers/html";
 
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
