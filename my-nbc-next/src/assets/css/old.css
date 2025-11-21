@@ -190,6 +190,49 @@
   transform: rotate(-44deg);
 }
 
+@media screen and (min-device-width: 1024px) and (max-device-width: 1400px) { 
+  .registration-text {
+      display: none; 
+    }
+    .main-menu ul li a {
+        font-size: 12px;
+        padding: 10px 12px !important;
+    }
+    .cutm-con-link{
+      margin-right: 0 !important;
+    }
+}
+@media screen and (min-device-width: 991px) and (max-device-width: 1200px) {
+.registration-text {
+      display: none; 
+    }
+    .header-sticky .main-menu ul li a {
+        font-size: 12px !important;
+        padding: 10px 12px !important;
+    }
+    .cutm-con-link{
+      margin-right: 0 !important;
+    }
+}
+
+@media (max-width: 1025px) {
+  .registration-text {
+    display: none;
+  }
+  .cutm-con-link{
+    margin-right: 0;
+  }
+  .main-menu ul li a {
+    font-size: 12px;
+    padding: 10px 12px !important;
+  }
+  .cutm-con-link{
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+
+} 
+
 @media screen and (max-width: 992px) {
 
   .row-offcanvas {
@@ -229,7 +272,7 @@
     left: 45%;
     margin-left: -6px;
   }
-
+ 
   .sidebar-offcanvas {
     width: 45%;
   }
@@ -1349,6 +1392,10 @@ input[type=submit]:hover,
 input[type=submit]:active,
 input[type=submit]:focus {
   background-color: #CB4B36;
+}
+
+.text-color-chng{
+ color: #2c466e !important;
 }
 
 .button-round {

@@ -141,8 +141,8 @@ function RegisterDonor() {
                       />
                     )}
                   />
-                  <label className={`form-check-label mr-2`} style={{ color: errors?.donorGender ? 'red' : '', fontSize: 12, marginTop: 1, fontWeight: 500 }} htmlFor="male">
-                    Male
+                  <label className={`form-check-label mr-2`} style={{ color: errors?.donorGender ? 'red' : '', fontSize: 12, marginTop: 4, fontWeight: 500 }} htmlFor="male">
+                    M
                   </label>
                 </div>
                 <div className="form-check form-check-inline">
@@ -161,8 +161,8 @@ function RegisterDonor() {
                       />
                     )}
                   />
-                  <label className="form-check-label mr-2" htmlFor="female" style={{ color: errors?.donorGender ? 'red' : '', fontSize: 12, marginTop: 1, fontWeight: 500 }}>
-                    Female
+                  <label className="form-check-label mr-2" htmlFor="female" style={{ color: errors?.donorGender ? 'red' : '', fontSize: 12, marginTop: 4, fontWeight: 500 }}>
+                    F
                   </label>
                 </div>
                 <div className="form-check form-check-inline">
@@ -181,7 +181,7 @@ function RegisterDonor() {
                       />
                     )}
                   />
-                  <label className="form-check-label mr-2" htmlFor="others" style={{ color: errors?.donorGender ? 'red' : '', fontSize: 12, marginTop: 1, fontWeight: 500 }}>
+                  <label className="form-check-label mr-2" htmlFor="others" style={{ color: errors?.donorGender ? 'red' : '', fontSize: 12, marginTop: 4, fontWeight: 500 }}>
                     Others
                   </label>
                 </div>
@@ -263,11 +263,13 @@ function RegisterDonor() {
                         display: 'flex',
                         alignItems: 'center',
                         padding: '0 15px',
+                        
                       }),
                       input: (provided) => ({
                         ...provided,
                         margin: 0,
                         padding: 0,
+                        height: "inherit",
                       }),
                       indicatorsContainer: (provided) => ({
                         ...provided,
@@ -685,7 +687,7 @@ function RegisterDonor() {
                       className="me-2"
                     />
                     <label className="form-check-label" htmlFor="agreeToTerms">
-                      I agree with <Link href="/TermsAndConditions" target="_blank">terms and conditions</Link>
+                      I agree with <Link href="/TermsAndConditions" class="text-color-chng" target="_blank">terms and conditions</Link>
                     </label>
                   </div>
                 )}

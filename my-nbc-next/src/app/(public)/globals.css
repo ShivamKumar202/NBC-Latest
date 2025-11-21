@@ -198,6 +198,7 @@ html {
   z-index: 9999;
 }
 
+
 /* Custom button */
 .translate-toggle-btn {
   background-color: #007bff;
@@ -317,6 +318,19 @@ html {
   text-align: center;
 }
 
+@media screen and (min-device-width: 1024px) and (max-device-width: 1400px) { 
+  .registration-text {
+      display: none; 
+    }
+    .main-menu ul li a {
+        font-size: 12px;
+        padding: 10px 12px !important;
+    }
+    .cutm-con-link{
+      margin-right: 0;
+    }
+}
+
 @media (max-width: 1025px) {
   .registration-text {
     display: none;
@@ -331,6 +345,7 @@ html {
   .gtraslate {
     width: 40px;
     height: 40px;
+    top: 60px;
   }
   .cutm-con-link{
     padding: 15px 30px;

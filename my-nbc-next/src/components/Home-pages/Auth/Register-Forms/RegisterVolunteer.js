@@ -278,11 +278,11 @@ const RegisterVolunteer = () => {
                                         style={{
                                             color: errors?.volnteerGender ? "red" : "",
                                             fontSize: 12,
-                                            marginTop: 1,
+                                            marginTop: 4,
                                             fontWeight: 500,
                                         }}
                                     >
-                                        Male
+                                        M
                                     </label>
                                 </div>
                                 <div className="form-check form-check-inline">
@@ -312,11 +312,11 @@ const RegisterVolunteer = () => {
                                         style={{
                                             color: errors?.volnteerGender ? "red" : "",
                                             fontSize: 12,
-                                            marginTop: 1,
+                                            marginTop: 4,
                                             fontWeight: 500,
                                         }}
                                     >
-                                        Female
+                                        F
                                     </label>
                                 </div>
                                 <div className="form-check form-check-inline">
@@ -346,7 +346,7 @@ const RegisterVolunteer = () => {
                                         style={{
                                             color: errors?.volnteerGender ? "red" : "",
                                             fontSize: 12,
-                                            marginTop: 1,
+                                            marginTop: 4,
                                             fontWeight: 500,
                                         }}
                                     >
@@ -431,6 +431,7 @@ const RegisterVolunteer = () => {
                                                     ...provided,
                                                     margin: 0,
                                                     padding: 0,
+                                                    height: "inherit",
                                                 }),
                                                 indicatorsContainer: (provided) => ({
                                                     ...provided,
@@ -605,6 +606,7 @@ const RegisterVolunteer = () => {
                                                 ...provided,
                                                 margin: 0,
                                                 padding: 0,
+                                                height: "inherit",
                                             }),
                                             indicatorsContainer: (provided) => ({
                                                 ...provided,
@@ -698,6 +700,7 @@ const RegisterVolunteer = () => {
                                                     ...provided,
                                                     margin: 0,
                                                     padding: 0,
+                                                    height: "inherit",
                                                 }),
                                                 indicatorsContainer: (provided) => ({
                                                     ...provided,
@@ -934,7 +937,7 @@ const RegisterVolunteer = () => {
                                         />
                                         <label className="form-check-label" htmlFor="agreeToTerms">
                                             I agree with{" "}
-                                            <Link href="/TermsAndConditions" target="_blank">
+                                            <Link href="/TermsAndConditions" class="text-color-chng" target="_blank">
                                                 terms and conditions
                                             </Link>
                                         </label>

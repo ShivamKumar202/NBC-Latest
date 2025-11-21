@@ -131,10 +131,10 @@ const Login = () => {
                                             </div>
                                         </form>
                                         <div className="mt-3">
-                                            <Link href="/auth/forgotpassword">Forgotten password?</Link>
+                                            <Link href="/auth/forgotpassword" class="text-color-chng">Forgotten password?</Link>
                                             <p className="mt-2">
                                                 Don&apos;t have an account?{" "}
-                                                <Link href="/auth/register">Register here</Link>
+                                                <Link href="/auth/register" class="text-color-chng">Register here</Link>
                                             </p>
                                         </div>
                                     </div>

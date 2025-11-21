@@ -158,6 +158,11 @@ ul li b {
 	margin-right: 150px;
 }
 
+.cutm-con-link:hover {
+	color: #fff;
+    background-color: #cb4b36;
+}
+
 .volunteer-wrap{
 	padding: 150px 0 135px;
 }
@@ -507,7 +512,7 @@ body {
 }
 
 .section-title {
-	margin-bottom: 20px;
+	margin-bottom: 10px;
 }
 
 .section-title h3 {
@@ -555,7 +560,7 @@ body {
 }
 
 .section-title p {
-	margin-top: 20px;
+	margin-top: 10px;
 	margin-bottom: 0;
 }
 
@@ -911,7 +916,7 @@ header.main-header .header-sticky.hide {
 	background-repeat: no-repeat;
 	background-position: center center;
 	background-size: cover;
-	padding: 260px 0 160px;
+	padding: 200px 0 80px;
 }
 
 .hero::before {
@@ -1766,9 +1771,10 @@ header.main-header .header-sticky.hide {
 	position: relative;
 	background-image: linear-gradient(180deg, transparent 80%, var(--white-color) 20%), url(/images/our-program-bg-image.jpg);
 	background-repeat: no-repeat;
-	background-position: center center;
-	background-size: cover;
-	padding: 100px 0;
+	background-position: 0% 30%;
+    background-size: cover;
+    padding: 100px 0 0;
+    position: relative;
 }
 
 .our-program::before {
@@ -1778,7 +1784,7 @@ header.main-header .header-sticky.hide {
 	bottom: 0;
 	left: 0;
 	right: 0;
-	background: linear-gradient(180deg, rgba(2, 13, 25, 0.5) 17.67%, #FFFFFF 70%);
+	background: linear-gradient(#020d1982 64%, #fff 80%);
 	height: 100%;
 	width: 100%;
 	z-index: 0;
@@ -1880,7 +1886,7 @@ header.main-header .header-sticky.hide {
 	display: flex;
 	gap: var(--gap);
 	min-width: 100%;
-	animation: scroll 50s linear infinite;
+	animation: scroll 100s linear infinite;
 }
 
 @keyframes scroll {
@@ -1918,7 +1924,7 @@ header.main-header .header-sticky.hide {
 /************************************/
 
 .our-features {
-	padding: 100px 0;
+	padding: 50px 0;
 }
 
 .our-features-list {
@@ -2013,7 +2019,7 @@ header.main-header .header-sticky.hide {
 	background: url('/images/donate-now-bg-image.jpg') no-repeat;
 	background-position: center center;
 	background-size: cover;
-	padding: 150px 0;
+	padding: 50px 0;
 }
 
 .donate-now::before {
@@ -2023,7 +2029,7 @@ header.main-header .header-sticky.hide {
 	right: 0;
 	bottom: 0;
 	left: 0;
-	background: var(--primary-color);
+	background: #2c466e40;
 	opacity: 30%;
 	height: 100%;
 	width: 100%;
@@ -2123,7 +2129,7 @@ header.main-header .header-sticky.hide {
 }
 
 .donate-form .form-control {
-	font-size: 16px;
+	font-size: 14px;
 	line-height: 1.5em;
 	font-weight: 700;
 	background-color: transparent;
@@ -2132,7 +2138,7 @@ header.main-header .header-sticky.hide {
 	border-radius: 10px;
 	box-shadow: none;
 	outline: none;
-	padding: 17px 30px;
+	padding: 12px 22px;
 }
 
 .donate-form .form-control::placeholder {
@@ -2667,11 +2673,12 @@ header.main-header .header-sticky.hide {
 /************************************/
 
 .main-footer {
-	background: url(/images/footer-bg.png), var(--primary-color);
+	/* background: url(/images/footer-bg.png), var(--primary-color); */
+	background: var(--primary-color);
 	background-repeat: no-repeat !important;
 	background-position: bottom center;
 	background-size: auto;
-	padding: 100px 0 0;
+	padding: 50px 0 0;
 }
 
 .main-footer-box {
@@ -2891,10 +2898,26 @@ header.main-header .header-sticky.hide {
 
 .footer-copyright {
 	background-color: var(--dark-divider-color);
-	padding: 20px 0;
-	margin-top: 80px;
+	padding: 10px 0;
+	margin-top: 40px;
 }
 
+.react-tel-input .form-control {
+  	width: 100% !important;
+    border: 1px solid #eef0f4 !important;
+	height: 50px !important;
+}
+
+.volunteer-contact-form .css-1dimb5e-singleValue {
+    color: hsl(0deg 0% 53.33%) !important;
+}
+.volunteer-contact-form .css-1lx7dxn{
+	height: inherit !important;
+}
+.form-check-input:checked {
+    background-color: #f15b43 !important;
+    border-color: #f15b43 !important;
+}
 .copyright-text {
 	text-align: center;
 }

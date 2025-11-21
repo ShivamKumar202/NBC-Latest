@@ -62,7 +62,7 @@ const ContactUs = () => {
                                         className="wow fadeInUp"
                                     >
                                         <div className="row">
-                                            <div className="form-group col-md-6 mb-4">
+                                            <div className="form-group col-md-6 mb-3">
                                                 <Controller
                                                     name="name"
                                                     control={control}
@@ -87,7 +87,7 @@ const ContactUs = () => {
                                                 <div className="help-block with-errors"></div>
                                             </div>
 
-                                            <div className="form-group col-md-6 mb-4">
+                                            <div className="form-group col-md-6 mb-3">
                                                 <Controller
                                                     name="email"
                                                     control={control}
@@ -112,7 +112,7 @@ const ContactUs = () => {
                                                 <div className="help-block with-errors"></div>
                                             </div>
 
-                                            <div className="form-group col-md-12 mb-4">
+                                            <div className="form-group col-md-12 mb-3">
                                                 <Controller
                                                     name="subject"
                                                     control={control}
@@ -137,7 +137,7 @@ const ContactUs = () => {
                                                 <div className="help-block with-errors"></div>
                                             </div>
 
-                                            <div className="form-group col-md-12 mb-4">
+                                            <div className="form-group col-md-12 mb-3">
                                                 <Controller
                                                     name="phone"
                                                     control={control}
@@ -159,13 +159,13 @@ const ContactUs = () => {
                                                 <div className="help-block with-errors"></div>
                                             </div>
 
-                                            <div className="form-group col-md-12 mb-5">
+                                            <div className="form-group col-md-12 mb-3">
                                                 <Controller
                                                     name="description"
                                                     control={control}
                                                     render={({ field: { value, onChange } }) => (
                                                         <textarea
-                                                            rows={8}
+                                                            rows={3}
                                                             placeholder="Enter Your Message*"
                                                             type="text"
                                                             value={value}

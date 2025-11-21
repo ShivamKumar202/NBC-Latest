@@ -274,8 +274,8 @@ const RegisterAsBoth = () => {
                       />
                     )}
                   />
-                  <label className="form-check-label mr-2" htmlFor="male" style={{ color: errors?.gender ? 'red' : '', fontSize: 12, marginTop: 1, fontWeight: 500 }}>
-                    Male
+                  <label className="form-check-label mr-2" htmlFor="male" style={{ color: errors?.gender ? 'red' : '', fontSize: 12, marginTop: 4, fontWeight: 500 }}>
+                    M
                   </label>
                 </div>
                 <div className="form-check form-check-inline">
@@ -294,8 +294,8 @@ const RegisterAsBoth = () => {
                       />
                     )}
                   />
-                  <label className="form-check-label mr-2" htmlFor="female" style={{ color: errors?.gender ? 'red' : '', fontSize: 12, marginTop: 1, fontWeight: 500 }}>
-                    Female
+                  <label className="form-check-label mr-2" htmlFor="female" style={{ color: errors?.gender ? 'red' : '', fontSize: 12, marginTop: 4, fontWeight: 500 }}>
+                    F
                   </label>
                 </div>
                 <div className="form-check form-check-inline">
@@ -314,7 +314,7 @@ const RegisterAsBoth = () => {
                       />
                     )}
                   />
-                  <label className="form-check-label mr-2" htmlFor="others" style={{ color: errors?.gender ? 'red' : '', fontSize: 12, marginTop: 1, fontWeight: 500 }}>
+                  <label className="form-check-label mr-2" htmlFor="others" style={{ color: errors?.gender ? 'red' : '', fontSize: 12, marginTop: 4, fontWeight: 500 }}>
                     Others
                   </label>
                 </div>
@@ -387,6 +387,7 @@ const RegisterAsBoth = () => {
                           ...provided,
                           margin: 0,
                           padding: 0,
+                          height: "inherit",
                         }),
                         indicatorsContainer: (provided) => ({
                           ...provided,
@@ -453,6 +454,7 @@ const RegisterAsBoth = () => {
                         ...provided,
                         margin: 0,
                         padding: 0,
+                        height: "inherit",
                       }),
                       indicatorsContainer: (provided) => ({
                         ...provided,
@@ -605,6 +607,7 @@ const RegisterAsBoth = () => {
                         ...provided,
                         margin: 0,
                         padding: 0,
+                        height: "inherit",
                       }),
                       indicatorsContainer: (provided) => ({
                         ...provided,
@@ -689,6 +692,7 @@ const RegisterAsBoth = () => {
                           ...provided,
                           margin: 0,
                           padding: 0,
+                          height: "inherit",
                         }),
                         indicatorsContainer: (provided) => ({
                           ...provided,
@@ -891,7 +895,7 @@ const RegisterAsBoth = () => {
                       className="me-2"
                     />
                     <label className="form-check-label" htmlFor="agreeToTerms">
-                      I agree with <Link href="/TermsAndConditions" target="_blank">terms and conditions</Link>
+                      I agree with <Link href="/TermsAndConditions" class="text-color-chng" target="_blank">terms and conditions</Link>
                     </label>
                   </div>
                 )}
